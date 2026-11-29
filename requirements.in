@@ -55,7 +55,7 @@ Flask-Limiter==4.1.1
 # and moving-window storage plus the Lua compare-and-delete in redis_lock.py.
 # limits 5.8 still declares redis<8.0.0 on its optional [redis] extra, so keep
 # an eye on that when upgrading either package.
-redis>=8.1.0
+redis>=8.2.0
 
 # Internationalization
 Flask-Babel==4.0.0
