@@ -36,7 +36,7 @@ requests>=2.34.2
 
 # Database
 PyMySQL==1.2.4
-cryptography>=50.0.2
+cryptography>=51.0.0
 
 # Numerics
 # Used for centroid computation and face-distance math in worker.py. Pure
