@@ -37,7 +37,7 @@ click==8.5.1
     # via uvicorn
 cloudevents==1.13.0
     # via kserve
-cryptography==50.0.2
+cryptography==51.0.0
     # via kserve
 deprecation==2.1.0
     # via cloudevents
@@ -78,7 +78,7 @@ idna==3.20
     #   requests
     #   yarl
 kserve==0.21.0
-    # via -r requirements.in
+    # via -r model-server/requirements.in
 kubernetes==37.0.1
     # via kserve
 multidict==7.2.1
@@ -87,22 +87,22 @@ multidict==7.2.1
     #   yarl
 numpy==2.5.5
     # via
-    #   -r requirements.in
+    #   -r model-server/requirements.in
     #   kserve
     #   onnxruntime
     #   opencv-python-headless
     #   pandas
 oauthlib==4.0.1
     # via
-    #   -r requirements.in
+    #   -r model-server/requirements.in
     #   requests-oauthlib
 onnxruntime==1.32.0
-    # via -r requirements.in
+    # via -r model-server/requirements.in
 opencv-python-headless==5.1.0.95
-    # via -r requirements.in
+    # via -r model-server/requirements.in
 opentelemetry-api==1.45.2
     # via
-    #   -r requirements.in
+    #   -r model-server/requirements.in
     #   fastapi
 orjson==3.13.0
     # via kserve
@@ -114,7 +114,7 @@ pandas==2.3.3
     # via kserve
 pillow==13.0.0
     # via
-    #   -r requirements.in
+    #   -r model-server/requirements.in
     #   kserve
 prometheus-client==0.26.0
     # via kserve
