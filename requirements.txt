@@ -20,7 +20,7 @@ click==8.5.1
     # via
     #   -c model-server/requirements.txt
     #   flask
-cryptography==50.0.2
+cryptography==51.0.0
     # via
     #   -c model-server/requirements.txt
     #   -r requirements.in
@@ -87,7 +87,7 @@ pytz==2026.6
     # via
     #   -c model-server/requirements.txt
     #   flask-babel
-redis==8.1.0
+redis==8.2.0
     # via -r requirements.in
 requests==2.34.2
     # via

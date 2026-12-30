@@ -53,17 +53,31 @@ jobs:
       # Two dependency sets (both fully pinned locks): the web/worker stack and the face service, which
       # parses untrusted images with Pillow/OpenCV/ONNX Runtime. A known CVE in
       # either one fails the run (pip-audit exits non-zero).
+      # Ignored: no release fixes these yet. Review by 2027-01-31 and remove each
+      # flag as soon as a fixed version exists.
+      # - Pillow 13.0.0, CVE-2026-137940: SIGFPE in ImageMath divide/modulo.
+      #   Nothing in this repository uses ImageMath.
+      # - orjson 3.13.0 (required by kserve), CVE-2026-111182 / -111186 / -111189
+      #   / -120506. The face service parses request bodies with it only after
+      #   guard.py has checked the bearer token, so reaching it takes the token.
+      #   The web and worker lock does not contain orjson.
       - name: Audit dependencies
         run: |
-          pip-audit -r requirements.txt --progress-spinner off
-          pip-audit -r model-server/requirements.txt --progress-spinner off
+          pip-audit -r requirements.txt --progress-spinner off \
+            --ignore-vuln CVE-2026-137940
+          pip-audit -r model-server/requirements.txt --progress-spinner off \
+            --ignore-vuln CVE-2026-137940 \
+            --ignore-vuln CVE-2026-111182 \
+            --ignore-vuln CVE-2026-111186 \
+            --ignore-vuln CVE-2026-111189 \
+            --ignore-vuln CVE-2026-120506
 
       # The face service lock is generated, not hand-maintained. Pin uv to the
       # version Dependabot ships (0.13.5): a different uv could change the
       # output format and fail this check on unchanged dependencies. Bump both
       # together.
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.5"
           enable-cache: true

@@ -28,7 +28,7 @@ jobs:
       # formatting and turn this job red on unchanged code. Bump together
       # with the local version used for `ruff format .`.
       - name: Install Ruff
-        run: pip install "ruff==0.17.5"
+        run: pip install "ruff==0.17.6"
 
       - name: Ruff check
         run: ruff check .
