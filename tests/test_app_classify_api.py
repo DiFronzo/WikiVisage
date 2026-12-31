@@ -377,9 +377,9 @@ def test_classify_forced_image_normal_mode_with_unclassified(monkeypatch):
 
 
 def test_classify_labels_only_number_first_nine_faces(monkeypatch):
-    """Faces 10+ have no keyboard shortcut, so their "FACE N" tags are not
-    rendered (they used to print "FACE 20" over the photo). The boxes stay
-    clickable and keep an aria-label, and the labels can be toggled off."""
+    """Faces 10+ have no keyboard shortcut, so no number is shown for them, on
+    the photo or on the close-up. Every face still has a close-up button with an
+    aria-label, and the numbers on the photo can be toggled off."""
     faces = [
         {
             "face_id": 100 + i,
@@ -427,8 +427,10 @@ def test_classify_labels_only_number_first_nine_faces(monkeypatch):
     body = client.get("/project/1/classify?image_id=45").get_data(as_text=True)
 
     assert body.count('<span class="face-label">') == 9
-    assert ">Face 9</span>" in body
-    assert ">Face 10</span>" not in body
+    assert '<span class="face-label">9</span>' in body
+    assert '<span class="face-label">10</span>' not in body
+    assert body.count('<button class="face-card"') == 12
+    assert body.count('<span class="num"') == 9
     # Still announced to screen readers even though the visual tag is gone.
     assert 'aria-label="Face 12"' in body
     # Labels-off toggle (persisted, and present for the no-label touch default).
@@ -436,13 +438,13 @@ def test_classify_labels_only_number_first_nine_faces(monkeypatch):
     assert "function toggleLabels()" in body
     assert "wikivisage-face-labels" in body
     assert ".image-wrapper.hide-labels .face-label" in body
-    # "H" toggles them, and the hotkey row advertises it.
+    # "H" toggles them, and the button advertises it.
     assert "e.key === 'h' || e.key === 'H'" in body
-    assert "<kbd>H</kbd> Labels" in body
+    assert 'aria-keyshortcuts="h"' in body
 
 
 def test_classify_single_face_has_no_label_toggle(monkeypatch):
-    """A single face renders no "FACE N" tag, so there is nothing to toggle:
+    """A single face renders no number tag, so there is nothing to toggle:
     neither the button nor the "H" hint belongs on that page (the single-face
     keydown branch has no H handler either)."""
 
@@ -489,9 +491,9 @@ def test_classify_single_face_has_no_label_toggle(monkeypatch):
     client, _ = _auth_client_chunk4(monkeypatch, eq)
     body = client.get("/project/1/classify?image_id=45").get_data(as_text=True)
 
-    assert "<kbd>Y</kbd>" in body  # single-face branch rendered
+    assert 'aria-keyshortcuts="y"' in body  # single-face branch rendered
     assert 'id="btnToggleLabels"' not in body
-    assert "<kbd>H</kbd>" not in body
+    assert 'aria-keyshortcuts="h"' not in body
     assert '<span class="face-label">' not in body
 
 

@@ -1,5 +1,6 @@
 """Tests for the web app: project pages."""
 
+import importlib
 import re
 from datetime import UTC, datetime, timedelta
 from html.parser import HTMLParser
@@ -38,6 +39,10 @@ def _user_aware_execute(fake_user, route_handler):
             return [fake_user]
         if "FROM worker_heartbeat" in sql:
             return [{"fresh": 1, "stopping": 0, "total": 1}]
+        if any(
+            f"AS {name}" in sql for name in ("photos_left", "to_send", "to_remove", "to_review")
+        ):  # the dashboard's per-project counts
+            return ()
         return route_handler(sql, params, fetch)
 
     return _execute_query
@@ -322,7 +327,7 @@ def test_dashboard_says_waiting_reading_or_no_images_per_project(monkeypatch):
 
     body, claim_queries = _dashboard_body(monkeypatch, projects, claimed_ids=[2])
 
-    assert body.count("Waiting for worker&hellip;") == 1  # project 1, queued
+    assert body.count("Waiting to start&hellip;") == 1  # project 1, queued
     assert body.count("Reading category&hellip;") == 1  # project 2, a worker has it
     assert body.count("No images") == 1  # project 3: completed, nobody will come
     assert claim_queries[0][:2] == (1, 2)  # asked once, about the two active projects only
@@ -332,7 +337,7 @@ def test_dashboard_asks_no_claim_question_when_every_project_has_images(monkeypa
     body, claim_queries = _dashboard_body(monkeypatch, [_dash_project(1, "active", 12)])
 
     assert claim_queries == []
-    assert "Waiting for worker" not in body
+    assert "Waiting to start" not in body
 
 
 def test_dashboard_invalid_page_falls_back_to_one(monkeypatch):
@@ -2839,8 +2844,81 @@ def test_leaderboard_success_with_rows(monkeypatch):
     assert response.status_code == 200
     assert b"Leaderboard" in response.data
     assert b"alice" in response.data
-    assert b">9<" in response.data
-    assert b">4<" in response.data
+    body = response.get_data(as_text=True)
+    assert re.findall(r'<span class="total">([^<]+)</span>', body) == ["10", "3"]
+    assert "7 faces classified, 3 added to Commons" in body
+    assert "<strong>9</strong> faces classified, <strong>4</strong> added to Commons" in body  # the whole period
+    assert "2 people built this portrait by classifying faces." in body
+    assert 'class="mine"' not in body  # nobody is signed in
+
+
+def _leaderboard_as(monkeypatch, rows, *, username="tester", opted_out=0, preference_error=False, query=""):
+    """The leaderboard page as seen by a signed-in *username*."""
+
+    def execute_query_mock(sql, _params=None, _fetch=True):
+        if "SELECT leaderboard_opt_out" in sql:
+            if preference_error:
+                raise app_module.DatabaseError("boom")
+            return [{"leaderboard_opt_out": opted_out}]
+        if "FROM users WHERE id = %s" in sql:
+            return [
+                {
+                    "id": 1,
+                    "wiki_username": username,
+                    "access_token": "token",
+                    "refresh_token": "refresh",
+                    "token_expires_at": datetime.now(UTC) + timedelta(hours=4),
+                }
+            ]
+        if "AS classifications" in sql:
+            return rows
+        return []
+
+    monkeypatch.setattr(app_module, "execute_query", execute_query_mock)
+    client = flask_app.test_client()
+    with client.session_transaction() as session:
+        session["user_id"] = 1
+    response = client.get("/leaderboard" + query)
+    assert response.status_code == 200
+    return response.get_data(as_text=True)
+
+
+_BOARD = [
+    {"wiki_username": "ann", "classifications": 1000, "sdc_tags": 234},
+    {"wiki_username": "bo", "classifications": 100, "sdc_tags": 0},
+    {"wiki_username": "cy", "classifications": 50, "sdc_tags": 0},
+    {"wiki_username": "dee", "classifications": 40, "sdc_tags": 2},
+]
+
+
+def test_leaderboard_tells_the_user_their_place_and_who_is_next(monkeypatch):
+    body = _leaderboard_as(monkeypatch, _BOARD, username="dee")
+    assert "You are number 4." in body
+    assert "9 more to pass <strong>cy</strong>." in body  # 50 against 42: nine more is one ahead, not level
+    assert 'href="#me"' in body and body.count('id="me"') == 1
+    assert body.count("(you)") == 1
+    assert "1,234" in body  # grouped digits
+
+
+def test_leaderboard_first_place_and_a_tie(monkeypatch):
+    assert "You are in first place." in _leaderboard_as(monkeypatch, _BOARD, username="ann")
+    level = [dict(_BOARD[1]), {**_BOARD[1], "wiki_username": "zed"}]
+    assert "1 more to pass <strong>bo</strong>." in _leaderboard_as(monkeypatch, level, username="zed")
+
+
+def test_leaderboard_user_who_is_not_listed(monkeypatch):
+    """Someone who opted out must not be told to classify more to appear."""
+    assert "None of this face is yours yet." in _leaderboard_as(monkeypatch, _BOARD)
+    hidden = _leaderboard_as(monkeypatch, _BOARD, opted_out=1)
+    assert "You have chosen not to appear here." in hidden
+    assert "None of this face is yours yet" not in hidden
+    assert "yours yet" not in _leaderboard_as(monkeypatch, _BOARD, preference_error=True)
+
+
+def test_leaderboard_escapes_usernames(monkeypatch):
+    rows = [{"wiki_username": "<b>x</b>", "classifications": 2, "sdc_tags": 0}, dict(_BOARD[3], classifications=0)]
+    body = _leaderboard_as(monkeypatch, rows, username="dee")
+    assert "<b>x</b>" not in body
 
 
 def test_leaderboard_db_error(monkeypatch):
@@ -2857,6 +2935,8 @@ def test_leaderboard_db_error(monkeypatch):
 
     assert response.status_code == 200
     assert b"Failed to load leaderboard." in response.data
+    # A failed query is not an empty board.
+    assert b"No contributions yet" not in response.data
 
 
 def test_leaderboard_empty_results(monkeypatch):
@@ -3906,68 +3986,138 @@ def test_project_settings_shows_banned_members(monkeypatch, fake_user):
     assert b"Unban" in response.data
 
 
-def test_dashboard_member_counts_passed_to_template(monkeypatch):
+def _work(**counts):
+    return {"faces": 10, "classified": 10, "photos_left": 0, "to_send": 0, "to_remove": 0, "to_review": 0, **counts}
+
+
+_NOTHING_KNOWN = dict.fromkeys(_work())
+
+
+@pytest.mark.parametrize(
+    ("project", "work", "claimed", "state", "count"),
+    [
+        ({}, _work(photos_left=5, to_send=3, to_review=2), False, "classify", 5),
+        ({"status": "paused"}, _work(photos_left=5), False, "classify", 5),  # works on a paused project too
+        ({"status": "completed"}, _work(to_send=3), False, "send", 3),
+        ({"status": "completed"}, _work(to_remove=2), False, "send", 2),  # only removals are waiting
+        ({}, _work(to_send=3, to_remove=2, to_review=9), False, "send", 5),
+        ({"status": "completed"}, _work(to_review=4), False, "review", 4),
+        ({"sdc_write_requested": 1}, _work(to_send=3), False, "sending", 0),  # asked for already
+        ({"sdc_write_requested": 1}, _work(to_send=3, to_review=4), False, "review", 4),
+        ({"images_processed": 4}, _work(faces=0, classified=0), False, "processing", 0),
+        ({"status": "paused", "images_processed": 4}, _work(), False, "paused", 0),
+        ({"images_total": 0}, _work(faces=0, classified=0), False, "queued", 0),
+        ({"images_total": 0}, _work(faces=0, classified=0), True, "reading", 0),
+        ({"status": "completed", "images_total": 0}, _work(faces=0, classified=0), False, "no_images", 0),
+        ({"status": "completed"}, _work(faces=0, classified=0), False, "no_faces", 0),
+        ({"status": "completed"}, _work(), False, "done", 0),
+        # A count that could not be read is not zero.
+        ({"status": "completed"}, _NOTHING_KNOWN, False, "unknown", 0),
+        ({"status": "completed"}, _work(to_send=None), False, "unknown", 0),
+        ({}, _work(photos_left=5, to_send=None), False, "classify", 5),
+        ({"images_processed": 4}, _NOTHING_KNOWN, False, "processing", 0),  # the project row knows this
+    ],
+)
+def test_dashboard_says_one_thing_about_each_project(project, work, claimed, state, count):
+    row = {"id": 1, "wikidata_qid": "Q42", "status": "active", "images_total": 9, "images_processed": 9, **project}
+    person = app_module._dashboard_person(row, work, claimed)
+    assert (person["state"], person["count"]) == (state, count)
+    assert person["done"] is None if work["faces"] is None else 0 <= person["done"] <= 1
+    assert person["name"] == "Q42"  # no label
+
+
+def test_dashboard_portrait_is_larger_than_the_stored_thumbnail():
+    base = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/25px-x.jpg/"
+    person = app_module._dashboard_person({"id": 1, "p18_thumb_url": base + "250px-25px-x.jpg"}, _work(), False)
+    assert person["portrait"] == base + "500px-25px-x.jpg"  # the file's own "25px-" is untouched
+    assert person["thumb"] == base + "250px-25px-x.jpg"
+
+
+def test_dashboard_puts_what_needs_the_user_first(monkeypatch):
+    projects = [{**_dash_project(n, "active", 9), "images_processed": 9} for n in (1, 2, 3)]
+    work = {1: _work(), 2: _work(to_send=2), 3: _work(photos_left=1, to_send=7)}
+    monkeypatch.setattr(app_module, "_dashboard_work", lambda ids: work)
     captured = _capture_render(monkeypatch)
-    fake_user = _fake_user_chunk3()
-
-    def _handler(sql, params, fetch):
-        if "COUNT(DISTINCT p.id) AS cnt" in sql:
-            return [{"cnt": 2}]
-        if "SELECT DISTINCT p.*" in sql:
-            return [
-                {"id": 10, "wikidata_qid": "Q42", "p18_thumb_url": "t1"},
-                {"id": 20, "wikidata_qid": "Q1", "p18_thumb_url": "t2"},
-            ]
-        if "project_members" in sql and "COUNT" in sql:
-            return [{"project_id": 10, "cnt": 3}, {"project_id": 20, "cnt": 1}]
-        raise AssertionError(sql)
-
-    client, _ = _make_authenticated_client_chunk3(monkeypatch, _user_aware_execute(fake_user, _handler))
-
-    response = client.get("/dashboard")
-
-    assert response.status_code == 200
-    assert captured["context"]["member_counts"] == {10: 3, 20: 1}
+    _dashboard_body(monkeypatch, projects)
+    assert captured["context"]["up_next"]["id"] == 3
+    assert [person["id"] for person in captured["context"]["people"]] == [2, 1]
 
 
-def test_dashboard_member_counts_db_error_is_non_critical(monkeypatch):
-    captured = _capture_render(monkeypatch)
-    fake_user = _fake_user_chunk3()
+def test_dashboard_is_calm_when_nothing_needs_the_user(monkeypatch):
+    body, _ = _dashboard_body(monkeypatch, [_dash_project(1, "active", 12)])
+    assert "Nothing needs you right now" in body
+    assert 'class="next"' not in body
+
+
+def test_dashboard_load_failure_is_not_a_welcome_page(monkeypatch):
+    """A database error used to tell people with projects to create their first one."""
 
     def _handler(sql, _params, _fetch):
-        if "COUNT(DISTINCT p.id) AS cnt" in sql:
-            return [{"cnt": 1}]
-        if "SELECT DISTINCT p.*" in sql:
-            return [{"id": 10, "wikidata_qid": "Q42", "p18_thumb_url": "t1"}]
-        if "project_members" in sql and "COUNT" in sql:
-            raise app_module.DatabaseError("members count failed")
-        raise AssertionError(sql)
+        raise app_module.DatabaseError("down")
 
-    client, _ = _make_authenticated_client_chunk3(monkeypatch, _user_aware_execute(fake_user, _handler))
-
-    response = client.get("/dashboard")
-
-    assert response.status_code == 200
-    assert captured["context"]["member_counts"] == {}
+    client, _ = _make_authenticated_client_chunk3(monkeypatch, _user_aware_execute(_fake_user_chunk3(), _handler))
+    body = client.get("/dashboard").get_data(as_text=True)
+    assert "Failed to load projects." in body
+    assert "Who do you want to find?" not in body
 
 
-def test_dashboard_member_counts_empty_when_no_projects(monkeypatch):
-    captured = _capture_render(monkeypatch)
-    fake_user = _fake_user_chunk3()
+@pytest.mark.parametrize("broken", ["photos_left", "to_send", "to_remove", "to_review"])
+def test_dashboard_keeps_the_counts_that_could_be_read(monkeypatch, broken):
+    def query(sql, *args, **kwargs):
+        if f"AS {broken}" in sql:
+            raise app_module.DatabaseError("down")
+        name = next(name for name in ("photos_left", "to_send", "to_remove", "to_review") if f"AS {name}" in sql)
+        return [{"project_id": 1, name: 4, **({"faces": 9, "classified": 5} if name == "photos_left" else {})}]
 
-    def _handler(sql, _params, _fetch):
-        if "COUNT(DISTINCT p.id) AS cnt" in sql:
-            return [{"cnt": 0}]
-        if "SELECT DISTINCT p.*" in sql:
-            return []
-        raise AssertionError(sql)
+    monkeypatch.setattr(app_module, "execute_query", query)
+    work = app_module._dashboard_work([1, 2])
+    lost = {"faces", "classified", "photos_left"} if broken == "photos_left" else {broken}
+    assert {key for key, value in work[1].items() if value is None} == lost
+    assert {key for key, value in work[2].items() if value == 0} == set(work[2]) - lost  # no rows is zero
+    assert app_module._dashboard_work([]) == {}
 
-    client, _ = _make_authenticated_client_chunk3(monkeypatch, _user_aware_execute(fake_user, _handler))
 
-    response = client.get("/dashboard")
+@pytest.mark.parametrize(("status", "processed"), [("completed", 9), ("active", 4)])
+def test_dashboard_with_unknown_counts_claims_nothing(monkeypatch, status, processed):
+    """It used to say "No faces found" and "Nothing needs you right now" when the counts failed."""
+    monkeypatch.setattr(app_module, "_dashboard_work", lambda ids: {1: dict(_NOTHING_KNOWN)})
+    body, _ = _dashboard_body(monkeypatch, [{**_dash_project(1, status, 9), "images_processed": processed}])
+    assert ("Status unavailable right now" if status == "completed" else "Looking for faces") in body
+    for claim in ("Nothing needs you right now", "No faces found", "All done", 'data-done="'):
+        assert claim not in body
+    assert 'href="/project/1"' in body
 
-    assert response.status_code == 200
-    assert captured["context"]["member_counts"] == {}
+
+@pytest.mark.integration
+def test_dashboard_counts_agree_with_the_project_page(
+    integration_client, db_conn, seed_project, seed_images, seed_faces, seed_unclassified_faces, seed_bootstrap_image
+):
+    """The dashboard's queries must say what the classify and project pages say."""
+    module = importlib.import_module("app")
+    project_id = seed_project["id"]
+    image_ids = [image["id"] if isinstance(image, dict) else image for image in seed_images]
+    with db_conn.cursor() as cur:
+        # Two faces the model rejected on one photo (one a human has already confirmed as rejected),
+        # and a rejected face whose claim still has to be removed.
+        for by_user, pending in ((None, 0), (None, 0), (seed_project["user_id"], 1)):
+            cur.execute(
+                "INSERT INTO faces (image_id, encoding, embedding_model, bbox_top, bbox_right, bbox_bottom, bbox_left, "
+                "is_target, classified_by, classified_by_user_id, sdc_removal_pending) "
+                "VALUES (%s, '', 'm', 1, 2, 3, 1, 0, 'model', %s, %s)",
+                (image_ids[-1], by_user, pending),
+            )
+    db_conn.commit()
+    with module.app.test_request_context("/"):
+        work = module._dashboard_work([project_id])[project_id]
+        stats = module._get_face_stats(project_id)
+        left = module._count_images(module._UNCLASSIFIED_FACE_CONDITIONS, project_id)
+        rejected = module._count_images(module._MODEL_REJECTED_FACE_CONDITIONS, project_id)
+    assert work["to_review"] == rejected > 0
+    assert work["to_remove"] == stats["sdc_removal_pending"]
+    assert work["faces"] == stats["total_faces"] > 0
+    assert work["classified"] == stats["total_faces"] - stats["unclassified"] > 0
+    assert work["to_send"] == stats["sdc_pending"]
+    assert work["photos_left"] == left > 0
 
 
 def test_project_detail_member_count_passed_to_template(monkeypatch):

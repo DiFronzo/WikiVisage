@@ -4,577 +4,525 @@
 
 {% block extra_head %}
 <style nonce="{{ csp_nonce }}">
-    .classification-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        max-width: 900px;
-        margin: 0 auto;
+    /* The page is one comparison: who we are looking for, next to the faces we found.
+       The photo stands on a stage of fixed size and the answers sit in a panel beside it,
+       so nothing moves from one photo to the next. */
+    @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+        ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.16s; }
     }
+    body > nav:not(:has(+ .system-banner)) { margin-bottom: 1.25rem; }
+    .system-banner { margin-bottom: 1.25rem; }
+    .flash-messages { margin-bottom: 1rem; }
+    .flash-messages:not(:has(.flash)) { margin-bottom: 0; }
+    main.container { max-width: 1100px; }  /* lines up with the navigation bar */
+    footer { margin-top: 3rem; }
+
+    .classify { --accent: var(--primary); }
+    .classify.is-review { --accent: var(--warning); }
+
+    .quiet-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 44px;
+        padding: 0 0.5rem;
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font: inherit;
+        font-size: 0.875rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: color 0.15s;
+    }
+    .quiet-btn:hover, .quiet-btn.active { color: var(--primary); text-decoration: none; }
+    .quiet-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .classify :focus-visible { outline: 3px solid var(--text-main); outline-offset: 2px; }
+
+    .classify-top { display: flex; align-items: center; flex-wrap: wrap; gap: 0 0.75rem; margin-bottom: 0.5rem; }
+    .classify-top .back { margin-right: auto; margin-left: -0.5rem; }
+    .classify-top .left { color: var(--text-main); font-weight: 800; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+
+    /* --- Layout --- */
+    .desk { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+    .stage { display: flex; flex-direction: column; min-width: 0; margin: 0; }
+
+    .kbd {
+        display: inline-block;
+        min-width: 1.6em;
+        padding: 0.1em 0.4em;
+        border: 1px solid currentColor;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.75rem;
+        font-weight: 700;
+        line-height: 1.4;
+        letter-spacing: 0;
+        text-align: center;
+        opacity: 0.75;
+    }
+
+    /* --- The question --- */
+    .ask-title { font-size: clamp(1.35rem, 5vw, 1.75rem); margin: 0; overflow-wrap: anywhere; }
+    .ask-name { color: var(--accent); }
+    .ask-note { margin: 0.5rem 0 0; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.4; }
+    .is-review .ask-note { color: var(--warning); }
+    .ask-lineup { display: flex; align-items: center; gap: 1rem; }
+    .ask-lineup .portrait { width: 5.5rem; flex-shrink: 0; }
+
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem; }
+    .compare:not(:has(.ref)) { grid-template-columns: minmax(0, 14rem); }
+    .compare figure { margin: 0; min-width: 0; }
+    .compare figcaption { margin-top: 0.4rem; color: var(--text-muted); font-size: 0.8125rem; font-weight: 600; }
+
+    /* A framed face: the reference portrait and every close-up share one shape. */
+    .portrait, .crop {
+        display: block;
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 5;  /* faces are taller than wide; CROP_RATIO below must match */
+        overflow: hidden;
+        background: var(--bg);
+        border: 2px solid var(--border);
+    }
+    .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+    .crop img { position: absolute; max-width: none; opacity: 0; transition: opacity 0.15s; }
+    .crop img.placed { opacity: 1; }
+    .compare .crop { border-color: var(--accent); }
+
+    /* --- Close-ups to choose from --- */
+    .lineup {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.6rem;
+        align-content: start;
+        list-style: none;
+    }
+    /* Few faces get large close-ups, a crowd gets more columns. */
+    .lineup.is-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lineup.is-crowd { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .face-card {
+        display: block;
+        position: relative;
+        width: 100%;
+        padding: 0;
+        background: none;
+        border: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .face-card:disabled { opacity: 0.4; cursor: not-allowed; }
+    .face-card.is-lit { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+    .face-card:active { transform: translate(2px, 2px); box-shadow: none; }
+    .face-card.is-lit .crop { border-color: var(--accent); }
+    .face-card .num {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        min-width: 1.5rem;
+        padding: 0.1rem 0.35rem;
+        background: var(--bg);
+        color: var(--text-main);
+        font-size: 0.8125rem;
+        font-weight: 800;
+        line-height: 1.35;
+        text-align: center;
+    }
+    .face-card.is-lit .num { background: var(--accent); color: var(--bg); }
+
+    /* --- The photo --- */
     .image-wrapper {
         position: relative;
-        background-color: var(--surface);
-        border: 4px solid var(--border);
-        box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.5);
-        margin-bottom: 1rem;
-        max-width: 100%;
         overflow: hidden;
-        display: inline-block;
-        min-height: 300px;
+        min-height: 150px;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.4);
     }
-    .image-wrapper img {
-        display: block;
-        max-width: 100%;
-        max-height: 65vh;
-        object-fit: contain;
+    .image-wrapper > img { display: block; user-select: none; -webkit-user-drag: none; }
+    #classifyImg { position: relative; z-index: 1; width: 100%; height: auto; }
+    /* The photo itself, out of focus, fills the space its shape leaves over. */
+    .image-wrapper > .backdrop {
+        position: absolute;
+        inset: -3rem;
+        width: calc(100% + 6rem);
+        height: calc(100% + 6rem);
+        max-width: none;
+        object-fit: cover;
+        filter: blur(28px) brightness(0.45) saturate(1.2);
+        pointer-events: none;
     }
-    /* Loading skeleton — visible until image loads */
-    .image-wrapper:not(.loaded) {
-        width: 100%;
-    }
-    .image-wrapper::before {
+    .image-wrapper:not(.loaded) { min-height: 260px; }
+    .image-wrapper:not(.loaded) > img { opacity: 0; }
+    .image-wrapper:not(.loaded)::before {
         content: '';
         position: absolute;
         inset: 0;
-        z-index: 4;
-        background:
-            repeating-linear-gradient(
-                0deg,
-                transparent,
-                transparent 3px,
-                rgba(20, 184, 166, 0.03) 3px,
-                rgba(20, 184, 166, 0.03) 4px
-            ),
-            linear-gradient(
-                180deg,
-                transparent 0%,
-                rgba(20, 184, 166, 0.08) 50%,
-                transparent 100%
-            );
-        background-size: 100% 100%, 100% 200%;
-        animation: skeleton-scan 1.8s ease-in-out infinite;
-        pointer-events: none;
-        transition: opacity 0.2s ease;
+        background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--accent) 12%, transparent) 50%, transparent 70%) 0 0 / 250% 100%;
+        animation: stage-loading 1.4s linear infinite;
     }
-    .image-wrapper.loaded::before {
-        opacity: 0;
-        pointer-events: none;
-    }
-    @keyframes skeleton-scan {
-        0% { background-position: 0 0, 0 -100%; }
-        100% { background-position: 0 0, 0 100%; }
-    }
+    @keyframes stage-loading { from { background-position: 125% 0; } to { background-position: -25% 0; } }
+
+    /* Corner brackets instead of a full box: a thick outline hid half of a small face. */
     .face-box {
+        --len: clamp(5px, 28%, 18px);
+        --w: 3px;
         position: absolute;
-        border: 3px solid var(--warning);
-        cursor: pointer;
-        transition: border-color 0.15s, box-shadow 0.15s;
         z-index: 2;
         display: none; /* Hidden until positionBoxes() places them correctly */
-    }
-    .face-box:hover {
-        border-color: var(--success);
-        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.4), inset 0 0 20px rgba(16, 185, 129, 0.1);
-    }
-    .face-box .face-label {
-        position: absolute;
-        top: -1.6rem;
-        left: -3px;
-        background: var(--warning);
-        color: var(--bg);
-        font-size: 0.7rem;
-        font-weight: 800;
-        padding: 0.1rem 0.4rem;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        white-space: nowrap;
-    }
-    .face-box.label-inside .face-label {
-        top: 0;
-    }
-    /* Labels-off toggle: boxes stay, the text that hides small faces goes. */
-    .image-wrapper.hide-labels .face-label {
-        display: none;
-    }
-    .face-box:hover .face-label {
-        background: var(--success);
-    }
-    .face-box.review-face {
-        border-color: var(--info);
-    }
-    .face-box.review-face .face-label {
-        background: var(--info);
-    }
-    .face-box.review-face:hover {
-        border-color: var(--success);
-    }
-    .face-box.review-face:hover .face-label {
-        background: var(--success);
-    }
-    .classify-header {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: center;
-        gap: 0 0.5rem;
-        width: 100%;
-        margin-top: 0.75rem;
-        margin-bottom: 0.75rem;
-    }
-    .classify-header h1 {
-        font-size: 1.15rem;
-        margin: 0;
-        line-height: 1.2;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        min-width: 0;
-    }
-    .classify-header .badge { font-size: 0.75rem; padding: 0.25rem 0.5rem; white-space: nowrap; }
-    .classify-header .face-info {
-        grid-column: 1 / -1;
-        font-family: monospace;
-        color: var(--text-muted);
-        font-size: 0.75rem;
-        padding: 0.25rem 0.6rem;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        margin: 0;
-        margin-top: 0.4rem;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        min-width: 0;
-        box-sizing: border-box;
-        text-align: center;
-    }
-    .classify-header .face-info a { color: inherit; text-decoration: none; }
-    .classify-hint {
-        color: var(--text-muted);
-        text-align: center;
-        margin-bottom: 0.75rem;
-        font-size: 0.95rem;
-        line-height: 1.4;
-    }
-    .classify-hint strong {
-        color: var(--warning);
-    }
-    .controls {
-        width: 100%;
-        max-width: 600px;
-        text-align: center;
-    }
-    .btn-none {
-        background-color: var(--bg);
-        border-color: var(--text-muted);
-        color: var(--text-muted);
-        font-size: 1.1rem;
-        padding: 1rem 2rem;
-    }
-    .btn-none:hover {
-        border-color: var(--danger);
-        color: var(--danger);
-        box-shadow: 6px 6px 0px rgba(239, 68, 68, 0.2);
-    }
-    .loading-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(9, 14, 23, 0.8);
-        display: none;
-        justify-content: center;
-        align-items: center;
-        z-index: 1000;
-        color: var(--primary);
-        font-size: 2rem;
-        font-weight: 900;
-        text-transform: uppercase;
-    }
-    /* Manual face drawing */
-    .image-wrapper.drawing-mode {
-        cursor: crosshair;
-    }
-    .image-wrapper.drawing-mode .face-box {
-        pointer-events: none;
-    }
-    .draw-rect {
-        position: absolute;
-        border: 3px dashed var(--primary);
-        background: rgba(20, 184, 166, 0.1);
-        pointer-events: none;
-        z-index: 5;
-    }
-    .manual-face-box {
-        position: absolute;
-        border: 3px solid var(--primary);
         cursor: pointer;
-        z-index: 3;
-        animation: pulse-border 1.5s ease-in-out infinite;
+        transition: box-shadow 0.2s ease;
     }
-    .manual-face-box .face-label {
+    .face-box.is-small { --w: 2px; }
+    .face-box::before {
+        content: '';
         position: absolute;
-        top: -1.6rem;
-        left: -3px;
-        background: var(--primary);
+        inset: 0;
+        filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000);
+        background:
+            linear-gradient(var(--accent) 0 0) 0 0 / var(--len) var(--w),
+            linear-gradient(var(--accent) 0 0) 0 0 / var(--w) var(--len),
+            linear-gradient(var(--accent) 0 0) 100% 0 / var(--len) var(--w),
+            linear-gradient(var(--accent) 0 0) 100% 0 / var(--w) var(--len),
+            linear-gradient(var(--accent) 0 0) 0 100% / var(--len) var(--w),
+            linear-gradient(var(--accent) 0 0) 0 100% / var(--w) var(--len),
+            linear-gradient(var(--accent) 0 0) 100% 100% / var(--len) var(--w),
+            linear-gradient(var(--accent) 0 0) 100% 100% / var(--w) var(--len);
+        background-repeat: no-repeat;
+    }
+    /* Pointing at a face, here or in the panel, turns the light down on everything else. */
+    .face-box.is-lit { z-index: 3; box-shadow: 0 0 0 200vmax rgba(9, 14, 23, 0.6); }
+    .face-box.is-lit::before { outline: 3px solid var(--accent); outline-offset: -3px; }
+    .face-box.is-only { box-shadow: 0 0 0 200vmax rgba(9, 14, 23, 0.3); }
+    .face-label {
+        position: absolute;
+        bottom: 100%;
+        left: 0;
+        min-width: 1.3rem;
+        padding: 0 0.3rem;
+        background: var(--accent);
         color: var(--bg);
-        font-size: 0.7rem;
+        font-size: 0.8125rem;
         font-weight: 800;
-        padding: 0.1rem 0.4rem;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        white-space: nowrap;
-    }
-    @keyframes pulse-border {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.4); }
-        50% { box-shadow: 0 0 0 6px rgba(20, 184, 166, 0); }
-    }
-    .btn-manual {
-        background-color: var(--bg);
-        border-color: var(--primary);
-        color: var(--primary);
-        font-size: 0.9rem;
-        padding: 0.6rem 1.2rem;
-    }
-    .btn-manual:hover {
-        background-color: var(--primary);
-        color: var(--bg);
-    }
-    .btn-manual.active {
-        background-color: var(--primary);
-        color: var(--bg);
-    }
-    .btn-skip {
-        background-color: var(--bg);
-        border-color: var(--text-muted);
-        color: var(--text-muted);
-        font-size: 1.1rem;
-        padding: 1rem 2rem;
-    }
-    .btn-skip:hover {
-        border-color: var(--primary);
-        color: var(--primary);
-        box-shadow: 6px 6px 0px rgba(20, 184, 166, 0.2);
-    }
-    .btn-undo {
-        background-color: var(--bg);
-        border-color: var(--warning, #f59e0b);
-        color: var(--warning, #f59e0b);
-        font-size: 0.9rem;
-        padding: 0.6rem 1.25rem;
-    }
-    .btn-undo:hover {
-        background-color: var(--warning, #f59e0b);
-        color: var(--bg);
-        box-shadow: 6px 6px 0px rgba(245, 158, 11, 0.2);
-    }
-    .manual-controls {
-        display: flex;
-        gap: 0.75rem;
-        align-items: center;
-        justify-content: center;
-        margin-top: 0.25rem;
-        margin-bottom: 0.75rem;
-        flex-wrap: wrap;
-    }
-    .manual-controls .hint {
-        color: var(--text-muted);
-        font-size: 0.85rem;
-    }
-    .hotkey-hints {
-        display: flex;
-        justify-content: center;
-        gap: 1.5rem;
-        margin-top: 1rem;
-        flex-wrap: wrap;
-        color: var(--text-muted);
-        font-size: 0.85rem;
-    }
-    .hotkey-hints kbd {
-        display: inline-block;
-        padding: 0.15em 0.45em;
-        font-family: inherit;
-        font-size: 0.85em;
-        border: 1px solid var(--border);
-        border-radius: 4px;
-        background: var(--surface);
-        color: var(--text-main);
-        margin-right: 0.25em;
-        min-width: 1.5em;
+        line-height: 1.45;
         text-align: center;
     }
-    .single-face-controls {
+    .face-box.label-inside .face-label { bottom: auto; top: 0; }
+    /* Labels-off toggle: the frames stay, the tags that can cover a neighbour go. */
+    .image-wrapper.hide-labels .face-label { display: none; }
+
+    .caption { display: flex; align-items: center; flex-wrap: wrap; gap: 0 0.5rem; margin-top: 0.4rem; }
+    .caption .file {
+        flex: 1 1 10rem;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    /* --- The answer --- */
+    .decide { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.75rem; }
+    .decide.is-lineup { grid-template-columns: 1fr auto; }
+    .answer { gap: 0.6rem; min-height: 3.5rem; padding: 0.5rem 0.75rem; font-size: 1.125rem; letter-spacing: 0.04em; }
+    .answer svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+    .answer-yes { background: var(--success); border-color: var(--success); color: var(--bg); box-shadow: 5px 5px 0 rgba(16, 185, 129, 0.3); }
+    .answer-yes:hover { box-shadow: 7px 7px 0 rgba(16, 185, 129, 0.45); color: var(--bg); }
+    .answer-no { border-color: var(--text-muted); color: var(--text-main); box-shadow: 5px 5px 0 rgba(148, 163, 184, 0.2); }
+    .answer-no:hover { border-color: var(--text-main); box-shadow: 7px 7px 0 rgba(148, 163, 184, 0.35); color: var(--text-main); }
+    .answer-no svg { color: var(--danger); }
+    .skip { justify-content: center; }
+
+    /* --- Drawing a missed face --- */
+    /* The instruction takes the file name's place under the photo: laid over the photo it
+       covered up to a quarter of it on a phone, and possibly the very face to be drawn. */
+    .draw-hint { flex: 1 1 10rem; min-width: 0; color: var(--text-main); font-size: 0.875rem; font-weight: 600; line-height: 1.35; }
+    .stage:has(.drawing-mode) .file, .stage:has(.drawing-mode) #btnToggleLabels { display: none; }
+    .image-wrapper.drawing-mode { cursor: crosshair; touch-action: none; }
+    .image-wrapper.drawing-mode .face-box { pointer-events: none; opacity: 0.5; box-shadow: none; }
+    .draw-rect { position: absolute; z-index: 5; border: 3px dashed var(--primary); background: rgba(20, 184, 166, 0.15); pointer-events: none; }
+
+    /* --- Saving: the choice stays in view, the rest steps back --- */
+    .classify.is-busy .desk { pointer-events: none; }
+    .classify.is-busy .answer:not(.is-chosen), .classify.is-busy .face-card:not(.is-chosen), .classify.is-busy .skip { opacity: 0.35; }
+    .is-chosen .crop::after {
+        content: '✓';
+        position: absolute;
+        inset: 0;
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-        width: 100%;
-        max-width: 600px;
-    }
-    .single-face-controls .btn-skip:nth-child(3) {
-        grid-column: 1 / -1;
-        max-width: 50%;
-        justify-self: center;
-    }
-    .btn-yes {
-        background-color: var(--success);
-        border-color: var(--success);
-        /* White on --success is 2.5:1; the page background colour reads at 5.4:1. */
+        place-items: center;
+        background: color-mix(in srgb, var(--success) 70%, transparent);
         color: var(--bg);
-        font-size: 1.25rem;
-        padding: 1.5rem;
-        box-shadow: 6px 6px 0px rgba(16, 185, 129, 0.3);
+        font-size: 2.25rem;
+        font-weight: 900;
     }
-    .btn-yes:hover {
-        background-color: var(--success-hover);
-        box-shadow: 8px 8px 0px rgba(16, 185, 129, 0.5);
-        color: var(--bg);
-    }
-    .btn-no {
-        background-color: var(--danger);
-        border-color: var(--danger);
-        color: var(--bg);
-        font-size: 1.25rem;
-        padding: 1.5rem;
-        box-shadow: 6px 6px 0px rgba(239, 68, 68, 0.3);
-    }
-    .btn-no:hover {
-        background-color: var(--danger-hover);
-        box-shadow: 8px 8px 0px rgba(239, 68, 68, 0.5);
-        color: var(--bg);
-    }
-    .header-project-link { color: var(--text-main); text-decoration: none; }
-    .badge-review { font-size: 0.75rem; padding: 0.25rem 0.5rem; background-color: var(--warning); color: var(--bg); }
-    .badge-remaining { font-size: 0.75rem; padding: 0.25rem 0.5rem; }
-    .empty-card { text-align: center; padding: 4rem 2rem; width: 100%; }
-    .empty-card h2 { border: none; color: var(--success); }
-    .empty-card-text { color: var(--text-muted); font-size: 1.25rem; }
-    .empty-card-subtext { color: var(--text-muted); font-size: 1.1rem; }
-    .empty-card-skipped { color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem; }
-    .empty-card-actions { margin-top: 2rem; }
-    .btn-inline-link { background: none; border: none; color: var(--primary); cursor: pointer; font: inherit; padding: 0; }
-    .btn-back-muted { border-color: var(--text-muted); color: var(--text-muted); }
-    .btn-back-muted-spaced { border-color: var(--text-muted); color: var(--text-muted); margin-right: 1rem; }
-    .review-banner { background: rgba(245, 158, 11, 0.1); border: 2px solid var(--warning); padding: 0.4rem 1rem; margin-bottom: 0.5rem; width: 100%; text-align: center; }
-    .review-banner-title { color: var(--warning); font-weight: 700; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
-    .review-banner-desc { color: var(--text-muted); font-size: 0.8rem; margin-left: 0.5rem; }
-    .undo-wrap { margin-top: 0.5rem; text-align: center; }
-
-    /* Desktop short screens: compress vertical spacing so image is visible without scroll */
-    @media (min-width: 601px) and (max-height: 900px) {
-        body > nav:not(:has(+ .system-banner)) { margin-bottom: 0.5rem !important; }
-        .image-wrapper { margin-bottom: 0.5rem; }
-        .image-wrapper img { max-height: calc(100vh - 16rem); }
-        .hotkey-hints { margin-top: 0.5rem; }
+    .busy-note {
+        position: fixed;
+        z-index: 1000;
+        top: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: none;
+        padding: 0.6rem 1.25rem;
+        background: var(--surface);
+        border: 2px solid var(--primary);
+        color: var(--text-main);
+        font-weight: 700;
     }
 
+    /* --- Finished --- */
+    .done { max-width: 34rem; margin: 2rem auto 0; padding: 3rem 2rem; text-align: center; }
+    .done .portrait { width: 9rem; margin: 0 auto 1.5rem; border-color: var(--success); overflow: visible; }
+    .done .tick {
+        position: absolute;
+        right: -0.9rem;
+        bottom: -0.9rem;
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        background: var(--success);
+        color: var(--bg);
+    }
+    .done .tick svg { width: 1.5rem; height: 1.5rem; }
+    .done h1 { font-size: clamp(1.6rem, 6vw, 2.25rem); margin-bottom: 0.75rem; }
+    .done p { color: var(--text-muted); font-size: 1.0625rem; }
+    .done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.75rem; }
+    .done-skipped { margin-top: 1.25rem; }
+
+    /* Below 600px of height (a phone on its side, a heavily zoomed page) the panel would not
+       fit beside the photo, so those get the stacked layout whatever their width. */
+    @media (min-width: 900px) and (min-height: 600px) {
+        .desk {
+            grid-template-columns: minmax(0, 1fr) 23.5rem;
+            grid-template-rows: auto minmax(7rem, 1fr) auto;
+            gap: 1.25rem 0;
+            height: clamp(24rem, calc(100vh - var(--chrome, 13.5rem)), 50rem);
+        }
+        /* A single face has no lineup; let that empty row give space back to the
+           question when the translated heading wraps on a short screen. */
+        .desk:has(.compare) { grid-template-rows: auto minmax(0, 1fr) auto; }
+        .stage { grid-area: 1 / 1 / 4 / 2; margin-right: 1.5rem; }
+        .image-wrapper { flex: 1; min-height: 0; }
+        #classifyImg { position: absolute; inset: 0; width: auto; margin: auto; max-width: 100%; max-height: 100%; }
+        /* The panel behind the question, the faces and the answer, with the corner
+           brackets the project page's cards use. */
+        .desk::before, .desk::after { content: ''; grid-area: 1 / 2 / 4 / 3; pointer-events: none; }
+        .desk::before {
+            border: 2px solid var(--border);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.4);
+            background: linear-gradient(160deg, var(--surface), var(--bg));
+        }
+        .desk::after {
+            background:
+                linear-gradient(var(--accent) 0 0) 0 0 / 18px 3px no-repeat,
+                linear-gradient(var(--accent) 0 0) 0 0 / 3px 18px no-repeat,
+                linear-gradient(var(--accent) 0 0) 100% 0 / 18px 3px no-repeat,
+                linear-gradient(var(--accent) 0 0) 100% 0 / 3px 18px no-repeat,
+                linear-gradient(var(--accent) 0 0) 0 100% / 18px 3px no-repeat,
+                linear-gradient(var(--accent) 0 0) 0 100% / 3px 18px no-repeat,
+                linear-gradient(var(--accent) 0 0) 100% 100% / 18px 3px no-repeat,
+                linear-gradient(var(--accent) 0 0) 100% 100% / 3px 18px no-repeat;
+        }
+        .ask, .lineup, .decide { grid-column: 2; z-index: 1; }
+        .ask { grid-row: 1; padding: 1.5rem 1.5rem 0; }
+        .ask-title { font-size: 1.625rem; }
+        .lineup { grid-row: 2; overflow-y: auto; padding: 4px 1.5rem 8px; }
+        .decide, .decide.is-lineup { grid-row: 3; grid-template-columns: 1fr 1fr; gap: 0.75rem 1rem; padding: 0 1.5rem 0.75rem; }
+        .decide.is-lineup .answer, .decide .skip { grid-column: 1 / -1; }
+    }
+
+    @media (min-width: 900px) and (min-height: 600px) and (max-height: 800px) {
+        body > nav { padding: 0.75rem 0; }
+        body > nav:not(:has(+ .system-banner)) { margin-bottom: 0.75rem; }
+        .desk { --chrome: 12rem; grid-template-rows: auto minmax(0, 1fr) auto; }
+        .ask { padding-top: 1.1rem; }
+        .ask-title { font-size: 1.375rem; }
+        .compare { grid-template-columns: repeat(2, 8.5rem); margin-top: 0.75rem; }
+    }
+
+    @media (max-width: 899px), (height < 600px) {
+        /* The answer stays under the thumb however tall the photo is. */
+        .decide {
+            position: sticky;
+            bottom: 0;
+            z-index: 60;  /* above the mascot, which walks along the bottom edge */
+            margin: 0 -1.5rem;
+            padding: 0.75rem 1.5rem calc(0.75rem + env(safe-area-inset-bottom));
+            background: var(--bg);
+            border-top: 2px solid var(--border);
+        }
+        .ask-lineup .portrait { width: 4.5rem; }
+        .compare { max-width: 26rem; margin-top: 0.75rem; }
+        .answer { min-height: 3.25rem; box-shadow: none; }
+    }
     @media (max-width: 600px) {
-        body > nav:not(:has(+ .system-banner)) { margin-bottom: 0.5rem !important; }
-        
-        .classify-header { margin-top: 0.5rem; margin-bottom: 0.25rem; padding: 0 0.5rem; }
-        .classify-header h1 { font-size: 0.95rem; min-width: 0; }
-        .classify-header .face-info { margin-top: 0.25rem; font-size: 0.7rem; }
-        
-        .classification-container { display: flex; flex-direction: column; width: 100%; }
-        
-        .review-banner { padding: 0.4rem; margin-bottom: 0.25rem; }
-        
-        .classify-hint { font-size: 0.8rem; margin-bottom: 0.25rem; padding: 0 0.5rem; line-height: 1.3; }
-        .classify-hint strong { font-size: 1.1em; }
-        
-        .image-wrapper {
-            margin-bottom: 0.5rem;
-            min-height: 150px;
-            border-width: 2px;
-            box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.5);
-            width: 100%;
-        }
-        .image-wrapper img { max-height: 45vh; margin: 0 auto; }
-        
-        .single-face-controls { gap: 0.5rem; }
-        
-        .btn-yes, .btn-no, .btn-none {
-            font-size: 1.1rem;
-            padding: 0.8rem 0.25rem;
-            box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
-            letter-spacing: -0.02em;
-        }
-        .btn-yes { box-shadow: 4px 4px 0px rgba(16, 185, 129, 0.3); }
-        .btn-yes:active { box-shadow: 2px 2px 0px rgba(16, 185, 129, 0.3); transform: translate(2px, 2px); }
-        .btn-no { box-shadow: 4px 4px 0px rgba(239, 68, 68, 0.3); }
-        .btn-no:active { box-shadow: 2px 2px 0px rgba(239, 68, 68, 0.3); transform: translate(2px, 2px); }
-        
-        .btn-skip { font-size: 1rem; padding: 0.8rem 0.5rem; }
-        
-        .undo-wrap { margin-top: 0.25rem; margin-bottom: 0.5rem; }
-        .btn-undo { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
-        
-        .manual-controls { margin-bottom: 0.5rem; margin-top: 0.25rem; }
-        .manual-controls .btn-manual { font-size: 0.8rem; padding: 0.5rem 1rem; }
-        
-        .hotkey-hints { display: none; }
-        
-        .empty-card { padding: 2rem 1rem; }
-        .empty-card h2 { font-size: 1.5rem; }
-        .empty-card-text { font-size: 1rem; }
-        .empty-card-subtext, .empty-card-skipped { font-size: 0.85rem; }
+        body > nav { padding: 0.75rem 0; }
+        .decide { margin: 0 -1rem; padding-left: 1rem; padding-right: 1rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+        .decide.is-lineup { grid-template-columns: minmax(0, 1fr) auto; }
+        .answer { padding: 0.5rem 0.25rem; gap: 0.35rem; font-size: 1rem; }
+        .answer svg { width: 1rem; height: 1rem; }
+        .skip { max-width: 6.5rem; line-height: 1.25; }
+        .caption .file { flex-basis: 100%; }
+        .caption .quiet-btn:first-of-type { margin-left: -0.5rem; }
     }
-
-    /* Phones & tablets (touch input): the image spans the full content width.
-       Without this, the "desktop short screen" rule above collapses it on a
-       landscape phone (100vh - 16rem = ~184px cap) and the mobile rule caps
-       portrait photos at 45vh — the image never reaches the screen width.
-       "FACE N" labels and the keyboard hotkey hints are unreadable/unusable
-       on touch screens; desktop (hover + fine pointer) is unchanged. */
+    @media (max-width: 380px) {
+        /* Keep the full answer text and let the shortcut key take priority over the icon. */
+        .answer svg { display: none; }
+    }
+    @media (height < 600px) and (min-width: 600px) {
+        body > nav { padding: 0.25rem 0; }
+        body > nav:not(:has(+ .system-banner)) { margin-bottom: 0.25rem; }
+        .desk { grid-template-columns: 15rem minmax(0, 1fr); }
+        .lineup { grid-column: 1 / -1; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); }
+        .lineup.is-pair, .lineup.is-crowd { grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); }
+        .decide { grid-column: 1 / -1; padding-top: 0.5rem; padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
+        .answer { min-height: 2.75rem; }
+    }
     @media (hover: none) and (pointer: coarse) {
-        .image-wrapper { width: 100%; }
-        .image-wrapper img { max-height: none; margin: 0 auto; }
-        .image-wrapper:not(.show-labels) .face-label { display: none; }
-        .hotkey-hints { display: none; }
+        .kbd { display: none; }
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="classification-container">
-    {% if image is none %}
-        {% if model_review_count > 0 and not reviewing_model %}
-        {# Unclassified done, but model rejections available for review #}
-        <div class="card empty-card">
-            <h2>{{ _('All Classified!') }}</h2>
-            <p class="empty-card-text">{{ _('No more unclassified faces. However, the model rejected some faces you might want to review.') }}</p>
-            <p class="empty-card-subtext">
-                {{ ngettext('%(num)d image with model-rejected faces to review.', '%(num)d images with model-rejected faces to review.', model_review_count, num=model_review_count) }}
-            </p>
-            {% if skipped_count > 0 %}
-            <p class="empty-card-skipped">
-                {{ ngettext('%(num)d skipped image.', '%(num)d skipped images.', skipped_count, num=skipped_count) }}
-                <form action="{{ url_for('clear_skips', project_id=project.id) }}" method="post" style="display: inline;">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <button type="submit" class="btn-inline-link">{{ _('Show skipped') }}</button>
-                </form>
-            </p>
-            {% endif %}
-            <div class="empty-card-actions">
-                <a href="{{ url_for('classify', project_id=project.id) }}" class="btn btn-primary btn-back-muted-spaced">{{ _('Review Model Rejections') }}</a>
-                <a href="{{ url_for('project_detail', project_id=project.id) }}" class="btn btn-back-muted">{{ _('Back to Project') }}</a>
-            </div>
+{% set person = project.label or project.wikidata_qid %}
+{% set person_html %}<span class="ask-name">{{ person }}</span>{% endset %}
+{% if image is none %}
+    {% set total_skipped = skipped_count + skipped_review_count %}
+    {% set can_review = model_review_count > 0 and not reviewing_model %}
+<div class="classify">
+    <section class="decorated-card done">
+        {% if project.p18_thumb_url %}
+        <div class="portrait">
+            <img src="{{ project.p18_thumb_url }}" alt="{{ person }}">
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span>
         </div>
+        {% endif %}
+        {% if can_review %}
+        <h1>{{ _('All Classified!') }}</h1>
+        <p>{{ _('No more unclassified faces. However, the model rejected some faces you might want to review.') }}</p>
+        <p>{{ ngettext('%(num)d image with model-rejected faces to review.', '%(num)d images with model-rejected faces to review.', model_review_count, num=model_review_count) }}</p>
         {% else %}
-        <div class="card empty-card">
-            <h2>{{ _('All Caught Up!') }}</h2>
-            <p class="empty-card-text">{{ _('No more faces to classify for this project right now.') }}</p>
-            {% if skipped_count > 0 or skipped_review_count > 0 %}
-            {% set total_skipped = skipped_count + skipped_review_count %}
-            <p class="empty-card-skipped">
-                {{ ngettext('%(num)d skipped image.', '%(num)d skipped images.', total_skipped, num=total_skipped) }}
-                <form action="{{ url_for('clear_skips', project_id=project.id) }}" method="post" style="display: inline;">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <button type="submit" class="btn-inline-link">{{ _('Show skipped') }}</button>
-                </form>
-            </p>
-            {% endif %}
-            <div class="empty-card-actions">
-                <a href="{{ url_for('project_detail', project_id=project.id) }}" class="btn btn-primary">{{ _('Back to Project') }}</a>
-            </div>
-        </div>
+        <h1>{{ _('All Caught Up!') }}</h1>
+        <p>{{ _('No more faces to classify for this project right now.') }}</p>
         {% endif %}
-    {% else %}
-        <div class="classify-header">
-            <h1><a href="{{ url_for('project_detail', project_id=project.id) }}" class="header-project-link" title="{{ _('Back to Project') }}" aria-label="{{ _('Back to Project') }}">&larr; {{ project.label or project.wikidata_qid }}</a></h1>
-            {% if reviewing_model %}
-            <span class="badge badge-review">
-                {{ ngettext('%(num)d review', '%(num)d reviews', model_review_count, num=model_review_count) }}
-            </span>
-            {% else %}
-            <span class="badge badge-info badge-remaining">
-                {{ ngettext('%(num)d remaining', '%(num)d remaining', remaining, num=remaining) }}
-            </span>
+        <div class="done-actions">
+            {% if can_review %}
+            <a href="{{ url_for('classify', project_id=project.id) }}" class="btn btn-primary">{{ _('Review Model Rejections') }}</a>
             {% endif %}
-            {% set clean_title = image.file_title[5:] if image.file_title.startswith('File:') else image.file_title %}
-            <div class="face-info"><a href="https://commons.wikimedia.org/wiki/{{ image.file_title | urlencode }}" target="_blank" rel="noopener">{{ clean_title }}</a></div>
+            <a href="{{ url_for('project_detail', project_id=project.id) }}" class="btn{% if not can_review %} btn-primary{% endif %}">{{ _('Back to Project') }}</a>
         </div>
-
-        {% if reviewing_model %}
-        <div class="review-banner">
-            <span class="review-banner-title">{{ _('Model Review') }}</span>
-            <span class="review-banner-desc">{{ _('The model classified these faces as not matching. Confirm or correct below.') }}</span>
-        </div>
+        {% if total_skipped > 0 %}
+        <form class="done-skipped" action="{{ url_for('clear_skips', project_id=project.id) }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="quiet-btn">{{ ngettext('%(num)d skipped image.', '%(num)d skipped images.', total_skipped, num=total_skipped) }} <u>{{ _('Show skipped') }}</u></button>
+        </form>
         {% endif %}
-
-        {% if faces | length > 1 %}
-            {% if reviewing_model %}
-                <p class="classify-hint">{{ _('Click on the face if it actually is') }} <strong>{{ project.label or project.wikidata_qid }}</strong>{{ _(', or press "None" to confirm the model\'s rejection.') }}</p>
-            {% else %}
-                <p class="classify-hint">{{ _('Click on the face of') }} <strong>{{ project.label or project.wikidata_qid }}</strong>{{ _(', or press "None" if they are not in this photo.') }}</p>
-            {% endif %}
-        {% elif reviewing_model %}
-            <p class="classify-hint">{{ _('The model says this is not') }} <strong>{{ project.label or project.wikidata_qid }}</strong>{{ _('. Is that correct?') }}</p>
-        {% endif %}
-
-        <div class="manual-controls">
-            <button class="btn btn-manual" id="btnDrawFace" type="button" data-action="toggle-draw" aria-pressed="false" title="{{ _('Draw a box around a missed face') }}">{{ _('+ Add Missing Face') }}</button>
-            {% if faces | length > 1 %}
-            <button class="btn btn-manual" id="btnToggleLabels" type="button" data-action="toggle-labels" aria-pressed="true" title="{{ _('Show or hide the face labels') }}">{{ _('Hide labels') }}</button>
-            {% endif %}
-            <span class="hint" id="drawHint" style="display: none;">{{ _('Click and drag on the image to draw a face box. Press Esc to cancel.') }}</span>
-        </div>
-
-        <div class="image-wrapper" id="imageWrapper">
-            <img id="classifyImg"
-                 src="{{ commons_thumb_url(image.file_title, 1280) }}"
-                 alt="{{ _('Image to classify') }}" loading="eager">
-            {% for face in faces %}
-            <div class="face-box{% if reviewing_model %} review-face{% endif %}" data-face-id="{{ face.face_id }}"
-                 data-bbox-top="{{ face.bbox_top }}"
-                 data-bbox-right="{{ face.bbox_right }}"
-                 data-bbox-bottom="{{ face.bbox_bottom }}"
-                 data-bbox-left="{{ face.bbox_left }}"
-                 role="button" tabindex="0" aria-label="{{ _('Face %(num)d', num=loop.index) }}">
-                {% if faces | length > 1 and loop.index <= 9 %}
-                <span class="face-label">{{ _('Face %(num)d', num=loop.index) }}</span>
-                {% endif %}
-            </div>
-            {% endfor %}
-        </div>
-
-        <div class="controls">
-            {% if faces | length == 1 %}
-                <div class="single-face-controls">
-                    {% if reviewing_model %}
-                    <button class="btn btn-yes" type="button" data-action="select-face" data-face-id="{{ faces[0].face_id }}">{{ _('Yes') }} &mdash; {{ _('Override Model') }}</button>
-                    <button class="btn btn-no" type="button" data-action="select-none">{{ _('No') }} &mdash; {{ _('Confirm Rejection') }}</button>
-                    {% else %}
-                    <button class="btn btn-yes" type="button" data-action="select-face" data-face-id="{{ faces[0].face_id }}">{{ _('Yes') }} &mdash; {{ _('Target') }}</button>
-                    <button class="btn btn-no" type="button" data-action="select-none">{{ _('No') }} &mdash; {{ _('Not Target') }}</button>
-                    {% endif %}
-                    <button class="btn btn-skip" type="button" data-action="skip">{{ _('Skip') }}</button>
-                </div>
-                <div class="hotkey-hints">
-                    <span><kbd>Y</kbd> {{ _('Yes') }}</span>
-                    <span><kbd>N</kbd> {{ _('No') }}</span>
-                    <span><kbd>S</kbd> {{ _('Skip') }}</span>
-                    {% if has_undo %}<span><kbd>Z</kbd> {{ _('Undo') }}</span>{% endif %}
-                </div>
-            {% else %}
-                <div class="single-face-controls">
-                    <button class="btn btn-none" type="button" data-action="select-none">{{ _('None of These') }}</button>
-                    <button class="btn btn-skip" type="button" data-action="skip">{{ _('Skip') }}</button>
-                </div>
-                <div class="hotkey-hints">
-                    {% for face in faces %}{% if loop.index <= 9 %}<span><kbd>{{ loop.index }}</kbd> {{ _('Face %(num)d', num=loop.index) }}</span>{% endif %}{% endfor %}
-                    <span><kbd>H</kbd> {{ _('Labels') }}</span>
-                    <span><kbd>N</kbd> {{ _('None') }}</span>
-                    <span><kbd>S</kbd> {{ _('Skip') }}</span>
-                    {% if has_undo %}<span><kbd>Z</kbd> {{ _('Undo') }}</span>{% endif %}
-                </div>
-            {% endif %}
-        </div>
-        {% if has_undo %}
-        <div class="undo-wrap">
-            <button class="btn btn-undo" id="undoBtn" type="button" data-action="undo">↩ {{ _('Undo Last') }}</button>
-        </div>
-        {% endif %}
-    {% endif %}
+    </section>
 </div>
+{% else %}
+{% set single = faces | length == 1 %}
+{% set photo_url = commons_thumb_url(image.file_title, 1280) %}
+{% set clean_title = image.file_title[5:] if image.file_title.startswith('File:') else image.file_title %}
+{% macro reference() %}<span class="portrait"><img src="{{ project.p18_thumb_url }}" alt="{{ _('Reference portrait of %(name)s', name=person) }}"></span>{% endmacro %}
+<div class="classify{% if reviewing_model %} is-review{% endif %}" id="classifyRoot">
+    <div class="classify-top">
+        <a class="quiet-btn back" href="{{ url_for('project_detail', project_id=project.id) }}">&larr; {{ _('Back to Project') }}</a>
+        {% if has_undo %}
+        <button class="quiet-btn" id="undoBtn" type="button" data-action="undo" aria-keyshortcuts="z">↩ {{ _('Undo Last') }} <span class="kbd" aria-hidden="true">Z</span></button>
+        {% endif %}
+        <span class="left">
+            {%- if reviewing_model -%}
+            {{ ngettext('%(num)d photo to review', '%(num)d photos to review', model_review_count, num=model_review_count) }}
+            {%- else -%}
+            {{ ngettext('%(num)d photo left', '%(num)d photos left', remaining, num=remaining) }}
+            {%- endif -%}
+        </span>
+    </div>
 
-<div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite">{{ _('Saving...') }}</div>
+    <div class="desk">
+        <section class="ask">
+            {% if single %}
+            <h1 class="ask-title">{{ _('Is this %(name)s?', name=person_html) }}</h1>
+            {% if reviewing_model %}<p class="ask-note">{{ _('The model said no. You decide.') }}</p>{% endif %}
+            <div class="compare">
+                {% if project.p18_thumb_url %}
+                <figure class="ref">{{ reference() }}<figcaption>{{ _('Reference') }}</figcaption></figure>
+                {% endif %}
+                <figure>
+                    <span class="crop" data-crop-for="{{ faces[0].face_id }}"><img src="{{ photo_url }}" alt=""></span>
+                    <figcaption>{{ _('In this photo') }}</figcaption>
+                </figure>
+            </div>
+            {% else %}
+            <div class="ask-lineup">
+                {% if project.p18_thumb_url %}<div class="ref">{{ reference() }}</div>{% endif %}
+                <div>
+                    <h1 class="ask-title">{{ _('Which one is %(name)s?', name=person_html) }}</h1>
+                </div>
+            </div>
+            <p class="ask-note">{% if reviewing_model %}{{ _('The model said none of them. You decide.') }}{% else %}{{ _('Pick the matching face, in the photo or among the close-ups.') }}{% endif %}</p>
+            {% endif %}
+        </section>
+
+        <figure class="stage">
+            <div class="image-wrapper" id="imageWrapper">
+                <img class="backdrop" src="{{ photo_url }}" alt="" aria-hidden="true" draggable="false">
+                <img id="classifyImg" src="{{ photo_url }}" alt="{{ _('Image to classify') }}" loading="eager" draggable="false">
+                {# Pointer shortcut only: the panel holds the keyboard and screen-reader controls. #}
+                {% for face in faces %}
+                <div class="face-box" data-face-id="{{ face.face_id }}"
+                     data-bbox-top="{{ face.bbox_top }}"
+                     data-bbox-right="{{ face.bbox_right }}"
+                     data-bbox-bottom="{{ face.bbox_bottom }}"
+                     data-bbox-left="{{ face.bbox_left }}"
+                     aria-hidden="true">
+                    {% if not single and loop.index <= 9 %}<span class="face-label">{{ loop.index }}</span>{% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            <figcaption class="caption">
+                <a class="file" href="https://commons.wikimedia.org/wiki/{{ image.file_title | urlencode }}" target="_blank" rel="noopener" title="{{ clean_title }}">{{ clean_title }}</a>
+                <span class="draw-hint" id="drawHint" role="status" style="display: none;"></span>
+                {% if not single %}
+                <button class="quiet-btn" id="btnToggleLabels" type="button" data-action="toggle-labels" aria-keyshortcuts="h"><span class="text">{{ _('Hide numbers') }}</span> <span class="kbd" aria-hidden="true">H</span></button>
+                {% endif %}
+                <button class="quiet-btn" id="btnDrawFace" type="button" data-action="toggle-draw" aria-pressed="false" title="{{ _('Draw a box around a missed face') }}">{{ _('+ Add Missing Face') }}</button>
+            </figcaption>
+        </figure>
+
+        {% if not single %}
+        <ul class="lineup{% if faces | length == 2 %} is-pair{% elif faces | length > 9 %} is-crowd{% endif %}">
+            {% for face in faces %}
+            <li><button class="face-card" type="button" data-action="select-face" data-face-id="{{ face.face_id }}" aria-label="{{ _('Face %(num)d', num=loop.index) }}"{% if loop.index <= 9 %} aria-keyshortcuts="{{ loop.index }}"{% endif %}>
+                <span class="crop" data-crop-for="{{ face.face_id }}"><img src="{{ photo_url }}" alt=""></span>
+                {% if loop.index <= 9 %}<span class="num" aria-hidden="true">{{ loop.index }}</span>{% endif %}
+            </button></li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <div class="decide{% if not single %} is-lineup{% endif %}">
+            {% if single %}
+            <button class="btn answer answer-yes" type="button" data-action="select-face" data-face-id="{{ faces[0].face_id }}" aria-keyshortcuts="y">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>
+                {{ _('Yes') }} <span class="kbd" aria-hidden="true">Y</span></button>
+            {% endif %}
+            <button class="btn answer answer-no" type="button" data-action="select-none" aria-keyshortcuts="n">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+                {% if single %}{{ _('No') }}{% else %}{{ _('None of These') }}{% endif %} <span class="kbd" aria-hidden="true">N</span></button>
+            <button class="quiet-btn skip" type="button" data-action="skip" aria-keyshortcuts="s">{{ _('Not sure, skip') }} <span class="kbd" aria-hidden="true">S</span></button>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="busy-note" id="loadingOverlay" role="status" aria-live="polite">{{ _('Saving...') }}</div>
 
 {% if image %}
 <script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='wikivisage-common.js', v=app_version) }}"></script>
@@ -590,8 +538,10 @@
         imageError: {{ _('The image could not be loaded. Please reload the page.')|tojson }},
         cancelDrawing: {{ _('Cancel Drawing')|tojson }},
         addMissingFace: {{ _('+ Add Missing Face')|tojson }},
-        hideLabels: {{ _('Hide labels')|tojson }},
-        showLabels: {{ _('Show labels')|tojson }},
+        drawHint: {{ _('Click and drag on the image to draw a face box. Press Esc to cancel.')|tojson }},
+        drawHintTouch: {{ _('Drag a finger across the face to draw a box around it.')|tojson }},
+        hideLabels: {{ _('Hide numbers')|tojson }},
+        showLabels: {{ _('Show numbers')|tojson }},
         errorPrefix: {{ _('Error: {message}')|tojson }},
         unknownError: {{ _('Unknown error')|tojson }}
     };
@@ -600,9 +550,9 @@
     var boxes = document.querySelectorAll('.face-box');
 
     /* --- Face labels on/off ---------------------------------------------
-       The "FACE N" tags sit above the boxes and can cover small neighbouring
+       The number tags sit above the frames and can cover small neighbouring
        faces. The preference is remembered between images; without one, touch
-       devices start with labels hidden (unreadable and covering the photo)
+       devices start with labels hidden (they cover the photo)
        and desktop starts with them shown. */
     var LABELS_PREF_KEY = 'wikivisage-face-labels';
     var labelsWrapper = document.getElementById('imageWrapper');
@@ -626,8 +576,7 @@
         labelsWrapper.classList.toggle('hide-labels', !labelsVisible);
         labelsWrapper.classList.toggle('show-labels', labelsVisible);
         if (!labelsBtn) return;  /* single face: no tags to toggle */
-        labelsBtn.textContent = labelsVisible ? i18n.hideLabels : i18n.showLabels;
-        labelsBtn.setAttribute('aria-pressed', labelsVisible ? 'true' : 'false');
+        labelsBtn.querySelector('.text').textContent = labelsVisible ? i18n.hideLabels : i18n.showLabels;
     }
 
     function toggleLabels() {
@@ -676,13 +625,19 @@
             };
             var rect = bboxToDisplayRect(bbox, scaleX, scaleY, imgOffsetLeft, imgOffsetTop);
 
-            box.style.left   = rect.left + 'px';
-            box.style.top    = rect.top + 'px';
-            box.style.width  = rect.width + 'px';
-            box.style.height = rect.height + 'px';
+            /* The frame stands a little outside the detected box, clear of the features. */
+            var padX = Math.max(3, rect.width * 0.15);
+            var padY = Math.max(3, rect.height * 0.15);
+            box.style.left   = (rect.left - padX) + 'px';
+            box.style.top    = (rect.top - padY) + 'px';
+            box.style.width  = (rect.width + 2 * padX) + 'px';
+            box.style.height = (rect.height + 2 * padY) + 'px';
             box.style.display = 'block';
+            box.classList.toggle('is-small', rect.width < 40);
+            /* One small face in a larger scene: point it out. A portrait needs no help. */
+            box.classList.toggle('is-only', boxes.length === 1 && rect.height < img.clientHeight * 0.3);
 
-            if (rect.top < 22) {
+            if (rect.top - imgOffsetTop - padY < 22) {
                 box.classList.add('label-inside');
             } else {
                 box.classList.remove('label-inside');
@@ -690,29 +645,90 @@
         });
     }
 
+    /* Close-ups are the same photo, scaled and shifted inside a small window. Everything is
+       in percent of the window, so they need no second download and no resize handling. */
+    var CROP_RATIO = 4 / 5;
+    function placeCrops() {
+        if (!img.naturalWidth || !img.naturalHeight) return;
+        var refW = detectionWidth || img.naturalWidth;
+        var refH = detectionHeight || img.naturalHeight;
+        boxes.forEach(function(box) {
+            var crop = document.querySelector('[data-crop-for="' + box.dataset.faceId + '"] img');
+            if (!crop) return;
+            var l = +box.dataset.bboxLeft, t = +box.dataset.bboxTop;
+            var w = +box.dataset.bboxRight - l, h = +box.dataset.bboxBottom - t;
+            if (!(w > 0 && h > 0)) return;
+            /* Prefer some context, but never clip the face to fill the frame. If the
+               crop is larger than the photo in one dimension, centre the photo there. */
+            var minH = Math.max(w / CROP_RATIO, h);
+            var cropH = Math.max(minH, Math.min(minH * 1.6, refH, refW / CROP_RATIO));
+            var cropW = cropH * CROP_RATIO;
+            var x = cropW > refW ? (refW - cropW) / 2 : Math.max(0, Math.min(l + w / 2 - cropW / 2, refW - cropW));
+            var y = cropH > refH ? (refH - cropH) / 2 : Math.max(0, Math.min(t + h / 2 - cropH / 2, refH - cropH));
+            crop.style.width = (refW / cropW * 100) + '%';
+            crop.style.height = (refH / cropH * 100) + '%';
+            crop.style.left = (-x / cropW * 100) + '%';
+            crop.style.top = (-y / cropH * 100) + '%';
+            crop.classList.add('placed');
+        });
+    }
+
+    /* No answer about a face nobody has seen: until the photo is there, and for good when it fails,
+       only Skip, Undo and Back work. selectFace() and onDrawStart() check the same flag, for the
+       keyboard shortcuts. */
+    var photoReady = false;
+    var needsPhoto = document.querySelectorAll('.answer, .face-card, #btnDrawFace');
+    function setPhotoReady(ready) {
+        photoReady = ready;
+        needsPhoto.forEach(function(button) { button.disabled = !ready; });
+    }
+    setPhotoReady(false);
+
     function onImageReady() {
+        if (!img.naturalWidth) return;
+        setPhotoReady(true);
+        placeCrops();
         positionBoxes();
         document.getElementById('imageWrapper').classList.add('loaded');
     }
 
     img.addEventListener('load', onImageReady);
     /* Without this a broken thumbnail left the skeleton pulsing for ever. */
-    img.addEventListener('error', function() {
+    function onImageFailed() {
+        setPhotoReady(false);
         document.getElementById('imageWrapper').classList.add('loaded');
         showInlineAlert(i18n.imageError);
-    });
+    }
+    img.addEventListener('error', onImageFailed);
     window.addEventListener('resize', positionBoxes);
-    if (img.complete) onImageReady();
+    /* A photo that failed before this script ran is "complete" too, but has no size. */
+    if (img.complete) { if (img.naturalWidth) onImageReady(); else onImageFailed(); }
 
+    /* A reference portrait that fails to load leaves the page instead of a broken icon. */
+    document.querySelectorAll('.ref img').forEach(function(ref) {
+        function drop() { var holder = ref.closest('.ref'); if (holder) holder.remove(); }
+        ref.addEventListener('error', drop);
+        if (ref.complete && !ref.naturalWidth) drop();
+    });
+
+    /* A face lives in two places, the photo and the panel: point at one and both light up. */
+    function partsOf(faceId) {
+        return document.querySelectorAll('.face-box[data-face-id="' + faceId + '"], .face-card[data-face-id="' + faceId + '"]');
+    }
+    document.querySelectorAll('.face-box, .face-card').forEach(function(el) {
+        function light(on) {
+            return function() {
+                partsOf(el.dataset.faceId).forEach(function(part) { part.classList.toggle('is-lit', on); });
+            };
+        }
+        el.addEventListener('mouseenter', light(true));
+        el.addEventListener('mouseleave', light(false));
+        el.addEventListener('focus', light(true));
+        el.addEventListener('blur', light(false));
+    });
     boxes.forEach(function(box) {
         box.addEventListener('click', function() {
-            selectFace(parseInt(box.dataset.faceId));
-        });
-        box.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                selectFace(parseInt(box.dataset.faceId));
-            }
+            selectFace(parseInt(box.dataset.faceId, 10));
         });
     });
 
@@ -726,15 +742,18 @@
 
     function showBusy(text) {
         inFlight = true;
+        document.getElementById('classifyRoot').classList.add('is-busy');
         var overlay = loadingOverlay();
         /* Show first, then set the text: a live region that becomes visible with
            its text already in place is often not announced. */
-        overlay.style.display = 'flex';
+        overlay.style.display = 'block';
         overlay.textContent = text;
     }
 
     function clearBusy() {
         inFlight = false;
+        document.getElementById('classifyRoot').classList.remove('is-busy');
+        document.querySelectorAll('.is-chosen').forEach(function(el) { el.classList.remove('is-chosen'); });
         var overlay = loadingOverlay();
         overlay.style.display = 'none';
         overlay.textContent = i18n.saving;
@@ -752,8 +771,11 @@
     });
 
     function selectFace(faceId) {
-        if (inFlight) return;
+        if (inFlight || !photoReady) return;
         showBusy(i18n.saving);
+        /* Show which answer was taken: the one confirmation before the next photo. */
+        document.querySelectorAll(faceId === 'none' ? '.answer-no' : '[data-action="select-face"][data-face-id="' + faceId + '"]')
+            .forEach(function(el) { el.classList.add('is-chosen'); });
 
         var fields = {
             project_id: '{{ project.id }}',
@@ -818,7 +840,7 @@
     }
 
     /* Buttons carry data-action instead of inline onclick (the CSP forbids
-       inline handlers). Face boxes keep their own listeners above. */
+       inline handlers). Face frames keep their own listeners above. */
     document.addEventListener('click', function(e) {
         var el = e.target.closest && e.target.closest('[data-action]');
         if (!el) return;
@@ -899,12 +921,15 @@
             wrapper.classList.add('drawing-mode');
             btn.classList.add('active');
             btn.textContent = i18n.cancelDrawing;
-            hint.style.display = 'inline';
+            /* Shown first, then filled: see showBusy(). */
+            hint.style.display = 'block';
+            hint.textContent = touchPrefersLabelsHidden() ? i18n.drawHintTouch : i18n.drawHint;
         } else {
             wrapper.classList.remove('drawing-mode');
             btn.classList.remove('active');
             btn.textContent = i18n.addMissingFace;
             hint.style.display = 'none';
+            hint.textContent = '';
             removeDrawRect();
         }
     }
@@ -929,8 +954,8 @@
             clientX = e.clientX;
             clientY = e.clientY;
         }
-        /* Children are positioned from the wrapper's padding box, so its 4px
-           border (2px on phones) must not count — it put every drawn box a few
+        /* Children are positioned from the wrapper's padding box, so its
+           border must not count — it put every drawn box a few
            pixels off. The image can also be narrower than the wrapper, and a
            drag that started in the empty strip beside it produced a negative
            box the server rejected; clamp to the image itself. */
@@ -947,7 +972,7 @@
     }
 
     function onDrawStart(e) {
-        if (!drawMode) return;
+        if (!drawMode || !photoReady) return;
         if (e.type === 'mousedown' && e.button !== 0) return;
         /* Nothing to draw on until the photo is laid out. */
         if (!img.clientWidth || !img.clientHeight) return;

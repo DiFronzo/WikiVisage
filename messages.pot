@@ -1,14 +1,14 @@
 # Translations template for PROJECT.
-# Copyright (C) 2026 ORGANIZATION
+# Copyright (C) 2027 ORGANIZATION
 # This file is distributed under the same license as the PROJECT project.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
 #
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-17 23:04+0100\n"
+"POT-Creation-Date: 2027-01-01 00:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,287 +17,287 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:305 app.py:2311 app.py:2753 app.py:3014 app.py:3154 app.py:3570
-#: app.py:3645 app.py:3790 app.py:3911 app.py:4259 app.py:4380 app.py:4428
-#: app.py:4471 app.py:4507 app.py:4564 app.py:4639 app.py:4813 app.py:4843
-#: app.py:4879
+#: app.py:310 app.py:2434 app.py:2876 app.py:3137 app.py:3277 app.py:3693
+#: app.py:3768 app.py:3913 app.py:4034 app.py:4382 app.py:4507 app.py:4555
+#: app.py:4598 app.py:4634 app.py:4691 app.py:4766 app.py:4940 app.py:4970
+#: app.py:5006
 msgid "Invalid CSRF token"
 msgstr ""
 
-#: app.py:308 app.py:5200
+#: app.py:313 app.py:5368
 msgid "Bad request"
 msgstr ""
 
-#: app.py:370 app.py:406
+#: app.py:375 app.py:411
 msgid "Your session has expired. Please log in again."
 msgstr ""
 
-#: app.py:598
+#: app.py:606
 msgid "Invalid bounding box dimensions"
 msgstr ""
 
-#: app.py:607
+#: app.py:615
 msgid "Bounding box out of allowed range"
 msgstr ""
 
-#: app.py:620 app.py:2761 app.py:3402
+#: app.py:628 app.py:2884 app.py:3525
 msgid "Missing required fields"
 msgstr ""
 
-#: app.py:624 app.py:2767 app.py:3409
+#: app.py:632 app.py:2890 app.py:3532
 msgid "Invalid field values"
 msgstr ""
 
-#: app.py:645
+#: app.py:653
 msgid "Too many face IDs in dismiss list"
 msgstr ""
 
-#: app.py:674
+#: app.py:682
 msgid "This image could not be read by the face detection service."
 msgstr ""
 
-#: app.py:677
+#: app.py:685
 msgid "Face detection service is unavailable. Please try again in a moment."
 msgstr ""
 
-#: app.py:680
+#: app.py:688
 msgid ""
 "Could not compute face encoding for the selected region. Try drawing a "
 "slightly larger box."
 msgstr ""
 
-#: app.py:689
+#: app.py:697
 #, python-format
 msgid ""
 "This face was already classified by %(user)s. Only they can change their "
 "own classification."
 msgstr ""
 
-#: app.py:693
+#: app.py:701
 msgid "This face has already been classified by another contributor."
 msgstr ""
 
-#: app.py:814 app.py:5242
+#: app.py:822 app.py:5410
 msgid "The service is temporarily unavailable. Please try again in a moment."
 msgstr ""
 
-#: app.py:826
+#: app.py:834
 msgid "Please log in to continue."
 msgstr ""
 
-#: app.py:903
+#: app.py:911
 msgid "Could not reach the Wikimedia login service. Please try again in a moment."
 msgstr ""
 
-#: app.py:905
+#: app.py:913
 msgid ""
 "Your Wikimedia authorization has expired or was revoked. Please re-"
 "authorize to continue."
 msgstr ""
 
-#: app.py:1563
+#: app.py:1584
 msgid "Invalid OAuth state. Please try again."
 msgstr ""
 
-#: app.py:1582
+#: app.py:1603
 msgid "Authentication failed. Please try again."
 msgstr ""
 
-#: app.py:1596
+#: app.py:1617
 msgid "Could not retrieve your profile. Please try again."
 msgstr ""
 
-#: app.py:1603
+#: app.py:1624
 msgid "Invalid profile data received."
 msgstr ""
 
-#: app.py:1647
+#: app.py:1668
 msgid "Database error. Please try again."
 msgstr ""
 
-#: app.py:1692
+#: app.py:1713
 msgid "You have been logged out."
 msgstr ""
 
-#: app.py:1929
+#: app.py:2060
 msgid "Failed to load projects."
 msgstr ""
 
-#: app.py:2137
+#: app.py:2260
 msgid "Wikidata Q-ID must start with 'Q' (e.g., Q42)."
 msgstr ""
 
-#: app.py:2139
+#: app.py:2262
 msgid "Commons category is required."
 msgstr ""
 
-#: app.py:2145 app.py:4274
+#: app.py:2268 app.py:4401
 msgid "Distance threshold must be between 0.1 and 1.0."
 msgstr ""
 
-#: app.py:2147 app.py:4276
+#: app.py:2270 app.py:4403
 msgid "Distance threshold must be a number."
 msgstr ""
 
-#: app.py:2154 app.py:4282
+#: app.py:2277 app.py:4409
 msgid "Minimum confirmed must be at least 1."
 msgstr ""
 
-#: app.py:2156 app.py:4284
+#: app.py:2279 app.py:4411
 msgid "Minimum confirmed must be a whole number."
 msgstr ""
 
-#: app.py:2163
+#: app.py:2286
 #, python-format
 msgid ""
 "The Wikidata entity %(qid)s is not an instance of human (Q5). Only human "
 "entities are supported."
 msgstr ""
 
-#: app.py:2169
+#: app.py:2292
 #, python-format
 msgid "The Commons category \"%(category)s\" does not exist."
 msgstr ""
 
-#: app.py:2172
+#: app.py:2295
 #, python-format
 msgid "The Commons category \"%(category)s\" exists but contains no files."
 msgstr ""
 
-#: app.py:2217 app.py:4610
+#: app.py:2340 app.py:4737
 msgid "You are already a member of this project."
 msgstr ""
 
-#: app.py:2222
+#: app.py:2345
 #, python-format
 msgid ""
 "%(username)s already has a project for this Q-ID and category. You can "
 "ask them for an invite code to join, or create your own."
 msgstr ""
 
-#: app.py:2272
+#: app.py:2395
 msgid "Project created successfully!"
 msgstr ""
 
-#: app.py:2286 app.py:2298
+#: app.py:2409 app.py:2421
 msgid "Failed to create project. Please try again."
 msgstr ""
 
-#: app.py:2291
+#: app.py:2414
 msgid ""
 "A previously deleted project with this Q-ID and category is still being "
 "cleaned up. Please try again in a minute."
 msgstr ""
 
-#: app.py:2320
+#: app.py:2443
 msgid "A project with this Q-ID and category already exists."
 msgstr ""
 
-#: app.py:2736 app.py:3434 app.py:3669 app.py:3772
+#: app.py:2859 app.py:3557 app.py:3792 app.py:3895
 msgid "Face not found or access denied"
 msgstr ""
 
-#: app.py:2773 app.py:3037 app.py:3167
+#: app.py:2896 app.py:3160 app.py:3290
 msgid "Image not found or access denied"
 msgstr ""
 
-#: app.py:2775 app.py:2892 app.py:3039 app.py:3046 app.py:3169 app.py:3432
-#: app.py:3451 app.py:3671 app.py:3798 app.py:3819 app.py:3848 app.py:3867
-#: app.py:3889 app.py:3918 app.py:3930 app.py:3953 app.py:4008 app.py:4102
-#: app.py:4176
+#: app.py:2898 app.py:3015 app.py:3162 app.py:3169 app.py:3292 app.py:3555
+#: app.py:3574 app.py:3794 app.py:3921 app.py:3942 app.py:3971 app.py:3990
+#: app.py:4012 app.py:4041 app.py:4053 app.py:4076 app.py:4131 app.py:4225
+#: app.py:4299
 msgid "Database error"
 msgstr ""
 
-#: app.py:2849
+#: app.py:2972
 msgid "Invalid face ID"
 msgstr ""
 
-#: app.py:2871
+#: app.py:2994
 msgid "Failed to save classification"
 msgstr ""
 
-#: app.py:2890
+#: app.py:3013
 msgid "Project not found"
 msgstr ""
 
-#: app.py:2968
+#: app.py:3091
 msgid ""
 "Failed to remove SDC claim from Commons. The classification was not "
 "undone."
 msgstr ""
 
-#: app.py:3018 app.py:3031
+#: app.py:3141 app.py:3154
 msgid "Nothing to undo"
 msgstr ""
 
-#: app.py:3114
+#: app.py:3237
 msgid "Failed to undo classification"
 msgstr ""
 
-#: app.py:3119 templates/project_detail.html:909
+#: app.py:3242 templates/project_detail.html:916
 msgid "SDC claim was removed."
 msgstr ""
 
-#: app.py:3121 templates/project_detail.html:910
+#: app.py:3244 templates/project_detail.html:917
 msgid "SDC claim removal queued."
 msgstr ""
 
-#: app.py:3172 app.py:3675
+#: app.py:3295 app.py:3798
 msgid "Image has not finished processing yet"
 msgstr ""
 
-#: app.py:3179 app.py:3250 app.py:3696 app.py:3766
+#: app.py:3302 app.py:3373 app.py:3819 app.py:3889
 msgid "Failed to download image from Commons"
 msgstr ""
 
-#: app.py:3253 app.py:3776
+#: app.py:3376 app.py:3899
 msgid "Failed to save face"
 msgstr ""
 
-#: app.py:3256 app.py:3779
+#: app.py:3379 app.py:3902
 msgid "Failed to process face region"
 msgstr ""
 
-#: app.py:3462
+#: app.py:3585
 msgid "Failed to remove SDC claim from Commons. The face was not reclassified."
 msgstr ""
 
-#: app.py:3616
+#: app.py:3739
 msgid "Failed to save reclassification"
 msgstr ""
 
-#: app.py:3796 app.py:3865 app.py:3916 app.py:3951 app.py:4174
+#: app.py:3919 app.py:3988 app.py:4039 app.py:4074 app.py:4297
 msgid "Project not found or access denied"
 msgstr ""
 
-#: app.py:3959
+#: app.py:4082
 msgid "Invalid pagination parameters"
 msgstr ""
 
-#: app.py:4269
+#: app.py:4396
 msgid "Label must be 255 characters or fewer."
 msgstr ""
 
-#: app.py:4288
+#: app.py:4415
 msgid "Invalid status."
 msgstr ""
 
-#: app.py:4294
+#: app.py:4421
 msgid "Invalid metadata pre-filter mode."
 msgstr ""
 
-#: app.py:4330
+#: app.py:4457
 msgid "Settings updated."
 msgstr ""
 
-#: app.py:4349 app.py:4755
+#: app.py:4476 app.py:4882
 #, python-format
 msgid ""
 "Warning: You currently have %(confirmed)d/%(min)d human-confirmed target "
 "faces. Autonomous inference will not run until this threshold is met."
 msgstr ""
 
-#: app.py:4359 app.py:4765
+#: app.py:4486 app.py:4892
 #, python-format
 msgid ""
 "Tip: You have %(count)d bootstrapped matches from existing Commons "
@@ -305,190 +305,190 @@ msgid ""
 "confirmed."
 msgstr ""
 
-#: app.py:4371
+#: app.py:4498
 msgid "Failed to update settings."
 msgstr ""
 
-#: app.py:4392 app.py:4440
+#: app.py:4519 app.py:4567
 msgid "No member specified."
 msgstr ""
 
-#: app.py:4398 app.py:4446
+#: app.py:4525 app.py:4573
 msgid "Invalid member."
 msgstr ""
 
-#: app.py:4403
+#: app.py:4530
 msgid "You cannot remove yourself from your own project."
 msgstr ""
 
-#: app.py:4413
+#: app.py:4540
 msgid "Member removed and banned from rejoining."
 msgstr ""
 
-#: app.py:4415 app.py:4458
+#: app.py:4542 app.py:4585
 msgid "Member not found."
 msgstr ""
 
-#: app.py:4418
+#: app.py:4545
 msgid "Failed to remove member."
 msgstr ""
 
-#: app.py:4456
+#: app.py:4583
 msgid "Member unbanned."
 msgstr ""
 
-#: app.py:4461
+#: app.py:4588
 msgid "Failed to unban member."
 msgstr ""
 
-#: app.py:4482
+#: app.py:4609
 msgid "You cannot leave a project you own. Delete it instead."
 msgstr ""
 
-#: app.py:4492
+#: app.py:4619
 msgid "You have left the project."
 msgstr ""
 
-#: app.py:4494
+#: app.py:4621
 msgid "You are not a member of this project."
 msgstr ""
 
-#: app.py:4497
+#: app.py:4624
 msgid "Failed to leave the project."
 msgstr ""
 
-#: app.py:4529
+#: app.py:4656
 msgid "Invite code generated."
 msgstr ""
 
-#: app.py:4541
+#: app.py:4668
 msgid "Failed to generate invite code."
 msgstr ""
 
-#: app.py:4550
+#: app.py:4677
 msgid "Invite code revoked."
 msgstr ""
 
-#: app.py:4553
+#: app.py:4680
 msgid "Failed to revoke invite code."
 msgstr ""
 
-#: app.py:4555
+#: app.py:4682
 msgid "Invalid action."
 msgstr ""
 
-#: app.py:4568
+#: app.py:4695
 msgid "Please enter an invite code."
 msgstr ""
 
-#: app.py:4583 app.py:4603
+#: app.py:4710 app.py:4730
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: app.py:4587
+#: app.py:4714
 msgid "Invalid invite code."
 msgstr ""
 
-#: app.py:4593
+#: app.py:4720
 msgid "You are the owner of this project."
 msgstr ""
 
-#: app.py:4608
+#: app.py:4735
 msgid "You have been banned from this project."
 msgstr ""
 
-#: app.py:4621
+#: app.py:4748
 #, python-format
 msgid "Joined %(username)s's project \"%(label)s\" successfully!"
 msgstr ""
 
-#: app.py:4630
+#: app.py:4757
 msgid "Failed to join project."
 msgstr ""
 
-#: app.py:4734
+#: app.py:4861
 msgid "Failed to re-run inference."
 msgstr ""
 
-#: app.py:4742 templates/project_settings.html:286
+#: app.py:4869 templates/project_settings.html:286
 msgid ""
 "This project is paused. Set it to Active or Completed before re-running "
 "inference."
 msgstr ""
 
-#: app.py:4748 templates/project_settings.html:288
+#: app.py:4875 templates/project_settings.html:288
 msgid ""
 "A Commons edit run is in progress. Wait for it to finish (or stop it) "
 "before re-running inference."
 msgstr ""
 
-#: app.py:4771
+#: app.py:4898
 msgid "No faces were reset."
 msgstr ""
 
-#: app.py:4778
+#: app.py:4905
 #, python-format
 msgid ""
 "Reset %(num)d model-classified faces. The worker will re-classify them on"
 " the next cycle."
 msgstr ""
 
-#: app.py:4784
+#: app.py:4911
 msgid "No model-classified faces to reset."
 msgstr ""
 
-#: app.py:4792
+#: app.py:4919
 #, python-format
 msgid ""
 "You have %(confirmed)d/%(min)d human-confirmed target faces — inference "
 "will run on the next worker cycle."
 msgstr ""
 
-#: app.py:4822
+#: app.py:4949
 msgid "Project deleted."
 msgstr ""
 
-#: app.py:4824
+#: app.py:4951
 msgid "Project not found."
 msgstr ""
 
-#: app.py:4827
+#: app.py:4954
 msgid "Failed to delete project."
 msgstr ""
 
-#: app.py:4852
+#: app.py:4979
 msgid "Settings saved."
 msgstr ""
 
-#: app.py:4855
+#: app.py:4982
 msgid "Failed to save settings."
 msgstr ""
 
-#: app.py:4888
+#: app.py:5015
 msgid "Could not log you out on all devices. Please try again."
 msgstr ""
 
-#: app.py:4891
+#: app.py:5018
 msgid "You have been logged out on all devices."
 msgstr ""
 
-#: app.py:4968
+#: app.py:5124
 msgid "Failed to load leaderboard."
 msgstr ""
 
-#: app.py:5207
+#: app.py:5375
 msgid "Forbidden"
 msgstr ""
 
-#: app.py:5216
+#: app.py:5384
 msgid "Page not found"
 msgstr ""
 
-#: app.py:5222
+#: app.py:5390
 msgid "Rate limit exceeded. Please try again later."
 msgstr ""
 
-#: app.py:5254
+#: app.py:5422
 msgid "Internal server error"
 msgstr ""
 
@@ -547,12 +547,12 @@ msgid "Dashboard"
 msgstr ""
 
 #: templates/base.html:593 templates/base.html:601 templates/leaderboard.html:3
-#: templates/leaderboard.html:154
+#: templates/leaderboard.html:117
 msgid "Leaderboard"
 msgstr ""
 
-#: templates/base.html:594 templates/dashboard.html:432
-#: templates/project_detail.html:779 templates/project_settings.html:3
+#: templates/base.html:594 templates/project_detail.html:786
+#: templates/project_settings.html:3
 msgid "Settings"
 msgstr ""
 
@@ -572,7 +572,7 @@ msgstr ""
 msgid "Choosing a language loads this page in that language."
 msgstr ""
 
-#: templates/base.html:728 templates/project_detail.html:858
+#: templates/base.html:728 templates/project_detail.html:865
 msgid "Re-authorize"
 msgstr ""
 
@@ -584,8 +584,8 @@ msgstr ""
 
 #: templates/base.html:737 templates/base.html:743 templates/base.html:749
 #: templates/base.html:755 templates/base.html:824
-#: templates/project_detail.html:566 templates/project_detail.html:764
-#: templates/project_detail.html:877
+#: templates/project_detail.html:573 templates/project_detail.html:771
+#: templates/project_detail.html:884
 msgid "Close"
 msgstr ""
 
@@ -649,346 +649,348 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: templates/classify.html:3 templates/dashboard.html:430
+#: templates/classify.html:3 templates/dashboard.html:199
 msgid "Classify"
 msgstr ""
 
-#: templates/classify.html:440
+#: templates/classify.html:399
 msgid "All Classified!"
 msgstr ""
 
-#: templates/classify.html:441
+#: templates/classify.html:400
 msgid ""
 "No more unclassified faces. However, the model rejected some faces you "
 "might want to review."
 msgstr ""
 
-#: templates/classify.html:443
+#: templates/classify.html:401
 #, python-format
 msgid "%(num)d image with model-rejected faces to review."
 msgid_plural "%(num)d images with model-rejected faces to review."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/classify.html:447 templates/classify.html:466
+#: templates/classify.html:403
+msgid "All Caught Up!"
+msgstr ""
+
+#: templates/classify.html:404
+msgid "No more faces to classify for this project right now."
+msgstr ""
+
+#: templates/classify.html:408
+msgid "Review Model Rejections"
+msgstr ""
+
+#: templates/classify.html:410 templates/classify.html:427
+#: templates/project_settings.html:60
+msgid "Back to Project"
+msgstr ""
+
+#: templates/classify.html:415
 #, python-format
 msgid "%(num)d skipped image."
 msgid_plural "%(num)d skipped images."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/classify.html:450 templates/classify.html:469
+#: templates/classify.html:415
 msgid "Show skipped"
 msgstr ""
 
-#: templates/classify.html:455
-msgid "Review Model Rejections"
+#: templates/classify.html:424
+#, python-format
+msgid "Reference portrait of %(name)s"
 msgstr ""
 
-#: templates/classify.html:456 templates/classify.html:474
-#: templates/classify.html:480 templates/project_settings.html:60
-msgid "Back to Project"
+#: templates/classify.html:429
+msgid "Undo Last"
+msgstr ""
+
+#: templates/classify.html:433
+#, python-format
+msgid "%(num)d photo to review"
+msgid_plural "%(num)d photos to review"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/classify.html:435
+#, python-format
+msgid "%(num)d photo left"
+msgid_plural "%(num)d photos left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/classify.html:443
+#, python-format
+msgid "Is this %(name)s?"
+msgstr ""
+
+#: templates/classify.html:444
+msgid "The model said no. You decide."
+msgstr ""
+
+#: templates/classify.html:447
+msgid "Reference"
+msgstr ""
+
+#: templates/classify.html:451
+msgid "In this photo"
+msgstr ""
+
+#: templates/classify.html:458
+#, python-format
+msgid "Which one is %(name)s?"
 msgstr ""
 
 #: templates/classify.html:461
-msgid "All Caught Up!"
+msgid "The model said none of them. You decide."
 msgstr ""
 
-#: templates/classify.html:462
-msgid "No more faces to classify for this project right now."
+#: templates/classify.html:461
+msgid "Pick the matching face, in the photo or among the close-ups."
 msgstr ""
 
-#: templates/classify.html:483
-#, python-format
-msgid "%(num)d review"
-msgid_plural "%(num)d reviews"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/classify.html:487
-#, python-format
-msgid "%(num)d remaining"
-msgid_plural "%(num)d remaining"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/classify.html:496
-msgid "Model Review"
-msgstr ""
-
-#: templates/classify.html:497
-msgid ""
-"The model classified these faces as not matching. Confirm or correct "
-"below."
-msgstr ""
-
-#: templates/classify.html:503
-msgid "Click on the face if it actually is"
-msgstr ""
-
-#: templates/classify.html:503
-msgid ", or press \"None\" to confirm the model's rejection."
-msgstr ""
-
-#: templates/classify.html:505
-msgid "Click on the face of"
-msgstr ""
-
-#: templates/classify.html:505
-msgid ", or press \"None\" if they are not in this photo."
-msgstr ""
-
-#: templates/classify.html:508
-msgid "The model says this is not"
-msgstr ""
-
-#: templates/classify.html:508
-msgid ". Is that correct?"
-msgstr ""
-
-#: templates/classify.html:512
-msgid "Draw a box around a missed face"
-msgstr ""
-
-#: templates/classify.html:512 templates/classify.html:592
-msgid "+ Add Missing Face"
-msgstr ""
-
-#: templates/classify.html:514
-msgid "Show or hide the face labels"
-msgstr ""
-
-#: templates/classify.html:514 templates/classify.html:593
-msgid "Hide labels"
-msgstr ""
-
-#: templates/classify.html:516
-msgid "Click and drag on the image to draw a face box. Press Esc to cancel."
-msgstr ""
-
-#: templates/classify.html:522
+#: templates/classify.html:468
 msgid "Image to classify"
 msgstr ""
 
-#: templates/classify.html:529 templates/classify.html:531
-#: templates/classify.html:561
+#: templates/classify.html:485 templates/classify.html:535
+msgid "Hide numbers"
+msgstr ""
+
+#: templates/classify.html:487
+msgid "Draw a box around a missed face"
+msgstr ""
+
+#: templates/classify.html:487 templates/classify.html:532
+msgid "+ Add Missing Face"
+msgstr ""
+
+#: templates/classify.html:494
 #, python-format
 msgid "Face %(num)d"
 msgstr ""
 
-#: templates/classify.html:541 templates/classify.html:544
-#: templates/classify.html:550
+#: templates/classify.html:506
 msgid "Yes"
 msgstr ""
 
-#: templates/classify.html:541
-msgid "Override Model"
-msgstr ""
-
-#: templates/classify.html:542 templates/classify.html:545
-#: templates/classify.html:551
+#: templates/classify.html:510
 msgid "No"
 msgstr ""
 
-#: templates/classify.html:542
-msgid "Confirm Rejection"
-msgstr ""
-
-#: templates/classify.html:544
-msgid "Target"
-msgstr ""
-
-#: templates/classify.html:545 templates/project_detail.html:651
-msgid "Not Target"
-msgstr ""
-
-#: templates/classify.html:547 templates/classify.html:552
-#: templates/classify.html:558 templates/classify.html:564
-msgid "Skip"
-msgstr ""
-
-#: templates/classify.html:553 templates/classify.html:565
-msgid "Undo"
-msgstr ""
-
-#: templates/classify.html:557
+#: templates/classify.html:510
 msgid "None of These"
 msgstr ""
 
-#: templates/classify.html:562
-msgid "Labels"
+#: templates/classify.html:511
+msgid "Not sure, skip"
 msgstr ""
 
-#: templates/classify.html:563
-msgid "None"
-msgstr ""
-
-#: templates/classify.html:571
-msgid "Undo Last"
-msgstr ""
-
-#: templates/classify.html:577 templates/classify.html:584
-#: templates/project_detail.html:893
+#: templates/classify.html:517 templates/classify.html:524
+#: templates/project_detail.html:900
 msgid "Saving..."
 msgstr ""
 
-#: templates/classify.html:585
+#: templates/classify.html:525
 msgid "Undoing..."
 msgstr ""
 
-#: templates/classify.html:586
+#: templates/classify.html:526
 msgid "Failed to undo. Please try again."
 msgstr ""
 
-#: templates/classify.html:587
+#: templates/classify.html:527
 msgid "Detecting face..."
 msgstr ""
 
-#: templates/classify.html:588
+#: templates/classify.html:528
 msgid "An error occurred while saving. Please try again."
 msgstr ""
 
-#: templates/classify.html:589
+#: templates/classify.html:529
 msgid "Failed to add manual face. Please try again."
 msgstr ""
 
-#: templates/classify.html:590
+#: templates/classify.html:530
 msgid "The image could not be loaded. Please reload the page."
 msgstr ""
 
-#: templates/classify.html:591
+#: templates/classify.html:531
 msgid "Cancel Drawing"
 msgstr ""
 
-#: templates/classify.html:594
-msgid "Show labels"
+#: templates/classify.html:533
+msgid "Click and drag on the image to draw a face box. Press Esc to cancel."
 msgstr ""
 
-#: templates/classify.html:595
+#: templates/classify.html:534
+msgid "Drag a finger across the face to draw a box around it."
+msgstr ""
+
+#: templates/classify.html:536
+msgid "Show numbers"
+msgstr ""
+
+#: templates/classify.html:537
 #, python-brace-format
 msgid "Error: {message}"
 msgstr ""
 
-#: templates/classify.html:596
+#: templates/classify.html:538
 msgid "Unknown error"
 msgstr ""
 
-#: templates/dashboard.html:293
+#: templates/dashboard.html:166
 #, python-format
 msgid "Welcome, %(username)s"
 msgstr ""
 
-#: templates/dashboard.html:296 templates/project_new.html:3
+#: templates/dashboard.html:168 templates/project_new.html:3
 msgid "New Project"
 msgstr ""
 
-#: templates/dashboard.html:301
-msgid "Join project"
+#: templates/dashboard.html:170 templates/dashboard.html:171
+msgid "Join with a code"
 msgstr ""
 
-#: templates/dashboard.html:315
+#: templates/dashboard.html:179
 msgid "Enter invite code"
 msgstr ""
 
-#: templates/dashboard.html:316
+#: templates/dashboard.html:184
 msgid "Join"
 msgstr ""
 
-#: templates/dashboard.html:386
-msgid "Category:"
+#: templates/dashboard.html:195
+msgid "Up next"
 msgstr ""
 
-#: templates/dashboard.html:389 templates/project_detail.html:555
-msgid "Active"
-msgstr ""
-
-#: templates/dashboard.html:389 templates/project_detail.html:555
-msgid "Paused"
-msgstr ""
-
-#: templates/dashboard.html:389 templates/project_detail.html:555
-#: templates/project_settings.html:89
-msgid "Completed"
-msgstr ""
-
-#: templates/dashboard.html:393 templates/project_detail.html:545
+#: templates/dashboard.html:197 templates/dashboard.html:234
 #, python-format
-msgid "%(num)d collaborator"
-msgid_plural "%(num)d collaborators"
+msgid "%(num)d photo to classify"
+msgid_plural "%(num)d photos to classify"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/dashboard.html:399
-msgid "No images"
+#: templates/dashboard.html:200 templates/dashboard.html:207
+msgid "Open project"
 msgstr ""
 
-#: templates/dashboard.html:404 templates/project_detail.html:586
-#: templates/project_detail.html:2421
+#: templates/dashboard.html:202
+#, python-format
+msgid ""
+"%(percent)s%% of the faces are classified. The portrait fills in as you "
+"go."
+msgstr ""
+
+#: templates/dashboard.html:204 templates/dashboard.html:236
+#, python-format
+msgid "%(num)d photo to double-check"
+msgid_plural "%(num)d photos to double-check"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/dashboard.html:206
+msgid "Double-check"
+msgstr ""
+
+#: templates/dashboard.html:209
+msgid "The model found no match in these. See if it missed one."
+msgstr ""
+
+#: templates/dashboard.html:211 templates/dashboard.html:238
+#, python-format
+msgid "%(num)d edit ready for Commons"
+msgid_plural "%(num)d edits ready for Commons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/dashboard.html:213
+msgid "Check and send"
+msgstr ""
+
+#: templates/dashboard.html:220
+msgid "Nothing needs you right now"
+msgstr ""
+
+#: templates/dashboard.html:221
+msgid "When there are new faces to classify, they show up here."
+msgstr ""
+
+#: templates/dashboard.html:227
+msgid "Your other projects"
+msgstr ""
+
+#: templates/dashboard.html:227
+msgid "Your projects"
+msgstr ""
+
+#: templates/dashboard.html:241
+msgid "Sending edits to Commons"
+msgstr ""
+
+#: templates/dashboard.html:242
+msgid "Status unavailable right now"
+msgstr ""
+
+#: templates/dashboard.html:243 templates/project_detail.html:593
+#: templates/project_detail.html:2444
 msgid "Reading category"
 msgstr ""
 
-#: templates/dashboard.html:404 templates/project_detail.html:586
-#: templates/project_detail.html:2420
-msgid "Waiting for worker"
+#: templates/dashboard.html:244
+msgid "Waiting to start"
 msgstr ""
 
-#: templates/dashboard.html:410 templates/project_detail.html:591
-#: templates/project_detail.html:2417
-msgid "Complete"
-msgstr ""
-
-#: templates/dashboard.html:410
+#: templates/dashboard.html:245
 #, python-format
-msgid "%(num)d image processed"
-msgid_plural "%(num)d images processed"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/dashboard.html:416
-#, python-format
-msgid "%(done)d / %(total)d processed"
+msgid "Looking for faces, %(done)d of %(total)d photos"
 msgstr ""
 
-#: templates/dashboard.html:421
-msgid "Faces confirmed:"
+#: templates/dashboard.html:246 templates/project_detail.html:562
+msgid "Paused"
 msgstr ""
 
-#: templates/dashboard.html:425
-msgid "No faces classified yet"
+#: templates/dashboard.html:247
+msgid "No images"
 msgstr ""
 
-#: templates/dashboard.html:434
-msgid "Leave this project?"
+#: templates/dashboard.html:248
+msgid "No faces found"
 msgstr ""
 
-#: templates/dashboard.html:436 templates/project_detail.html:783
-msgid "Leave Project"
+#: templates/dashboard.html:249
+msgid "All done"
 msgstr ""
 
-#: templates/dashboard.html:447
+#: templates/dashboard.html:260
 msgid "Pages"
 msgstr ""
 
-#: templates/dashboard.html:449 templates/dashboard.html:451
-#: templates/project_detail.html:1597
+#: templates/dashboard.html:262 templates/dashboard.html:264
+#: templates/project_detail.html:1620
 msgid "Prev"
 msgstr ""
 
-#: templates/dashboard.html:467 templates/dashboard.html:469
-#: templates/project_detail.html:1598
+#: templates/dashboard.html:280 templates/dashboard.html:282
+#: templates/project_detail.html:1621
 msgid "Next"
 msgstr ""
 
-#: templates/dashboard.html:476
-msgid "No Projects Yet"
+#: templates/dashboard.html:291
+msgid "Who do you want to find?"
 msgstr ""
 
-#: templates/dashboard.html:477
-msgid "Create your first project to start classifying faces."
+#: templates/dashboard.html:292
+msgid ""
+"Choose a person and a Commons category with photos. WikiVisage finds the "
+"faces, and you say which ones are right."
 msgstr ""
 
-#: templates/dashboard.html:478 templates/project_new.html:7
-msgid "Create New Project"
+#: templates/dashboard.html:293
+msgid "Choose a person"
 msgstr ""
 
 #: templates/error.html:3
@@ -1043,7 +1045,8 @@ msgstr ""
 msgid "Log in with Wikimedia"
 msgstr ""
 
-#: templates/index.html:77 templates/leaderboard.html:220
+#: templates/index.html:77 templates/leaderboard.html:146
+#: templates/leaderboard.html:178
 msgid "Go to Dashboard"
 msgstr ""
 
@@ -1098,174 +1101,282 @@ msgstr ""
 msgid "Top contributors classifying faces on Wikimedia Commons using WikiVisage."
 msgstr ""
 
-#: templates/leaderboard.html:157
+#: templates/leaderboard.html:119
+#, python-format
+msgid "%(count)s person built this portrait by classifying faces."
+msgid_plural "%(count)s people built this portrait by classifying faces."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/leaderboard.html:119
+msgid "The more you do, the larger your part of it."
+msgstr ""
+
+#: templates/leaderboard.html:121
+msgid "Period"
+msgstr ""
+
+#: templates/leaderboard.html:122
 msgid "All Time"
 msgstr ""
 
-#: templates/leaderboard.html:158
-msgid "Monthly"
+#: templates/leaderboard.html:122
+msgid "Last 30 Days"
 msgstr ""
 
-#: templates/leaderboard.html:159
-msgid "Daily"
+#: templates/leaderboard.html:122
+msgid "Last 24 Hours"
 msgstr ""
 
-#: templates/leaderboard.html:165
-msgid "Classified"
+#: templates/leaderboard.html:128 templates/leaderboard.html:162
+#, python-format
+msgid "%(count)s face classified"
+msgid_plural "%(count)s faces classified"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/leaderboard.html:128 templates/leaderboard.html:162
+#, python-format
+msgid "%(count)s added to Commons"
+msgid_plural "%(count)s added to Commons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/leaderboard.html:138
+msgid "The teal part is yours."
 msgstr ""
 
-#: templates/leaderboard.html:169 templates/leaderboard.html:186
-#: templates/project_detail.html:659
-msgid "SDC Written"
+#: templates/leaderboard.html:139
+msgid "You are in first place."
 msgstr ""
 
-#: templates/leaderboard.html:173
-msgid "Contributors"
+#: templates/leaderboard.html:140
+#, python-format
+msgid "You are number %(rank)s."
 msgstr ""
 
-#: templates/leaderboard.html:184
-msgid "User"
+#: templates/leaderboard.html:140
+#, python-format
+msgid "%(count)s more to pass %(name)s."
+msgid_plural "%(count)s more to pass %(name)s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/leaderboard.html:142
+msgid "Show my place"
 msgstr ""
 
-#: templates/leaderboard.html:185
-msgid "Class."
+#: templates/leaderboard.html:144
+msgid "You have chosen not to appear here."
 msgstr ""
 
-#: templates/leaderboard.html:187
-msgid "Total"
+#: templates/leaderboard.html:144
+msgid "Change in Settings"
 msgstr ""
 
-#: templates/leaderboard.html:215
+#: templates/leaderboard.html:146
+msgid "None of this face is yours yet. Every face you classify adds to it."
+msgstr ""
+
+#: templates/leaderboard.html:160
+msgid "you"
+msgstr ""
+
+#: templates/leaderboard.html:168
+msgid "Each square is one contribution."
+msgstr ""
+
+#: templates/leaderboard.html:168
+#, python-format
+msgid "%(count)s is still blank."
+msgid_plural "%(count)s are still blank."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/leaderboard.html:170
+#, python-format
+msgid "Each square stands for about %(count)s contribution."
+msgid_plural "Each square stands for about %(count)s contributions."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/leaderboard.html:172
+msgid "Portrait:"
+msgstr ""
+
+#: templates/leaderboard.html:175
 msgid "No daily contributions yet"
 msgstr ""
 
-#: templates/leaderboard.html:215
+#: templates/leaderboard.html:175
 msgid "No monthly contributions yet"
 msgstr ""
 
-#: templates/leaderboard.html:215
+#: templates/leaderboard.html:175
 msgid "No contributions yet"
 msgstr ""
 
-#: templates/leaderboard.html:217
-msgid "Start classifying faces in a project to appear on the leaderboard."
+#: templates/leaderboard.html:176
+msgid ""
+"This face is waiting to be drawn. Classify a face and the first square is"
+" yours."
 msgstr ""
 
-#: templates/leaderboard.html:222
+#: templates/leaderboard.html:180
 msgid "Log In"
 msgstr ""
 
-#: templates/project_detail.html:563
+#: templates/leaderboard.html:201
+#, python-format
+msgid "%(name)s: %(percent)s of all the work here."
+msgstr ""
+
+#: templates/project_detail.html:552
+#, python-format
+msgid "%(num)d collaborator"
+msgid_plural "%(num)d collaborators"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/project_detail.html:557
+msgid "Category:"
+msgstr ""
+
+#: templates/project_detail.html:562
+msgid "Active"
+msgstr ""
+
+#: templates/project_detail.html:562 templates/project_settings.html:89
+msgid "Completed"
+msgstr ""
+
+#: templates/project_detail.html:570
 msgid "View all related media on Commons with"
 msgstr ""
 
-#: templates/project_detail.html:573 templates/project_detail.html:576
-#: templates/project_detail.html:590 templates/project_detail.html:599
+#: templates/project_detail.html:580 templates/project_detail.html:583
+#: templates/project_detail.html:597 templates/project_detail.html:606
 msgid "Processing Progress"
 msgstr ""
 
-#: templates/project_detail.html:574
+#: templates/project_detail.html:581
 msgid "No images have been found for this project."
 msgstr ""
 
-#: templates/project_detail.html:579 templates/project_detail.html:2423
+#: templates/project_detail.html:586 templates/project_detail.html:2446
 msgid ""
 "The background worker is listing the images in this category. This "
 "usually takes a few seconds."
 msgstr ""
 
-#: templates/project_detail.html:581 templates/project_detail.html:2422
+#: templates/project_detail.html:588 templates/project_detail.html:2445
 msgid ""
 "This project is waiting for a background worker. It starts as soon as one"
 " is free."
 msgstr ""
 
-#: templates/project_detail.html:595
+#: templates/project_detail.html:593 templates/project_detail.html:2443
+msgid "Waiting for worker"
+msgstr ""
+
+#: templates/project_detail.html:598 templates/project_detail.html:2440
+msgid "Complete"
+msgstr ""
+
+#: templates/project_detail.html:602
 #, python-format
 msgid "%(num)d images processed"
 msgstr ""
 
-#: templates/project_detail.html:600
+#: templates/project_detail.html:607
 #, python-format
 msgid "%(done)d / %(total)d images"
 msgstr ""
 
-#: templates/project_detail.html:613
+#: templates/project_detail.html:620
 msgid ""
 "No faces were detected in any of the images in this category. The project"
 " has been automatically completed."
 msgstr ""
 
-#: templates/project_detail.html:617
+#: templates/project_detail.html:624
 msgid "You can reactivate this project from"
 msgstr ""
 
-#: templates/project_detail.html:617 templates/project_detail.html:630
-#: templates/project_detail.html:726 templates/project_settings.html:59
+#: templates/project_detail.html:624 templates/project_detail.html:637
+#: templates/project_detail.html:733 templates/project_settings.html:59
 msgid "Project Settings"
 msgstr ""
 
-#: templates/project_detail.html:617
+#: templates/project_detail.html:624
 msgid "if images are added to the category later."
 msgstr ""
 
-#: templates/project_detail.html:619
+#: templates/project_detail.html:626
 msgid ""
 "The project owner can reactivate this project if images are added to the "
 "category later."
 msgstr ""
 
-#: templates/project_detail.html:626
+#: templates/project_detail.html:633
 msgid ""
 "Too few faces were detected to reach autonomous inference. The project "
 "has been automatically completed."
 msgstr ""
 
-#: templates/project_detail.html:630
+#: templates/project_detail.html:637
 msgid "You can reactivate this project and lower the min_confirmed setting in"
 msgstr ""
 
-#: templates/project_detail.html:632
+#: templates/project_detail.html:639
 msgid "The project owner can reactivate this project and adjust settings."
 msgstr ""
 
-#: templates/project_detail.html:639
+#: templates/project_detail.html:646
 msgid "Project Statistics"
 msgstr ""
 
-#: templates/project_detail.html:643
+#: templates/project_detail.html:650
 msgid "Total Faces Found"
 msgstr ""
 
-#: templates/project_detail.html:647
+#: templates/project_detail.html:654
 msgid "Target Matches"
 msgstr ""
 
-#: templates/project_detail.html:655
+#: templates/project_detail.html:658
+msgid "Not Target"
+msgstr ""
+
+#: templates/project_detail.html:662
 msgid "Unclassified"
 msgstr ""
 
-#: templates/project_detail.html:663 templates/project_detail.html:807
+#: templates/project_detail.html:666
+msgid "SDC Written"
+msgstr ""
+
+#: templates/project_detail.html:670 templates/project_detail.html:814
 msgid "SDC Pending"
 msgstr ""
 
-#: templates/project_detail.html:674
+#: templates/project_detail.html:681
 msgid "Classification Breakdown"
 msgstr ""
 
-#: templates/project_detail.html:678
+#: templates/project_detail.html:685
 msgid "By Human"
 msgstr ""
 
-#: templates/project_detail.html:682
+#: templates/project_detail.html:689
 msgid "By Model"
 msgstr ""
 
-#: templates/project_detail.html:686
+#: templates/project_detail.html:693
 msgid "By Bootstrap"
 msgstr ""
 
-#: templates/project_detail.html:710
+#: templates/project_detail.html:717
 #, python-format
 msgid ""
 "%(num)d face waiting for model inference. The background worker will "
@@ -1276,7 +1387,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/project_detail.html:714
+#: templates/project_detail.html:721
 #, python-format
 msgid ""
 "%(num)d unclassified face remaining, but none are currently eligible for "
@@ -1287,7 +1398,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/project_detail.html:718
+#: templates/project_detail.html:725
 #, python-format
 msgid ""
 "The background worker is still processing images (%(pending)d image "
@@ -1298,7 +1409,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/project_detail.html:722
+#: templates/project_detail.html:729
 #, python-format
 msgid ""
 "Cannot reach autonomous inference: even if all %(unclassified)d "
@@ -1306,21 +1417,21 @@ msgid ""
 "%(potential)d/%(min)d human-confirmed — below the threshold."
 msgstr ""
 
-#: templates/project_detail.html:726
+#: templates/project_detail.html:733
 msgid "Lower the min_confirmed setting in"
 msgstr ""
 
-#: templates/project_detail.html:726
+#: templates/project_detail.html:733
 msgid "to proceed, or wait for the background worker to detect more faces."
 msgstr ""
 
-#: templates/project_detail.html:728
+#: templates/project_detail.html:735
 msgid ""
 "Ask the project owner to lower the min_confirmed setting, or wait for the"
 " background worker to detect more faces."
 msgstr ""
 
-#: templates/project_detail.html:733
+#: templates/project_detail.html:740
 #, python-format
 msgid ""
 "%(count)d unclassified faces remaining. Classify at least %(needed)d more"
@@ -1328,7 +1439,7 @@ msgid ""
 "human-confirmed)."
 msgstr ""
 
-#: templates/project_detail.html:737
+#: templates/project_detail.html:744
 #, python-format
 msgid ""
 "Tip: You have %(count)d bootstrapped matches from existing Commons "
@@ -1336,394 +1447,398 @@ msgid ""
 "them in Classification Results below to count them as human-confirmed."
 msgstr ""
 
-#: templates/project_detail.html:754 templates/project_detail.html:2573
+#: templates/project_detail.html:761 templates/project_detail.html:2596
 #, python-brace-format
 msgid "Model inference complete — {num} new match found."
 msgstr ""
 
-#: templates/project_detail.html:754 templates/project_detail.html:2574
+#: templates/project_detail.html:761 templates/project_detail.html:2597
 #, python-brace-format
 msgid "Model inference complete — {num} new matches found."
 msgstr ""
 
-#: templates/project_detail.html:756
+#: templates/project_detail.html:763
 msgid "Model inference complete."
 msgstr ""
 
-#: templates/project_detail.html:758 templates/project_detail.html:2575
+#: templates/project_detail.html:765 templates/project_detail.html:2598
 msgid "Waiting for the last image to be processed before running the model…"
 msgstr ""
 
-#: templates/project_detail.html:758 templates/project_detail.html:2576
+#: templates/project_detail.html:765 templates/project_detail.html:2599
 #, python-brace-format
 msgid "Waiting for {num} more images to be processed before running the model…"
 msgstr ""
 
-#: templates/project_detail.html:760
+#: templates/project_detail.html:767
 #, python-format
 msgid "Model inference in progress — %(num)d face remaining…"
 msgid_plural "Model inference in progress — %(num)d faces remaining…"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/project_detail.html:776
+#: templates/project_detail.html:783
 msgid "Start Classifying"
 msgstr ""
 
-#: templates/project_detail.html:781
+#: templates/project_detail.html:788
 msgid "Are you sure you want to leave this project?"
 msgstr ""
 
-#: templates/project_detail.html:789
+#: templates/project_detail.html:790
+msgid "Leave Project"
+msgstr ""
+
+#: templates/project_detail.html:796
 msgid "Classification Results"
 msgstr ""
 
-#: templates/project_detail.html:791
+#: templates/project_detail.html:798
 #, python-format
 msgid ""
 "Faces classified by the model, bootstrap, or human review. Lower distance"
 " = closer match to the target. Threshold: %(threshold)s."
 msgstr ""
 
-#: templates/project_detail.html:795
+#: templates/project_detail.html:802
 msgid "Filter by result"
 msgstr ""
 
-#: templates/project_detail.html:796 templates/project_detail.html:915
+#: templates/project_detail.html:803 templates/project_detail.html:922
 msgid "All"
 msgstr ""
 
-#: templates/project_detail.html:797 templates/project_detail.html:916
+#: templates/project_detail.html:804 templates/project_detail.html:923
 msgid "Matches"
 msgstr ""
 
-#: templates/project_detail.html:798 templates/project_detail.html:917
+#: templates/project_detail.html:805 templates/project_detail.html:924
 msgid "Non-matches"
 msgstr ""
 
-#: templates/project_detail.html:799 templates/project_detail.html:906
-#: templates/project_detail.html:929
+#: templates/project_detail.html:806 templates/project_detail.html:913
+#: templates/project_detail.html:936
 msgid "Rejected"
 msgstr ""
 
-#: templates/project_detail.html:801
+#: templates/project_detail.html:808
 msgid "Filter by source"
 msgstr ""
 
-#: templates/project_detail.html:802 templates/project_detail.html:918
+#: templates/project_detail.html:809 templates/project_detail.html:925
 msgid "All sources"
 msgstr ""
 
-#: templates/project_detail.html:803 templates/project_detail.html:919
+#: templates/project_detail.html:810 templates/project_detail.html:926
 msgid "Model"
 msgstr ""
 
-#: templates/project_detail.html:804 templates/project_detail.html:920
+#: templates/project_detail.html:811 templates/project_detail.html:927
 msgid "Bootstrap"
 msgstr ""
 
-#: templates/project_detail.html:805 templates/project_detail.html:921
+#: templates/project_detail.html:812 templates/project_detail.html:928
 msgid "Human"
 msgstr ""
 
-#: templates/project_detail.html:808
+#: templates/project_detail.html:815
 msgid "Sort results"
 msgstr ""
 
-#: templates/project_detail.html:809
+#: templates/project_detail.html:816
 msgid "Threshold: Low → High"
 msgstr ""
 
-#: templates/project_detail.html:810
+#: templates/project_detail.html:817
 msgid "Threshold: High → Low"
 msgstr ""
 
-#: templates/project_detail.html:815
+#: templates/project_detail.html:822
 msgid "Gallery pagination"
 msgstr ""
 
-#: templates/project_detail.html:822 templates/project_detail.html:864
-#: templates/project_detail.html:1971
+#: templates/project_detail.html:829 templates/project_detail.html:871
+#: templates/project_detail.html:1994
 msgid "Send Edits to Wikimedia Commons"
 msgstr ""
 
-#: templates/project_detail.html:824
+#: templates/project_detail.html:831
 msgid ""
 "Write P180 depicts claims for all approved target faces that have not yet"
 " been written to Commons. Review the Classification Results above to "
 "remove false positives before sending."
 msgstr ""
 
-#: templates/project_detail.html:827
+#: templates/project_detail.html:834
 msgid "All structured data edits will be published under the"
 msgstr ""
 
-#: templates/project_detail.html:832
+#: templates/project_detail.html:839
 #, python-format
 msgid "%(num)d face ready to send"
 msgid_plural "%(num)d faces ready to send"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/project_detail.html:833 templates/project_detail.html:1988
+#: templates/project_detail.html:840 templates/project_detail.html:2011
 msgid "and"
 msgstr ""
 
-#: templates/project_detail.html:834
+#: templates/project_detail.html:841
 #, python-format
 msgid "%(num)d ready to be removed."
 msgid_plural "%(num)d ready to be removed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/project_detail.html:838
+#: templates/project_detail.html:845
 #, python-format
 msgid "%(num)d face ready to send."
 msgid_plural "%(num)d faces ready to send."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/project_detail.html:842
+#: templates/project_detail.html:849
 #, python-format
 msgid "%(num)d image ready to be removed."
 msgid_plural "%(num)d images ready to be removed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/project_detail.html:845 templates/project_detail.html:1968
-#: templates/project_detail.html:1989
+#: templates/project_detail.html:852 templates/project_detail.html:1991
+#: templates/project_detail.html:2012
 msgid "No pending faces to write. All approved faces have already been sent."
 msgstr ""
 
-#: templates/project_detail.html:851
+#: templates/project_detail.html:858
 msgid "Starting..."
 msgstr ""
 
-#: templates/project_detail.html:856 templates/project_detail.html:1970
+#: templates/project_detail.html:863 templates/project_detail.html:1993
 #, python-brace-format
 msgid "Worker error: {error}"
 msgstr ""
 
-#: templates/project_detail.html:867 templates/project_detail.html:1975
+#: templates/project_detail.html:874 templates/project_detail.html:1998
 msgid "Stop Upload"
 msgstr ""
 
-#: templates/project_detail.html:876
+#: templates/project_detail.html:883
 msgid "Edit Bounding Box"
 msgstr ""
 
-#: templates/project_detail.html:881
+#: templates/project_detail.html:888
 msgid "Drag on the image to draw a new bounding box."
 msgstr ""
 
-#: templates/project_detail.html:882
+#: templates/project_detail.html:889
 msgid "View on Commons"
 msgstr ""
 
-#: templates/project_detail.html:885
+#: templates/project_detail.html:892
 msgid "Full resolution"
 msgstr ""
 
-#: templates/project_detail.html:890
+#: templates/project_detail.html:897
 msgid "Cancel"
 msgstr ""
 
-#: templates/project_detail.html:891
+#: templates/project_detail.html:898
 msgid "Save"
 msgstr ""
 
-#: templates/project_detail.html:905 templates/project_detail.html:928
+#: templates/project_detail.html:912 templates/project_detail.html:935
 msgid "Verified"
 msgstr ""
 
-#: templates/project_detail.html:907
+#: templates/project_detail.html:914
 msgid "human"
 msgstr ""
 
-#: templates/project_detail.html:908 templates/project_detail.html:930
+#: templates/project_detail.html:915 templates/project_detail.html:937
 msgid "SDC pending"
 msgstr ""
 
-#: templates/project_detail.html:911
+#: templates/project_detail.html:918
 msgid "Error saving classification"
 msgstr ""
 
-#: templates/project_detail.html:912
+#: templates/project_detail.html:919
 msgid "Error saving new bounding box"
 msgstr ""
 
-#: templates/project_detail.html:922
+#: templates/project_detail.html:929
 msgid "Approve"
 msgstr ""
 
-#: templates/project_detail.html:923
+#: templates/project_detail.html:930
 msgid "Reject"
 msgstr ""
 
-#: templates/project_detail.html:924
+#: templates/project_detail.html:931
 msgid "Edit bounding box"
 msgstr ""
 
-#: templates/project_detail.html:925
+#: templates/project_detail.html:932
 msgid "Loading..."
 msgstr ""
 
-#: templates/project_detail.html:926
+#: templates/project_detail.html:933
 msgid "Match"
 msgstr ""
 
-#: templates/project_detail.html:927
+#: templates/project_detail.html:934
 msgid "Not target"
 msgstr ""
 
-#: templates/project_detail.html:931
+#: templates/project_detail.html:938
 msgid "Face distance from target centroid"
 msgstr ""
 
-#: templates/project_detail.html:932
+#: templates/project_detail.html:939
 msgid "No classification results yet."
 msgstr ""
 
-#: templates/project_detail.html:933
+#: templates/project_detail.html:940
 msgid "Failed to load results. Please try again."
 msgstr ""
 
-#: templates/project_detail.html:934
+#: templates/project_detail.html:941
 msgid "Auto-detected"
 msgstr ""
 
-#: templates/project_detail.html:935
+#: templates/project_detail.html:942
 msgid "The image could not be loaded. Please try again."
 msgstr ""
 
-#: templates/project_detail.html:1599
+#: templates/project_detail.html:1622
 #, python-brace-format
 msgid "Page {current} of {total}"
 msgstr ""
 
-#: templates/project_detail.html:1962
+#: templates/project_detail.html:1985
 msgid "Queued — waiting for background worker..."
 msgstr ""
 
-#: templates/project_detail.html:1963
+#: templates/project_detail.html:1986
 msgid "Worker is writing claims..."
 msgstr ""
 
-#: templates/project_detail.html:1964
+#: templates/project_detail.html:1987
 msgid "Worker is removing claims..."
 msgstr ""
 
-#: templates/project_detail.html:1965
+#: templates/project_detail.html:1988
 #, python-brace-format
 msgid "{written} of {total} written..."
 msgstr ""
 
-#: templates/project_detail.html:1966
+#: templates/project_detail.html:1989
 msgid "Done!"
 msgstr ""
 
-#: templates/project_detail.html:1967
+#: templates/project_detail.html:1990
 #, python-brace-format
 msgid "All {num} claims written successfully!"
 msgstr ""
 
-#: templates/project_detail.html:1969
+#: templates/project_detail.html:1992
 msgid "Failed to queue edits. Please try again."
 msgstr ""
 
-#: templates/project_detail.html:1972
+#: templates/project_detail.html:1995
 msgid "Writing in progress..."
 msgstr ""
 
-#: templates/project_detail.html:1973
+#: templates/project_detail.html:1996
 #, python-brace-format
 msgid "{num} images ready to be removed"
 msgstr ""
 
-#: templates/project_detail.html:1974
+#: templates/project_detail.html:1997
 msgid "All edits completed successfully!"
 msgstr ""
 
-#: templates/project_detail.html:1976
+#: templates/project_detail.html:1999
 msgid "Stopping..."
 msgstr ""
 
-#: templates/project_detail.html:1977
+#: templates/project_detail.html:2000
 #, python-brace-format
 msgid "Upload stopped by user. {written} claims were written before stopping."
 msgstr ""
 
-#: templates/project_detail.html:1978
+#: templates/project_detail.html:2001
 msgid "Failed to stop upload. Please try again."
 msgstr ""
 
-#: templates/project_detail.html:1979
+#: templates/project_detail.html:2002
 msgid ""
 "Your edits have been queued. You do not need to stay on this page — the "
 "background worker will process them automatically."
 msgstr ""
 
-#: templates/project_detail.html:1980
+#: templates/project_detail.html:2003
 msgid "1 face ready to send."
 msgstr ""
 
-#: templates/project_detail.html:1981
+#: templates/project_detail.html:2004
 #, python-brace-format
 msgid "{num} faces ready to send."
 msgstr ""
 
-#: templates/project_detail.html:1982
+#: templates/project_detail.html:2005
 msgid "1 face ready to send"
 msgstr ""
 
-#: templates/project_detail.html:1983
+#: templates/project_detail.html:2006
 #, python-brace-format
 msgid "{num} faces ready to send"
 msgstr ""
 
-#: templates/project_detail.html:1984
+#: templates/project_detail.html:2007
 msgid "1 ready to be removed."
 msgstr ""
 
-#: templates/project_detail.html:1985
+#: templates/project_detail.html:2008
 #, python-brace-format
 msgid "{num} ready to be removed."
 msgstr ""
 
-#: templates/project_detail.html:1986
+#: templates/project_detail.html:2009
 msgid "1 image ready to be removed."
 msgstr ""
 
-#: templates/project_detail.html:1987
+#: templates/project_detail.html:2010
 #, python-brace-format
 msgid "{num} images ready to be removed."
 msgstr ""
 
-#: templates/project_detail.html:2418
+#: templates/project_detail.html:2441
 #, python-brace-format
 msgid "{done} / {total} images"
 msgstr ""
 
-#: templates/project_detail.html:2419
+#: templates/project_detail.html:2442
 #, python-brace-format
 msgid "{num} images processed"
 msgstr ""
 
-#: templates/project_detail.html:2424
+#: templates/project_detail.html:2447
 #, python-brace-format
 msgid ""
 "The background worker is still processing images ({pending} image "
 "remaining). More faces will appear as processing continues."
 msgstr ""
 
-#: templates/project_detail.html:2425
+#: templates/project_detail.html:2448
 #, python-brace-format
 msgid ""
 "The background worker is still processing images ({pending} images "
 "remaining). More faces will appear as processing continues."
 msgstr ""
 
-#: templates/project_detail.html:2426 templates/project_detail.html:2427
+#: templates/project_detail.html:2449 templates/project_detail.html:2450
 #, python-brace-format
 msgid ""
 "{num} face waiting for model inference. The background worker will "
@@ -1734,14 +1849,18 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/project_detail.html:2571
+#: templates/project_detail.html:2594
 #, python-brace-format
 msgid "Model inference in progress — {num} face remaining…"
 msgstr ""
 
-#: templates/project_detail.html:2572
+#: templates/project_detail.html:2595
 #, python-brace-format
 msgid "Model inference in progress — {num} faces remaining…"
+msgstr ""
+
+#: templates/project_new.html:7
+msgid "Create New Project"
 msgstr ""
 
 #: templates/project_new.html:8
@@ -1768,6 +1887,10 @@ msgstr ""
 
 #: templates/project_new.html:30
 msgid "Project Label (Optional)"
+msgstr ""
+
+#: templates/project_new.html:31 templates/project_settings.html:81
+msgid "e.g. Douglas Adams"
 msgstr ""
 
 #: templates/project_new.html:32

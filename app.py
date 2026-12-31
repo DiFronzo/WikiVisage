@@ -52,7 +52,7 @@ from flask import (
     url_for,
 )
 from flask.sessions import SecureCookieSessionInterface
-from flask_babel import Babel
+from flask_babel import Babel, format_decimal
 from flask_babel import gettext as _
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
@@ -1909,6 +1909,114 @@ def index():
     return render_template("index.html")
 
 
+# The one thing the dashboard says about a project, in the order the projects are listed.
+_DASHBOARD_NEEDS_USER = ("classify", "send", "review")
+_DASHBOARD_ORDER = (
+    *_DASHBOARD_NEEDS_USER,
+    *("sending", "reading", "queued", "processing", "unknown", "paused", "done", "no_faces", "no_images"),
+)
+
+# What is counted per project. Separate queries on purpose: "faces" is answered from an index alone,
+# and the others read only the face rows they are about (2 KB each, for the embedding). Each must
+# count what the classify page or the project page counts; an integration test compares them.
+_DASHBOARD_COUNTS = {
+    "faces": (
+        "COUNT(*) AS faces, SUM(f.is_target IS NOT NULL) AS classified, "
+        "COUNT(DISTINCT CASE WHEN f.is_target IS NULL THEN i.id END) AS photos_left",
+        "",
+    ),
+    "to_send": (
+        "COUNT(*) AS to_send",
+        "AND f.is_target = 1 AND f.sdc_written = 0 AND f.classified_by != 'bootstrap' AND i.bootstrapped = 0 ",
+    ),
+    "to_remove": (
+        "COUNT(DISTINCT i.id) AS to_remove",
+        "AND f.sdc_removal_pending = 1 AND NOT EXISTS (SELECT 1 FROM faces f2 WHERE f2.image_id = f.image_id "
+        "AND f2.is_target = 1 AND f2.superseded_by IS NULL AND f2.id != f.id) ",
+    ),
+    "to_review": (
+        "COUNT(DISTINCT i.id) AS to_review",
+        "AND f.is_target = 0 AND f.classified_by = 'model' AND f.classified_by_user_id IS NULL ",
+    ),
+}
+
+
+def _dashboard_work(project_ids: list[int]) -> dict[int, dict[str, int | None]]:
+    """Per project: ``faces``, ``classified``, ``photos_left``, ``to_send``, ``to_remove``, ``to_review``.
+
+    A count is ``None`` when its query failed: that is not known, which is different from zero. One
+    failing query leaves the other counts in place.
+    """
+    if not project_ids:
+        return {}
+    keys = ("faces", "classified", "photos_left", "to_send", "to_remove", "to_review")
+    work: dict[int, dict[str, int | None]] = {project_id: dict.fromkeys(keys, 0) for project_id in project_ids}
+    marks = ", ".join(["%s"] * len(project_ids))
+    for name, (columns, condition) in _DASHBOARD_COUNTS.items():
+        try:
+            rows = execute_query(
+                f"SELECT i.project_id, {columns} FROM images i JOIN faces f ON f.image_id = i.id "
+                f"WHERE i.project_id IN ({marks}) AND f.superseded_by IS NULL {condition}GROUP BY i.project_id",
+                tuple(project_ids),
+            )
+        except DatabaseError:
+            logger.exception("Failed to load dashboard counts: %s", name)
+            for counts in work.values():
+                counts.update(dict.fromkeys(("faces", "classified", "photos_left") if name == "faces" else (name,)))
+            continue
+        for row in rows or ():
+            work[row["project_id"]].update({key: int(value or 0) for key, value in row.items() if key in keys})
+    return work
+
+
+def _dashboard_state(project: dict[str, Any], work: dict[str, int | None], claimed: bool) -> tuple[str, int]:
+    """The one state a project is shown in, and the number that goes with it (0 when it has none)."""
+    edits = (work["to_send"] or 0) + (work["to_remove"] or 0)
+    sending = bool(project.get("sdc_write_requested"))
+    # What the user can do comes first, whatever the worker is doing meanwhile.
+    if work["photos_left"]:
+        return "classify", work["photos_left"]
+    if edits and not sending:
+        return "send", edits
+    if work["to_review"]:
+        return "review", work["to_review"]
+    if sending:
+        return "sending", 0
+
+    active = project.get("status") == "active"
+    images_total = project.get("images_total") or 0
+    if not images_total:
+        return ("no_images" if not active else "reading" if claimed else "queued"), 0
+    if active and (project.get("images_processed") or 0) < images_total:
+        return "processing", 0
+    if None in work.values():
+        return "unknown", 0  # something may be waiting, so neither "done" nor "no faces" can be claimed
+    if project.get("status") == "paused":
+        return "paused", 0
+    return ("done" if work["faces"] else "no_faces"), 0
+
+
+def _dashboard_person(project: dict[str, Any], work: dict[str, int | None], claimed: bool) -> dict[str, Any]:
+    """Reduce a project to what the dashboard shows: who, one state, one number, and how far along."""
+    state, count = _dashboard_state(project, work, claimed)
+    faces, classified = work["faces"], work["classified"]
+    thumb = project.get("p18_thumb_url") or ""
+    return {
+        "id": project["id"],
+        "name": project.get("label") or project.get("wikidata_qid") or "",
+        "thumb": thumb,
+        # The stored thumbnail is 250 px wide, too coarse for a portrait this large. Only the last
+        # path segment carries the size; a file may itself be called "25px-something.jpg".
+        "portrait": re.sub(r"/\d+px-(?=[^/]*$)", "/500px-", thumb),
+        "state": state,
+        "count": count,
+        # None = not known, and then the portrait claims nothing.
+        "done": None if faces is None or classified is None else classified / faces if faces else 0.0,
+        "images_total": project.get("images_total") or 0,
+        "images_processed": project.get("images_processed") or 0,
+    }
+
+
 @app.route("/dashboard")
 @login_required
 def dashboard():
@@ -1936,6 +2044,7 @@ def dashboard():
     page = min(page, total_pages)
     offset = (page - 1) * PROJECTS_PER_PAGE
 
+    load_failed = False
     try:
         projects = execute_query(
             "SELECT DISTINCT p.* FROM projects p "
@@ -1947,23 +2056,8 @@ def dashboard():
     except DatabaseError:
         logger.exception("Failed to load projects")
         projects = []
+        load_failed = True
         flash(_("Failed to load projects."), "error")
-
-    # Add member counts for these projects
-    member_counts = {}
-    if projects:
-        try:
-            project_ids = [p["id"] for p in projects]
-            placeholders = ", ".join(["%s"] * len(project_ids))
-            count_rows = execute_query(
-                f"SELECT project_id, COUNT(*) AS cnt FROM project_members "
-                f"WHERE project_id IN ({placeholders}) AND status = 'active' GROUP BY project_id",
-                tuple(project_ids),
-            )
-            for row in count_rows:
-                member_counts[row["project_id"]] = row["cnt"]
-        except DatabaseError:
-            pass  # Non-critical
 
     # Lazily populate P18 thumbnails for projects missing them (cap to avoid slow page loads)
     if isinstance(projects, list):
@@ -1992,12 +2086,22 @@ def dashboard():
         else []
     )
 
+    work = _dashboard_work([p["id"] for p in projects])
+    people = [_dashboard_person(p, work[p["id"]], p["id"] in claimed_ids) for p in projects]
+    # What needs the user first, then what is still running, then the rest; most recent first within each.
+    people.sort(key=lambda person: _DASHBOARD_ORDER.index(person["state"]))
+    up_next = people.pop(0) if page == 1 and people and people[0]["state"] in _DASHBOARD_NEEDS_USER else None
+
     return render_template(
         "dashboard.html",
-        claimed_ids=claimed_ids,
         projects=projects,
-        member_counts=member_counts,
-        current_user_id=g.user["id"],
+        people=people,
+        up_next=up_next,
+        # Only when every count is known and there is no other page to look at.
+        nothing_waiting=not up_next
+        and total_pages == 1
+        and all(None not in counts.values() for counts in work.values()),
+        load_failed=load_failed,
         page=page,
         total_pages=total_pages,
         total_projects=total,
@@ -4917,6 +5021,35 @@ def account_logout_everywhere():
     return redirect(url_for("index"))
 
 
+app.jinja_env.filters["thousands"] = format_decimal
+
+# Squares in the leaderboard's portrait; must equal PORTRAIT_SQUARES in static/leaderboard-portrait.js.
+PORTRAIT_SQUARES = 5051
+
+
+def _leaderboard_place(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Where the signed-in user stands: ``status`` is ``listed``, ``hidden`` or ``missing``.
+
+    ``None`` when there is nothing to say (nobody signed in, or the preference is unreadable).
+    A listed user below first place also gets who is next (``ahead``) and how many more
+    contributions it takes to pass them (``needed``).
+    """
+    if not g.user:
+        return None
+    for index, row in enumerate(rows):
+        if row["wiki_username"] == g.user["wiki_username"]:
+            place: dict[str, Any] = {"status": "listed", "rank": index + 1}
+            if index:
+                place["ahead"] = rows[index - 1]["wiki_username"]
+                place["needed"] = rows[index - 1]["total"] - row["total"] + 1
+            return place
+    try:
+        found = execute_query("SELECT leaderboard_opt_out FROM users WHERE id = %s", (g.user["id"],))
+    except DatabaseError:
+        return None
+    return {"status": "hidden" if found and found[0].get("leaderboard_opt_out") else "missing"}
+
+
 @app.route("/leaderboard")
 def leaderboard():
     """Community leaderboard ranking users by classifications and SDC tags."""
@@ -4989,15 +5122,27 @@ def leaderboard():
             )
     except DatabaseError:
         logger.exception("Failed to load leaderboard")
-        rows = []
+        rows = None
         flash(_("Failed to load leaderboard."), "error")
 
-    totals = {"classifications": 0, "sdc_tags": 0}
-    for row in rows:
-        totals["classifications"] += row["classifications"]
-        totals["sdc_tags"] += row["sdc_tags"]
+    load_failed = rows is None
+    rows = [{**row, "total": row["classifications"] + row["sdc_tags"]} for row in rows or ()]
+    totals = {
+        "classifications": sum(row["classifications"] for row in rows),
+        "sdc_tags": sum(row["sdc_tags"] for row in rows),
+    }
 
-    return render_template("leaderboard.html", rows=rows, totals=totals, period=period)
+    return render_template(
+        "leaderboard.html",
+        rows=rows,
+        totals=totals,
+        period=period,
+        load_failed=load_failed,
+        # Below one contribution per square the rest of the face stays blank.
+        blank_squares=max(0, PORTRAIT_SQUARES - totals["classifications"] - totals["sdc_tags"]),
+        per_square=max(1, round((totals["classifications"] + totals["sdc_tags"]) / PORTRAIT_SQUARES)),
+        place=None if load_failed else _leaderboard_place(rows),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -5312,4 +5457,7 @@ if __name__ == "__main__":
         debug=app.debug,
         host="127.0.0.1" if app.debug else "0.0.0.0",
         port=int(os.environ.get("PORT", 8000)),
+        # Translations are read once per process, so the reloader must also watch the catalogs:
+        # otherwise freshly compiled text shows up in English until the next restart.
+        extra_files=[str(path) for path in Path(app.root_path, "translations").glob("*/LC_MESSAGES/*.mo")],
     )

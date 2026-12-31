@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-17 23:04+0100\n"
+"POT-Creation-Date: 2027-01-01 00:18+0100\n"
 "PO-Revision-Date: 2026-03-06 22:34+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nb\n"
@@ -18,50 +18,50 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:305 app.py:2311 app.py:2753 app.py:3014 app.py:3154 app.py:3570
-#: app.py:3645 app.py:3790 app.py:3911 app.py:4259 app.py:4380 app.py:4428
-#: app.py:4471 app.py:4507 app.py:4564 app.py:4639 app.py:4813 app.py:4843
-#: app.py:4879
+#: app.py:310 app.py:2434 app.py:2876 app.py:3137 app.py:3277 app.py:3693
+#: app.py:3768 app.py:3913 app.py:4034 app.py:4382 app.py:4507 app.py:4555
+#: app.py:4598 app.py:4634 app.py:4691 app.py:4766 app.py:4940 app.py:4970
+#: app.py:5006
 msgid "Invalid CSRF token"
 msgstr "Ugyldig CSRF-token"
 
-#: app.py:308 app.py:5200
+#: app.py:313 app.py:5368
 msgid "Bad request"
 msgstr "Ugyldig forespørsel"
 
-#: app.py:370 app.py:406
+#: app.py:375 app.py:411
 msgid "Your session has expired. Please log in again."
 msgstr "Økten din er utløpt. Vennligst logg inn igjen."
 
-#: app.py:598
+#: app.py:606
 msgid "Invalid bounding box dimensions"
 msgstr "Ugyldige dimensjoner for markeringsboks"
 
-#: app.py:607
+#: app.py:615
 msgid "Bounding box out of allowed range"
 msgstr "Markeringsboks utenfor tillatt område"
 
-#: app.py:620 app.py:2761 app.py:3402
+#: app.py:628 app.py:2884 app.py:3525
 msgid "Missing required fields"
 msgstr "Mangler påkrevde felt"
 
-#: app.py:624 app.py:2767 app.py:3409
+#: app.py:632 app.py:2890 app.py:3532
 msgid "Invalid field values"
 msgstr "Ugyldige feltverdier"
 
-#: app.py:645
+#: app.py:653
 msgid "Too many face IDs in dismiss list"
 msgstr "For mange ansikts-ID-er i avvisningslisten"
 
-#: app.py:674
+#: app.py:682
 msgid "This image could not be read by the face detection service."
 msgstr "Dette bildet kunne ikke leses av ansiktsgjenkjenningstjenesten."
 
-#: app.py:677
+#: app.py:685
 msgid "Face detection service is unavailable. Please try again in a moment."
 msgstr "Ansiktsgjenkjenningstjenesten er utilgjengelig. Prøv igjen om et øyeblikk."
 
-#: app.py:680
+#: app.py:688
 msgid ""
 "Could not compute face encoding for the selected region. Try drawing a "
 "slightly larger box."
@@ -69,92 +69,92 @@ msgstr ""
 "Kunne ikke beregne ansiktskoding for det valgte området. Prøv å tegne en "
 "litt større boks."
 
-#: app.py:689
+#: app.py:697
 #, python-format
 msgid ""
-"This face was already classified by %(user)s. Only they can change their "
-"own classification."
+"This face was already classified by %(user)s. Only they can change their own"
+" classification."
 msgstr ""
-"Dette ansiktet er allerede klassifisert av %(user)s. Bare de kan endre "
-"sin egen klassifisering."
+"Dette ansiktet er allerede klassifisert av %(user)s. Bare de kan endre sin "
+"egen klassifisering."
 
-#: app.py:693
+#: app.py:701
 msgid "This face has already been classified by another contributor."
 msgstr "Dette ansiktet er allerede gjennomgått av en annen bruker"
 
-#: app.py:814 app.py:5242
+#: app.py:822 app.py:5410
 msgid "The service is temporarily unavailable. Please try again in a moment."
 msgstr "Tjenesten er midlertidig utilgjengelig. Prøv igjen om et øyeblikk."
 
-#: app.py:826
+#: app.py:834
 msgid "Please log in to continue."
 msgstr "Vennligst logg inn for å fortsette."
 
-#: app.py:903
+#: app.py:911
 msgid "Could not reach the Wikimedia login service. Please try again in a moment."
 msgstr "Kunne ikke nå Wikimedias innloggingstjeneste. Prøv igjen om et øyeblikk."
 
-#: app.py:905
+#: app.py:913
 msgid ""
-"Your Wikimedia authorization has expired or was revoked. Please re-"
-"authorize to continue."
+"Your Wikimedia authorization has expired or was revoked. Please re-authorize"
+" to continue."
 msgstr ""
-"Wikimedia-autorisasjonen din er utløpt eller trukket tilbake. Autoriser "
-"på nytt for å fortsette."
+"Wikimedia-autorisasjonen din er utløpt eller trukket tilbake. Autoriser på "
+"nytt for å fortsette."
 
-#: app.py:1563
+#: app.py:1584
 msgid "Invalid OAuth state. Please try again."
 msgstr "Ugyldig OAuth-tilstand. Prøv igjen."
 
-#: app.py:1582
+#: app.py:1603
 msgid "Authentication failed. Please try again."
 msgstr "Autentisering mislyktes. Prøv igjen."
 
-#: app.py:1596
+#: app.py:1617
 msgid "Could not retrieve your profile. Please try again."
 msgstr "Kunne ikke hente profilen din. Prøv igjen."
 
-#: app.py:1603
+#: app.py:1624
 msgid "Invalid profile data received."
 msgstr "Mottok ugyldige profildata."
 
-#: app.py:1647
+#: app.py:1668
 msgid "Database error. Please try again."
 msgstr "Databasefeil. Prøv igjen."
 
-#: app.py:1692
+#: app.py:1713
 msgid "You have been logged out."
 msgstr "Du er nå logget ut."
 
-#: app.py:1929
+#: app.py:2060
 msgid "Failed to load projects."
 msgstr "Kunne ikke laste prosjekter."
 
-#: app.py:2137
+#: app.py:2260
 msgid "Wikidata Q-ID must start with 'Q' (e.g., Q42)."
 msgstr "Wikidata Q-ID må starte med 'Q' (f.eks. Q42)."
 
-#: app.py:2139
+#: app.py:2262
 msgid "Commons category is required."
 msgstr "Commons-kategori er påkrevd."
 
-#: app.py:2145 app.py:4274
+#: app.py:2268 app.py:4401
 msgid "Distance threshold must be between 0.1 and 1.0."
 msgstr "Avstandsterskel må være mellom 0,1 og 1,0."
 
-#: app.py:2147 app.py:4276
+#: app.py:2270 app.py:4403
 msgid "Distance threshold must be a number."
 msgstr "Avstandsterskel må være et tall."
 
-#: app.py:2154 app.py:4282
+#: app.py:2277 app.py:4409
 msgid "Minimum confirmed must be at least 1."
 msgstr "Minimum bekreftet må være minst 1."
 
-#: app.py:2156 app.py:4284
+#: app.py:2279 app.py:4411
 msgid "Minimum confirmed must be a whole number."
 msgstr "Minimum bekreftet må være et heltall."
 
-#: app.py:2163
+#: app.py:2286
 #, python-format
 msgid ""
 "The Wikidata entity %(qid)s is not an instance of human (Q5). Only human "
@@ -163,39 +163,38 @@ msgstr ""
 "Wikidata-entiteten %(qid)s er ikke en instans av menneske (Q5). Kun "
 "menneskelige entiteter støttes."
 
-#: app.py:2169
+#: app.py:2292
 #, python-format
 msgid "The Commons category \"%(category)s\" does not exist."
 msgstr "Commons-kategorien «%(category)s» finnes ikke."
 
-#: app.py:2172
+#: app.py:2295
 #, python-format
 msgid "The Commons category \"%(category)s\" exists but contains no files."
 msgstr "Commons-kategorien «%(category)s» finnes, men inneholder ingen filer."
 
-#: app.py:2217 app.py:4610
+#: app.py:2340 app.py:4737
 msgid "You are already a member of this project."
 msgstr "Du er allerede medlem av dette prosjektet."
 
-#: app.py:2222
+#: app.py:2345
 #, python-format
 msgid ""
-"%(username)s already has a project for this Q-ID and category. You can "
-"ask them for an invite code to join, or create your own."
+"%(username)s already has a project for this Q-ID and category. You can ask "
+"them for an invite code to join, or create your own."
 msgstr ""
-"%(username)s har allerede et prosjekt for denne Q-ID-en og kategorien. Du"
-" kan be dem om en invitasjonskode for å bli med, eller opprette ditt "
-"eget."
+"%(username)s har allerede et prosjekt for denne Q-ID-en og kategorien. Du "
+"kan be dem om en invitasjonskode for å bli med, eller opprette ditt eget."
 
-#: app.py:2272
+#: app.py:2395
 msgid "Project created successfully!"
 msgstr "Prosjektet ble opprettet!"
 
-#: app.py:2286 app.py:2298
+#: app.py:2409 app.py:2421
 msgid "Failed to create project. Please try again."
 msgstr "Kunne ikke opprette prosjekt. Prøv igjen."
 
-#: app.py:2291
+#: app.py:2414
 msgid ""
 "A previously deleted project with this Q-ID and category is still being "
 "cleaned up. Please try again in a minute."
@@ -203,112 +202,108 @@ msgstr ""
 "Et tidligere slettet prosjekt med denne Q-ID-en og kategorien ryddes "
 "fortsatt opp. Prøv igjen om et minutt."
 
-#: app.py:2320
+#: app.py:2443
 msgid "A project with this Q-ID and category already exists."
 msgstr "Et prosjekt med denne Q-ID-en og kategorien finnes allerede."
 
-#: app.py:2736 app.py:3434 app.py:3669 app.py:3772
+#: app.py:2859 app.py:3557 app.py:3792 app.py:3895
 msgid "Face not found or access denied"
 msgstr "Ansiktet ble ikke funnet eller tilgang ble nektet"
 
-#: app.py:2773 app.py:3037 app.py:3167
+#: app.py:2896 app.py:3160 app.py:3290
 msgid "Image not found or access denied"
 msgstr "Bildet ble ikke funnet eller tilgang ble nektet"
 
-#: app.py:2775 app.py:2892 app.py:3039 app.py:3046 app.py:3169 app.py:3432
-#: app.py:3451 app.py:3671 app.py:3798 app.py:3819 app.py:3848 app.py:3867
-#: app.py:3889 app.py:3918 app.py:3930 app.py:3953 app.py:4008 app.py:4102
-#: app.py:4176
+#: app.py:2898 app.py:3015 app.py:3162 app.py:3169 app.py:3292 app.py:3555
+#: app.py:3574 app.py:3794 app.py:3921 app.py:3942 app.py:3971 app.py:3990
+#: app.py:4012 app.py:4041 app.py:4053 app.py:4076 app.py:4131 app.py:4225
+#: app.py:4299
 msgid "Database error"
 msgstr "Databasefeil"
 
-#: app.py:2849
+#: app.py:2972
 msgid "Invalid face ID"
 msgstr "Ugyldig ansikts-ID"
 
-#: app.py:2871
+#: app.py:2994
 msgid "Failed to save classification"
 msgstr "Kunne ikke lagre klassifisering"
 
-#: app.py:2890
+#: app.py:3013
 msgid "Project not found"
 msgstr "Fant ikke prosjektet"
 
-#: app.py:2968
-msgid ""
-"Failed to remove SDC claim from Commons. The classification was not "
-"undone."
-msgstr ""
-"Kunne ikke fjerne SDC-påstand fra Commons. Klassifiseringen ble ikke "
-"angret."
+#: app.py:3091
+msgid "Failed to remove SDC claim from Commons. The classification was not undone."
+msgstr "Kunne ikke fjerne SDC-påstand fra Commons. Klassifiseringen ble ikke angret."
 
-#: app.py:3018 app.py:3031
+#: app.py:3141 app.py:3154
 msgid "Nothing to undo"
 msgstr "Ingenting å angre"
 
-#: app.py:3114
+#: app.py:3237
 msgid "Failed to undo classification"
 msgstr "Kunne ikke angre klassifisering"
 
-#: app.py:3119 templates/project_detail.html:909
+#: app.py:3242 templates/project_detail.html:916
 msgid "SDC claim was removed."
 msgstr "SDC-påstanden ble fjernet."
 
-#: app.py:3121 templates/project_detail.html:910
+#: app.py:3244 templates/project_detail.html:917
 msgid "SDC claim removal queued."
 msgstr "SDC-fjerning lagt i kø."
 
-#: app.py:3172 app.py:3675
+#: app.py:3295 app.py:3798
 msgid "Image has not finished processing yet"
 msgstr "Bildet er ikke ferdig behandlet ennå"
 
-#: app.py:3179 app.py:3250 app.py:3696 app.py:3766
+#: app.py:3302 app.py:3373 app.py:3819 app.py:3889
 msgid "Failed to download image from Commons"
 msgstr "Kunne ikke laste ned bilde fra Commons"
 
-#: app.py:3253 app.py:3776
+#: app.py:3376 app.py:3899
 msgid "Failed to save face"
 msgstr "Kunne ikke lagre ansikt"
 
-#: app.py:3256 app.py:3779
+#: app.py:3379 app.py:3902
 msgid "Failed to process face region"
 msgstr "Kunne ikke behandle ansiktsområdet"
 
-#: app.py:3462
+#: app.py:3585
 msgid "Failed to remove SDC claim from Commons. The face was not reclassified."
 msgstr ""
 "Kunne ikke fjerne SDC-påstanden fra Commons. Ansiktet ble ikke "
 "omklassifisert."
 
-#: app.py:3616
+#: app.py:3739
 msgid "Failed to save reclassification"
 msgstr "Kunne ikke lagre omklassifisering"
 
-#: app.py:3796 app.py:3865 app.py:3916 app.py:3951 app.py:4174
+#: app.py:3919 app.py:3988 app.py:4039 app.py:4074 app.py:4297
 msgid "Project not found or access denied"
 msgstr "Prosjekt ikke funnet eller tilgang nektet"
 
-#: app.py:3959
+#: app.py:4082
 msgid "Invalid pagination parameters"
 msgstr "Ugyldige pagineringsparametre"
 
-#: app.py:4269
+#: app.py:4396
 msgid "Label must be 255 characters or fewer."
 msgstr "Etiketten må ha 255 tegn eller færre."
 
-#: app.py:4288
+#: app.py:4415
 msgid "Invalid status."
 msgstr "Ugyldig status."
 
-#: app.py:4294
+#: app.py:4421
 msgid "Invalid metadata pre-filter mode."
 msgstr "Ugyldig modus for metadataforfilter."
 
-#: app.py:4330
+#: app.py:4457
 msgid "Settings updated."
 msgstr "Innstillinger oppdatert."
 
-#: app.py:4349 app.py:4755
+#: app.py:4476 app.py:4882
 #, python-format
 msgid ""
 "Warning: You currently have %(confirmed)d/%(min)d human-confirmed target "
@@ -317,209 +312,208 @@ msgstr ""
 "Advarsel: Du har for øyeblikket %(confirmed)d/%(min)d menneskebekreftede "
 "målansikter. Autonom inferens vil ikke kjøre før denne terskelen er nådd."
 
-#: app.py:4359 app.py:4765
+#: app.py:4486 app.py:4892
 #, python-format
 msgid ""
-"Tip: You have %(count)d bootstrapped matches from existing Commons "
-"depicts claims. Approve them in Model Results to count them as human-"
-"confirmed."
+"Tip: You have %(count)d bootstrapped matches from existing Commons depicts "
+"claims. Approve them in Model Results to count them as human-confirmed."
 msgstr ""
 "Tips: Du har %(count)d bootstrappede treff fra eksisterende depicts-"
-"påstander på Commons. Godkjenn dem i Modellresultater for å telle dem som"
-" menneskebekreftet."
+"påstander på Commons. Godkjenn dem i Modellresultater for å telle dem som "
+"menneskebekreftet."
 
-#: app.py:4371
+#: app.py:4498
 msgid "Failed to update settings."
 msgstr "Kunne ikke oppdatere innstillingene."
 
-#: app.py:4392 app.py:4440
+#: app.py:4519 app.py:4567
 msgid "No member specified."
 msgstr "Ingen medlem angitt."
 
-#: app.py:4398 app.py:4446
+#: app.py:4525 app.py:4573
 msgid "Invalid member."
 msgstr "Ugyldig medlem."
 
-#: app.py:4403
+#: app.py:4530
 msgid "You cannot remove yourself from your own project."
 msgstr "Du kan ikke fjerne deg selv fra ditt eget prosjekt."
 
-#: app.py:4413
+#: app.py:4540
 msgid "Member removed and banned from rejoining."
 msgstr "Medlem fjernet og utestengt fra å bli med igjen."
 
-#: app.py:4415 app.py:4458
+#: app.py:4542 app.py:4585
 msgid "Member not found."
 msgstr "Medlem ikke funnet."
 
-#: app.py:4418
+#: app.py:4545
 msgid "Failed to remove member."
 msgstr "Kunne ikke fjerne medlem."
 
-#: app.py:4456
+#: app.py:4583
 msgid "Member unbanned."
 msgstr "Medlem er ikke lenger utestengt."
 
-#: app.py:4461
+#: app.py:4588
 msgid "Failed to unban member."
 msgstr "Kunne ikke oppheve utestengelsen av medlem."
 
-#: app.py:4482
+#: app.py:4609
 msgid "You cannot leave a project you own. Delete it instead."
 msgstr "Du kan ikke forlate et prosjekt du eier. Slett det i stedet."
 
-#: app.py:4492
+#: app.py:4619
 msgid "You have left the project."
 msgstr "Du har forlatt prosjektet."
 
-#: app.py:4494
+#: app.py:4621
 msgid "You are not a member of this project."
 msgstr "Du er ikke medlem av dette prosjektet."
 
-#: app.py:4497
+#: app.py:4624
 msgid "Failed to leave the project."
 msgstr "Kunne ikke forlate prosjektet."
 
-#: app.py:4529
+#: app.py:4656
 msgid "Invite code generated."
 msgstr "Invitasjonskode generert."
 
-#: app.py:4541
+#: app.py:4668
 msgid "Failed to generate invite code."
 msgstr "Kunne ikke generere invitasjonskode."
 
-#: app.py:4550
+#: app.py:4677
 msgid "Invite code revoked."
 msgstr "Invitasjonskode tilbakekalt."
 
-#: app.py:4553
+#: app.py:4680
 msgid "Failed to revoke invite code."
 msgstr "Kunne ikke tilbakekalle invitasjonskode."
 
-#: app.py:4555
+#: app.py:4682
 msgid "Invalid action."
 msgstr "Ugyldig handling."
 
-#: app.py:4568
+#: app.py:4695
 msgid "Please enter an invite code."
 msgstr "Vennligst skriv inn en invitasjonskode."
 
-#: app.py:4583 app.py:4603
+#: app.py:4710 app.py:4730
 msgid "Something went wrong. Please try again."
 msgstr "Noe gikk galt. Vennligst prøv igjen."
 
-#: app.py:4587
+#: app.py:4714
 msgid "Invalid invite code."
 msgstr "Ugyldig invitasjonskode."
 
-#: app.py:4593
+#: app.py:4720
 msgid "You are the owner of this project."
 msgstr "Du er eieren av dette prosjektet."
 
-#: app.py:4608
+#: app.py:4735
 msgid "You have been banned from this project."
 msgstr "Du har blitt utestengt fra dette prosjektet."
 
-#: app.py:4621
+#: app.py:4748
 #, python-format
 msgid "Joined %(username)s's project \"%(label)s\" successfully!"
 msgstr "Ble med i %(username)s sitt prosjekt «%(label)s»!"
 
-#: app.py:4630
+#: app.py:4757
 msgid "Failed to join project."
 msgstr "Kunne ikke bli med i prosjektet."
 
-#: app.py:4734
+#: app.py:4861
 msgid "Failed to re-run inference."
 msgstr "Kunne ikke kjøre inferens på nytt."
 
-#: app.py:4742 templates/project_settings.html:286
+#: app.py:4869 templates/project_settings.html:286
 msgid ""
 "This project is paused. Set it to Active or Completed before re-running "
 "inference."
 msgstr ""
-"Dette prosjektet er satt på pause. Sett det til Aktiv eller Fullført før "
-"du kjører inferens på nytt."
+"Dette prosjektet er satt på pause. Sett det til Aktiv eller Fullført før du "
+"kjører inferens på nytt."
 
-#: app.py:4748 templates/project_settings.html:288
+#: app.py:4875 templates/project_settings.html:288
 msgid ""
-"A Commons edit run is in progress. Wait for it to finish (or stop it) "
-"before re-running inference."
+"A Commons edit run is in progress. Wait for it to finish (or stop it) before"
+" re-running inference."
 msgstr ""
-"En Commons-redigering pågår. Vent til den er ferdig (eller stopp den) før"
-" du kjører inferens på nytt."
+"En Commons-redigering pågår. Vent til den er ferdig (eller stopp den) før du"
+" kjører inferens på nytt."
 
-#: app.py:4771
+#: app.py:4898
 msgid "No faces were reset."
 msgstr "Ingen ansikter ble tilbakestilt."
 
-#: app.py:4778
+#: app.py:4905
 #, python-format
 msgid ""
-"Reset %(num)d model-classified faces. The worker will re-classify them on"
-" the next cycle."
+"Reset %(num)d model-classified faces. The worker will re-classify them on "
+"the next cycle."
 msgstr ""
-"Nullstilte %(num)d modellklassifiserte ansikter. Arbeideren vil "
-"klassifisere dem på nytt i neste syklus."
+"Nullstilte %(num)d modellklassifiserte ansikter. Arbeideren vil klassifisere"
+" dem på nytt i neste syklus."
 
-#: app.py:4784
+#: app.py:4911
 msgid "No model-classified faces to reset."
 msgstr "Ingen modellklassifiserte ansikter å nullstille."
 
-#: app.py:4792
+#: app.py:4919
 #, python-format
 msgid ""
-"You have %(confirmed)d/%(min)d human-confirmed target faces — inference "
-"will run on the next worker cycle."
+"You have %(confirmed)d/%(min)d human-confirmed target faces — inference will"
+" run on the next worker cycle."
 msgstr ""
 "Du har %(confirmed)d/%(min)d menneskebekreftede målansikter — inferens "
 "kjøres ved neste arbeidssyklus."
 
-#: app.py:4822
+#: app.py:4949
 msgid "Project deleted."
 msgstr "Prosjekt slettet."
 
-#: app.py:4824
+#: app.py:4951
 msgid "Project not found."
 msgstr "Fant ikke prosjektet."
 
-#: app.py:4827
+#: app.py:4954
 msgid "Failed to delete project."
 msgstr "Kunne ikke slette prosjekt."
 
-#: app.py:4852
+#: app.py:4979
 msgid "Settings saved."
 msgstr "Innstillinger lagret."
 
-#: app.py:4855
+#: app.py:4982
 msgid "Failed to save settings."
 msgstr "Kunne ikke lagre innstillingene."
 
-#: app.py:4888
+#: app.py:5015
 msgid "Could not log you out on all devices. Please try again."
 msgstr "Kunne ikke logge deg ut på alle enheter. Prøv igjen."
 
-#: app.py:4891
+#: app.py:5018
 msgid "You have been logged out on all devices."
 msgstr "Du er nå logget ut på alle enheter."
 
-#: app.py:4968
+#: app.py:5124
 msgid "Failed to load leaderboard."
 msgstr "Kunne ikke laste ledertavle."
 
-#: app.py:5207
+#: app.py:5375
 msgid "Forbidden"
 msgstr "Forbudt"
 
-#: app.py:5216
+#: app.py:5384
 msgid "Page not found"
 msgstr "Siden ble ikke funnet"
 
-#: app.py:5222
+#: app.py:5390
 msgid "Rate limit exceeded. Please try again later."
 msgstr "Hastighetsbegrensningen er nådd. Prøv igjen senere."
 
-#: app.py:5254
+#: app.py:5422
 msgid "Internal server error"
 msgstr "Intern serverfeil"
 
@@ -533,11 +527,11 @@ msgstr "Skjul fra ledertavle"
 
 #: templates/account_settings.html:81
 msgid ""
-"Your contributions will still count, but your name will not appear on the"
-" public leaderboard."
+"Your contributions will still count, but your name will not appear on the "
+"public leaderboard."
 msgstr ""
-"Bidragene dine teller fortsatt, men navnet ditt vises ikke på den "
-"offentlige ledertavlen."
+"Bidragene dine teller fortsatt, men navnet ditt vises ikke på den offentlige"
+" ledertavlen."
 
 #: templates/account_settings.html:97 templates/project_settings.html:173
 msgid "Save Settings"
@@ -549,11 +543,11 @@ msgstr "Økter"
 
 #: templates/account_settings.html:104
 msgid ""
-"Log out on every browser and device where you are signed in, including "
-"this one."
+"Log out on every browser and device where you are signed in, including this "
+"one."
 msgstr ""
-"Logg ut i alle nettlesere og på alle enheter der du er innlogget, "
-"inkludert denne."
+"Logg ut i alle nettlesere og på alle enheter der du er innlogget, inkludert "
+"denne."
 
 #: templates/account_settings.html:105
 msgid "Log out on all devices?"
@@ -565,12 +559,12 @@ msgstr "Logg ut overalt"
 
 #: templates/base.html:14
 msgid ""
-"Active learning facial recognition for Wikimedia Commons. Train a model "
-"to recognize people and add P180 depicts Structured Data automatically."
+"Active learning facial recognition for Wikimedia Commons. Train a model to "
+"recognize people and add P180 depicts Structured Data automatically."
 msgstr ""
-"Ansiktsgjenkjenning med aktiv læring for Wikimedia Commons. Tren en "
-"modell til å gjenkjenne personer og legg til P180 depicts i Structured "
-"Data automatisk."
+"Ansiktsgjenkjenning med aktiv læring for Wikimedia Commons. Tren en modell "
+"til å gjenkjenne personer og legg til P180 depicts i Structured Data "
+"automatisk."
 
 #: templates/base.html:573
 msgid "Skip to content"
@@ -585,12 +579,12 @@ msgid "Dashboard"
 msgstr "Kontrollpanel"
 
 #: templates/base.html:593 templates/base.html:601 templates/leaderboard.html:3
-#: templates/leaderboard.html:154
+#: templates/leaderboard.html:117
 msgid "Leaderboard"
 msgstr "Ledertavle"
 
-#: templates/base.html:594 templates/dashboard.html:432
-#: templates/project_detail.html:779 templates/project_settings.html:3
+#: templates/base.html:594 templates/project_detail.html:786
+#: templates/project_settings.html:3
 msgid "Settings"
 msgstr "Innstillinger"
 
@@ -610,7 +604,7 @@ msgstr "Språk"
 msgid "Choosing a language loads this page in that language."
 msgstr "Når du velger et språk, lastes denne siden på det språket."
 
-#: templates/base.html:728 templates/project_detail.html:858
+#: templates/base.html:728 templates/project_detail.html:865
 msgid "Re-authorize"
 msgstr "Autoriser på nytt"
 
@@ -624,8 +618,8 @@ msgstr ""
 
 #: templates/base.html:737 templates/base.html:743 templates/base.html:749
 #: templates/base.html:755 templates/base.html:824
-#: templates/project_detail.html:566 templates/project_detail.html:764
-#: templates/project_detail.html:877
+#: templates/project_detail.html:573 templates/project_detail.html:771
+#: templates/project_detail.html:884
 msgid "Close"
 msgstr "Lukk"
 
@@ -652,15 +646,15 @@ msgstr "Samtykke til informasjonskapsler"
 #: templates/base.html:771
 msgid ""
 "This site uses two cookies. The session cookie is required: it keeps you "
-"logged in and protects forms. The language cookie remembers your language"
-" for a year, but only if you accept. Mascot and install-banner "
-"preferences are kept in local storage in your browser, not in a cookie."
+"logged in and protects forms. The language cookie remembers your language "
+"for a year, but only if you accept. Mascot and install-banner preferences "
+"are kept in local storage in your browser, not in a cookie."
 msgstr ""
-"Dette nettstedet bruker to informasjonskapsler. Øktkapselen er påkrevd: "
-"den holder deg innlogget og beskytter skjemaer. Språkkapselen husker "
-"språket ditt i ett år, men bare hvis du godtar. Innstillinger for "
-"maskoten og installasjonsbanneret lagres i nettleserens lokale lagring, "
-"ikke i en informasjonskapsel."
+"Dette nettstedet bruker to informasjonskapsler. Øktkapselen er påkrevd: den "
+"holder deg innlogget og beskytter skjemaer. Språkkapselen husker språket "
+"ditt i ett år, men bare hvis du godtar. Innstillinger for maskoten og "
+"installasjonsbanneret lagres i nettleserens lokale lagring, ikke i en "
+"informasjonskapsel."
 
 #: templates/base.html:773
 msgid "Accept"
@@ -676,24 +670,24 @@ msgstr "Installer"
 
 #: templates/base.html:1139
 msgid ""
-"Classify faces on the go! Tap Share, then \"Add to Home Screen\" to get "
-"the app."
+"Classify faces on the go! Tap Share, then \"Add to Home Screen\" to get the "
+"app."
 msgstr ""
 "Klassifiser ansikter på farten! Trykk Del, deretter \"Legg til på Hjem-"
 "skjerm\" for å få appen."
 
 #: templates/base.html:1153
 msgid ""
-"Classify faces faster! Add WikiVisage to your home screen for instant, "
-"full-screen access."
+"Classify faces faster! Add WikiVisage to your home screen for instant, full-"
+"screen access."
 msgstr ""
 "Klassifiser ansikter raskere! Legg WikiVisage til startskjermen for "
 "umiddelbar fullskjermtilgang."
 
 #: templates/base.html:1166
 msgid ""
-"Classify faces on the go! Tap your browser menu and choose \"Install\" to"
-" get the app."
+"Classify faces on the go! Tap your browser menu and choose \"Install\" to "
+"get the app."
 msgstr ""
 "Klassifiser ansikter på farten! Trykk på nettlesermenyen og velg "
 "\"Installer\" for å få appen."
@@ -702,353 +696,351 @@ msgstr ""
 msgid "Dismiss"
 msgstr "Lukk"
 
-#: templates/classify.html:3 templates/dashboard.html:430
+#: templates/classify.html:3 templates/dashboard.html:199
 msgid "Classify"
 msgstr "Klassifiser"
 
-#: templates/classify.html:440
+#: templates/classify.html:399
 msgid "All Classified!"
 msgstr "Alt er klassifisert!"
 
-#: templates/classify.html:441
+#: templates/classify.html:400
 msgid ""
-"No more unclassified faces. However, the model rejected some faces you "
-"might want to review."
+"No more unclassified faces. However, the model rejected some faces you might"
+" want to review."
 msgstr ""
 "Ingen flere uklassifiserte ansikter. Modellen avviste noen ansikter du "
 "kanskje vil gjennomgå."
 
-#: templates/classify.html:443
+#: templates/classify.html:401
 #, python-format
 msgid "%(num)d image with model-rejected faces to review."
 msgid_plural "%(num)d images with model-rejected faces to review."
 msgstr[0] "%(num)d bilde med modellavviste ansikter å gjennomgå."
 msgstr[1] "%(num)d bilder med modellavviste ansikter å gjennomgå."
 
-#: templates/classify.html:447 templates/classify.html:466
+#: templates/classify.html:403
+msgid "All Caught Up!"
+msgstr "Alt er ferdig!"
+
+#: templates/classify.html:404
+msgid "No more faces to classify for this project right now."
+msgstr "Ingen flere ansikter å klassifisere for dette prosjektet akkurat nå."
+
+#: templates/classify.html:408
+msgid "Review Model Rejections"
+msgstr "Gjennomgå modellens avvisninger"
+
+#: templates/classify.html:410 templates/classify.html:427
+#: templates/project_settings.html:60
+msgid "Back to Project"
+msgstr "Tilbake til prosjekt"
+
+#: templates/classify.html:415
 #, python-format
 msgid "%(num)d skipped image."
 msgid_plural "%(num)d skipped images."
 msgstr[0] "%(num)d hoppet over bilde."
 msgstr[1] "%(num)d hoppet over bilder."
 
-#: templates/classify.html:450 templates/classify.html:469
+#: templates/classify.html:415
 msgid "Show skipped"
 msgstr "Vis hoppet over"
 
-#: templates/classify.html:455
-msgid "Review Model Rejections"
-msgstr "Gjennomgå modellens avvisninger"
+#: templates/classify.html:424
+#, python-format
+msgid "Reference portrait of %(name)s"
+msgstr "Referanseportrett av %(name)s"
 
-#: templates/classify.html:456 templates/classify.html:474
-#: templates/classify.html:480 templates/project_settings.html:60
-msgid "Back to Project"
-msgstr "Tilbake til prosjekt"
+#: templates/classify.html:429
+msgid "Undo Last"
+msgstr "Angre forrige"
+
+#: templates/classify.html:433
+#, python-format
+msgid "%(num)d photo to review"
+msgid_plural "%(num)d photos to review"
+msgstr[0] "%(num)d bilde å gjennomgå"
+msgstr[1] "%(num)d bilder å gjennomgå"
+
+#: templates/classify.html:435
+#, python-format
+msgid "%(num)d photo left"
+msgid_plural "%(num)d photos left"
+msgstr[0] "%(num)d bilde igjen"
+msgstr[1] "%(num)d bilder igjen"
+
+#: templates/classify.html:443
+#, python-format
+msgid "Is this %(name)s?"
+msgstr "Er dette %(name)s?"
+
+#: templates/classify.html:444
+msgid "The model said no. You decide."
+msgstr "Modellen sa nei. Du bestemmer."
+
+#: templates/classify.html:447
+msgid "Reference"
+msgstr "Referanse"
+
+#: templates/classify.html:451
+msgid "In this photo"
+msgstr "På dette bildet"
+
+#: templates/classify.html:458
+#, python-format
+msgid "Which one is %(name)s?"
+msgstr "Hvem av dem er %(name)s?"
 
 #: templates/classify.html:461
-msgid "All Caught Up!"
-msgstr "Alt er ferdig!"
+msgid "The model said none of them. You decide."
+msgstr "Modellen sa ingen av dem. Du bestemmer."
 
-#: templates/classify.html:462
-msgid "No more faces to classify for this project right now."
-msgstr "Ingen flere ansikter å klassifisere for dette prosjektet akkurat nå."
+#: templates/classify.html:461
+msgid "Pick the matching face, in the photo or among the close-ups."
+msgstr "Velg ansiktet som stemmer, på bildet eller blant nærbildene."
 
-#: templates/classify.html:483
-#, python-format
-msgid "%(num)d review"
-msgid_plural "%(num)d reviews"
-msgstr[0] "%(num)d gjennomgang"
-msgstr[1] "%(num)d gjennomganger"
-
-#: templates/classify.html:487
-#, python-format
-msgid "%(num)d remaining"
-msgid_plural "%(num)d remaining"
-msgstr[0] "%(num)d gjenstår"
-msgstr[1] "%(num)d gjenstår"
-
-#: templates/classify.html:496
-msgid "Model Review"
-msgstr "Modellgjennomgang"
-
-#: templates/classify.html:497
-msgid ""
-"The model classified these faces as not matching. Confirm or correct "
-"below."
-msgstr ""
-"Modellen klassifiserte disse ansiktene som ikke-treff. Bekreft eller "
-"korriger nedenfor."
-
-#: templates/classify.html:503
-msgid "Click on the face if it actually is"
-msgstr "Klikk på ansiktet hvis det faktisk er"
-
-#: templates/classify.html:503
-msgid ", or press \"None\" to confirm the model's rejection."
-msgstr ", eller trykk \"Ingen\" for å bekrefte modellens avvisning."
-
-#: templates/classify.html:505
-msgid "Click on the face of"
-msgstr "Klikk på ansiktet til"
-
-#: templates/classify.html:505
-msgid ", or press \"None\" if they are not in this photo."
-msgstr ", eller trykk \"Ingen\" hvis personen ikke er i dette bildet."
-
-#: templates/classify.html:508
-msgid "The model says this is not"
-msgstr "Modellen sier dette ikke er"
-
-#: templates/classify.html:508
-msgid ". Is that correct?"
-msgstr ". Er det riktig?"
-
-#: templates/classify.html:512
-msgid "Draw a box around a missed face"
-msgstr "Tegn en boks rundt et ansikt som ble oversett"
-
-#: templates/classify.html:512 templates/classify.html:592
-msgid "+ Add Missing Face"
-msgstr "+ Legg til manglende ansikt"
-
-#: templates/classify.html:514
-msgid "Show or hide the face labels"
-msgstr "Vis eller skjul ansiktsetiketter"
-
-#: templates/classify.html:514 templates/classify.html:593
-msgid "Hide labels"
-msgstr "Skjul etiketter"
-
-#: templates/classify.html:516
-msgid "Click and drag on the image to draw a face box. Press Esc to cancel."
-msgstr ""
-"Klikk og dra på bildet for å tegne en ansiktsramme. Trykk Esc for å "
-"avbryte."
-
-#: templates/classify.html:522
+#: templates/classify.html:468
 msgid "Image to classify"
 msgstr "Bilde å klassifisere"
 
-#: templates/classify.html:529 templates/classify.html:531
-#: templates/classify.html:561
+#: templates/classify.html:485 templates/classify.html:535
+msgid "Hide numbers"
+msgstr "Skjul numre"
+
+#: templates/classify.html:487
+msgid "Draw a box around a missed face"
+msgstr "Tegn en boks rundt et ansikt som ble oversett"
+
+#: templates/classify.html:487 templates/classify.html:532
+msgid "+ Add Missing Face"
+msgstr "+ Legg til manglende ansikt"
+
+#: templates/classify.html:494
 #, python-format
 msgid "Face %(num)d"
 msgstr "Ansikt %(num)d"
 
-#: templates/classify.html:541 templates/classify.html:544
-#: templates/classify.html:550
+#: templates/classify.html:506
 msgid "Yes"
 msgstr "Ja"
 
-#: templates/classify.html:541
-msgid "Override Model"
-msgstr "Overstyr modellen"
-
-#: templates/classify.html:542 templates/classify.html:545
-#: templates/classify.html:551
+#: templates/classify.html:510
 msgid "No"
 msgstr "Nei"
 
-#: templates/classify.html:542
-msgid "Confirm Rejection"
-msgstr "Bekreft avvisning"
-
-#: templates/classify.html:544
-msgid "Target"
-msgstr "Målperson"
-
-#: templates/classify.html:545 templates/project_detail.html:651
-msgid "Not Target"
-msgstr "Ikke målperson"
-
-#: templates/classify.html:547 templates/classify.html:552
-#: templates/classify.html:558 templates/classify.html:564
-msgid "Skip"
-msgstr "Hopp over"
-
-#: templates/classify.html:553 templates/classify.html:565
-msgid "Undo"
-msgstr "Angre"
-
-#: templates/classify.html:557
+#: templates/classify.html:510
 msgid "None of These"
 msgstr "Ingen av disse"
 
-#: templates/classify.html:562
-msgid "Labels"
-msgstr "Etiketter"
+#: templates/classify.html:511
+msgid "Not sure, skip"
+msgstr "Usikker, hopp over"
 
-#: templates/classify.html:563
-msgid "None"
-msgstr "Ingen"
-
-#: templates/classify.html:571
-msgid "Undo Last"
-msgstr "Angre forrige"
-
-#: templates/classify.html:577 templates/classify.html:584
-#: templates/project_detail.html:893
+#: templates/classify.html:517 templates/classify.html:524
+#: templates/project_detail.html:900
 msgid "Saving..."
 msgstr "Lagrer..."
 
-#: templates/classify.html:585
+#: templates/classify.html:525
 msgid "Undoing..."
 msgstr "Angrer..."
 
-#: templates/classify.html:586
+#: templates/classify.html:526
 msgid "Failed to undo. Please try again."
 msgstr "Kunne ikke angre. Prøv igjen."
 
-#: templates/classify.html:587
+#: templates/classify.html:527
 msgid "Detecting face..."
 msgstr "Søker etter ansikt..."
 
-#: templates/classify.html:588
+#: templates/classify.html:528
 msgid "An error occurred while saving. Please try again."
 msgstr "En feil oppstod under lagring. Prøv igjen."
 
-#: templates/classify.html:589
+#: templates/classify.html:529
 msgid "Failed to add manual face. Please try again."
 msgstr "Kunne ikke legge til ansikt manuelt. Prøv igjen."
 
-#: templates/classify.html:590
+#: templates/classify.html:530
 msgid "The image could not be loaded. Please reload the page."
 msgstr "Bildet kunne ikke lastes. Last siden på nytt."
 
-#: templates/classify.html:591
+#: templates/classify.html:531
 msgid "Cancel Drawing"
 msgstr "Avbryt tegning"
 
-#: templates/classify.html:594
-msgid "Show labels"
-msgstr "Vis etiketter"
+#: templates/classify.html:533
+msgid "Click and drag on the image to draw a face box. Press Esc to cancel."
+msgstr "Klikk og dra på bildet for å tegne en ansiktsramme. Trykk Esc for å avbryte."
 
-#: templates/classify.html:595
+#: templates/classify.html:534
+msgid "Drag a finger across the face to draw a box around it."
+msgstr "Dra en finger over ansiktet for å tegne en ramme rundt det."
+
+#: templates/classify.html:536
+msgid "Show numbers"
+msgstr "Vis numre"
+
+#: templates/classify.html:537
 #, python-brace-format
 msgid "Error: {message}"
 msgstr "Feil: {message}"
 
-#: templates/classify.html:596
+#: templates/classify.html:538
 msgid "Unknown error"
 msgstr "Ukjent feil"
 
-#: templates/dashboard.html:293
+#: templates/dashboard.html:166
 #, python-format
 msgid "Welcome, %(username)s"
 msgstr "Velkommen, %(username)s"
 
-#: templates/dashboard.html:296 templates/project_new.html:3
+#: templates/dashboard.html:168 templates/project_new.html:3
 msgid "New Project"
 msgstr "Nytt prosjekt"
 
-#: templates/dashboard.html:301
-msgid "Join project"
-msgstr "Bli med i prosjekt"
+#: templates/dashboard.html:170 templates/dashboard.html:171
+msgid "Join with a code"
+msgstr "Bli med med kode"
 
-#: templates/dashboard.html:315
+#: templates/dashboard.html:179
 msgid "Enter invite code"
 msgstr "Skriv inn invitasjonskode"
 
-#: templates/dashboard.html:316
+#: templates/dashboard.html:184
 msgid "Join"
 msgstr "Bli med"
 
-#: templates/dashboard.html:386
-msgid "Category:"
-msgstr "Kategori:"
+#: templates/dashboard.html:195
+msgid "Up next"
+msgstr "Neste"
 
-#: templates/dashboard.html:389 templates/project_detail.html:555
-msgid "Active"
-msgstr "Aktiv"
-
-#: templates/dashboard.html:389 templates/project_detail.html:555
-msgid "Paused"
-msgstr "Pauset"
-
-#: templates/dashboard.html:389 templates/project_detail.html:555
-#: templates/project_settings.html:89
-msgid "Completed"
-msgstr "Fullført"
-
-#: templates/dashboard.html:393 templates/project_detail.html:545
+#: templates/dashboard.html:197 templates/dashboard.html:234
 #, python-format
-msgid "%(num)d collaborator"
-msgid_plural "%(num)d collaborators"
-msgstr[0] "%(num)d samarbeidspartner"
-msgstr[1] "%(num)d samarbeidspartnere"
+msgid "%(num)d photo to classify"
+msgid_plural "%(num)d photos to classify"
+msgstr[0] "%(num)d bilde å klassifisere"
+msgstr[1] "%(num)d bilder å klassifisere"
 
-#: templates/dashboard.html:399
-msgid "No images"
-msgstr "Ingen bilder"
+#: templates/dashboard.html:200 templates/dashboard.html:207
+msgid "Open project"
+msgstr "Åpne prosjektet"
 
-#: templates/dashboard.html:404 templates/project_detail.html:586
-#: templates/project_detail.html:2421
+#: templates/dashboard.html:202
+#, python-format
+msgid "%(percent)s%% of the faces are classified. The portrait fills in as you go."
+msgstr "%(percent)s%% av ansiktene er klassifisert. Portrettet fylles ut etter hvert."
+
+#: templates/dashboard.html:204 templates/dashboard.html:236
+#, python-format
+msgid "%(num)d photo to double-check"
+msgid_plural "%(num)d photos to double-check"
+msgstr[0] "%(num)d bilde å dobbeltsjekke"
+msgstr[1] "%(num)d bilder å dobbeltsjekke"
+
+#: templates/dashboard.html:206
+msgid "Double-check"
+msgstr "Dobbeltsjekk"
+
+#: templates/dashboard.html:209
+msgid "The model found no match in these. See if it missed one."
+msgstr "Modellen fant ingen treff på disse. Se om den har oversett noen."
+
+#: templates/dashboard.html:211 templates/dashboard.html:238
+#, python-format
+msgid "%(num)d edit ready for Commons"
+msgid_plural "%(num)d edits ready for Commons"
+msgstr[0] "%(num)d endring klar for Commons"
+msgstr[1] "%(num)d endringer klare for Commons"
+
+#: templates/dashboard.html:213
+msgid "Check and send"
+msgstr "Sjekk og send"
+
+#: templates/dashboard.html:220
+msgid "Nothing needs you right now"
+msgstr "Ingenting venter på deg nå"
+
+#: templates/dashboard.html:221
+msgid "When there are new faces to classify, they show up here."
+msgstr "Når det er nye ansikter å klassifisere, dukker de opp her."
+
+#: templates/dashboard.html:227
+msgid "Your other projects"
+msgstr "De andre prosjektene dine"
+
+#: templates/dashboard.html:227
+msgid "Your projects"
+msgstr "Prosjektene dine"
+
+#: templates/dashboard.html:241
+msgid "Sending edits to Commons"
+msgstr "Sender endringer til Commons"
+
+#: templates/dashboard.html:242
+msgid "Status unavailable right now"
+msgstr "Statusen er ikke tilgjengelig nå"
+
+#: templates/dashboard.html:243 templates/project_detail.html:593
+#: templates/project_detail.html:2444
 msgid "Reading category"
 msgstr "Leser kategorien"
 
-#: templates/dashboard.html:404 templates/project_detail.html:586
-#: templates/project_detail.html:2420
-msgid "Waiting for worker"
-msgstr "Venter på bakgrunnsprosess"
+#: templates/dashboard.html:244
+msgid "Waiting to start"
+msgstr "Venter på å starte"
 
-#: templates/dashboard.html:410 templates/project_detail.html:591
-#: templates/project_detail.html:2417
-msgid "Complete"
-msgstr "Fullført"
-
-#: templates/dashboard.html:410
+#: templates/dashboard.html:245
 #, python-format
-msgid "%(num)d image processed"
-msgid_plural "%(num)d images processed"
-msgstr[0] "%(num)d bilde behandlet"
-msgstr[1] "%(num)d bilder behandlet"
+msgid "Looking for faces, %(done)d of %(total)d photos"
+msgstr "Leter etter ansikter, %(done)d av %(total)d bilder"
 
-#: templates/dashboard.html:416
-#, python-format
-msgid "%(done)d / %(total)d processed"
-msgstr "%(done)d / %(total)d behandlet"
+#: templates/dashboard.html:246 templates/project_detail.html:562
+msgid "Paused"
+msgstr "Pauset"
 
-#: templates/dashboard.html:421
-msgid "Faces confirmed:"
-msgstr "Bekreftede ansikter:"
+#: templates/dashboard.html:247
+msgid "No images"
+msgstr "Ingen bilder"
 
-#: templates/dashboard.html:425
-msgid "No faces classified yet"
-msgstr "Ingen ansikter er klassifisert ennå"
+#: templates/dashboard.html:248
+msgid "No faces found"
+msgstr "Ingen ansikter funnet"
 
-#: templates/dashboard.html:434
-msgid "Leave this project?"
-msgstr "Forlate prosjektet?"
+#: templates/dashboard.html:249
+msgid "All done"
+msgstr "Ferdig"
 
-#: templates/dashboard.html:436 templates/project_detail.html:783
-msgid "Leave Project"
-msgstr "Forlat prosjekt"
-
-#: templates/dashboard.html:447
+#: templates/dashboard.html:260
 msgid "Pages"
 msgstr "Sider"
 
-#: templates/dashboard.html:449 templates/dashboard.html:451
-#: templates/project_detail.html:1597
+#: templates/dashboard.html:262 templates/dashboard.html:264
+#: templates/project_detail.html:1620
 msgid "Prev"
 msgstr "Forrige"
 
-#: templates/dashboard.html:467 templates/dashboard.html:469
-#: templates/project_detail.html:1598
+#: templates/dashboard.html:280 templates/dashboard.html:282
+#: templates/project_detail.html:1621
 msgid "Next"
 msgstr "Neste"
 
-#: templates/dashboard.html:476
-msgid "No Projects Yet"
-msgstr "Ingen prosjekter ennå"
+#: templates/dashboard.html:291
+msgid "Who do you want to find?"
+msgstr "Hvem vil du finne?"
 
-#: templates/dashboard.html:477
-msgid "Create your first project to start classifying faces."
-msgstr "Opprett ditt første prosjekt for å starte klassifisering av ansikter."
+#: templates/dashboard.html:292
+msgid ""
+"Choose a person and a Commons category with photos. WikiVisage finds the "
+"faces, and you say which ones are right."
+msgstr ""
+"Velg en person og en Commons-kategori med bilder. WikiVisage finner "
+"ansiktene, og du sier hvilke som stemmer."
 
-#: templates/dashboard.html:478 templates/project_new.html:7
-msgid "Create New Project"
-msgstr "Opprett nytt prosjekt"
+#: templates/dashboard.html:293
+msgid "Choose a person"
+msgstr "Velg en person"
 
 #: templates/error.html:3
 msgid "Error"
@@ -1064,11 +1056,11 @@ msgstr "ERR_TARGET_ESCAPED_CLASSIFICATION"
 
 #: templates/error.html:191
 msgid ""
-"The page you are looking for has eluded our detection algorithms. It "
-"might have been deleted, moved, or never existed."
+"The page you are looking for has eluded our detection algorithms. It might "
+"have been deleted, moved, or never existed."
 msgstr ""
-"Siden du leter etter har unnsluppet våre deteksjonsalgoritmer. Den kan ha"
-" blitt slettet, flyttet, eller aldri eksistert."
+"Siden du leter etter har unnsluppet våre deteksjonsalgoritmer. Den kan ha "
+"blitt slettet, flyttet, eller aldri eksistert."
 
 #: templates/error.html:192 templates/error.html:199
 msgid "Go Back Home"
@@ -1084,13 +1076,13 @@ msgstr "Hjem"
 
 #: templates/index.html:5
 msgid ""
-"Train an ML model to recognize specific people in Wikimedia Commons "
-"images. Classify faces, review model results, and write P180 depicts "
-"Structured Data to Commons automatically."
+"Train an ML model to recognize specific people in Wikimedia Commons images. "
+"Classify faces, review model results, and write P180 depicts Structured Data"
+" to Commons automatically."
 msgstr ""
-"Tren en maskinlæringsmodell til å gjenkjenne bestemte personer i bilder "
-"på Wikimedia Commons. Klassifiser ansikter, gjennomgå modellresultater og"
-" skriv P180 depicts i Structured Data til Commons automatisk."
+"Tren en maskinlæringsmodell til å gjenkjenne bestemte personer i bilder på "
+"Wikimedia Commons. Klassifiser ansikter, gjennomgå modellresultater og skriv"
+" P180 depicts i Structured Data til Commons automatisk."
 
 #: templates/index.html:70
 msgid "WikiVisage logo"
@@ -1098,19 +1090,20 @@ msgstr "WikiVisage-logo"
 
 #: templates/index.html:72
 msgid ""
-"Active learning facial recognition for Wikimedia Commons. Train an ML "
-"model to recognize specific people and automatically add P180 (depicts) "
-"Structured Data to matching images."
+"Active learning facial recognition for Wikimedia Commons. Train an ML model "
+"to recognize specific people and automatically add P180 (depicts) Structured"
+" Data to matching images."
 msgstr ""
 "Ansiktsgjenkjenning med aktiv læring for Wikimedia Commons. Tren en "
-"maskinlæringsmodell til å gjenkjenne bestemte personer, og legg "
-"automatisk til P180 (avbilder) i Structured Data på samsvarende bilder."
+"maskinlæringsmodell til å gjenkjenne bestemte personer, og legg automatisk "
+"til P180 (avbilder) i Structured Data på samsvarende bilder."
 
 #: templates/index.html:75
 msgid "Log in with Wikimedia"
 msgstr "Logg inn med Wikimedia"
 
-#: templates/index.html:77 templates/leaderboard.html:220
+#: templates/index.html:77 templates/leaderboard.html:146
+#: templates/leaderboard.html:178
 msgid "Go to Dashboard"
 msgstr "Gå til kontrollpanel"
 
@@ -1125,8 +1118,8 @@ msgstr "1. Opprett et prosjekt"
 #: templates/index.html:85
 msgid ""
 "Enter a Wikidata Q-ID and Commons category. The system scans all images, "
-"detects faces with bounding boxes, and bootstraps from existing P180 "
-"depicts claims."
+"detects faces with bounding boxes, and bootstraps from existing P180 depicts"
+" claims."
 msgstr ""
 "Oppgi en Wikidata Q-ID og en Commons-kategori. Systemet skanner alle "
 "bildene, oppdager ansikter med markeringsrammer, og bootstrapper fra "
@@ -1138,13 +1131,12 @@ msgstr "2. Klassifiser ansikter"
 
 #: templates/index.html:89
 msgid ""
-"Review detected faces one by one with Yes/No buttons. After enough "
-"examples, the model classifies remaining faces automatically using face "
-"encodings."
+"Review detected faces one by one with Yes/No buttons. After enough examples,"
+" the model classifies remaining faces automatically using face encodings."
 msgstr ""
 "Gå gjennom oppdagede ansikter én etter én med Ja/Nei-knapper. Etter nok "
-"eksempler klassifiserer modellen resten av ansiktene automatisk ved hjelp"
-" av ansiktskoderinger."
+"eksempler klassifiserer modellen resten av ansiktene automatisk ved hjelp av"
+" ansiktskoderinger."
 
 #: templates/index.html:92
 msgid "3. Review & Edit"
@@ -1152,9 +1144,9 @@ msgstr "3. Gjennomgå og rediger"
 
 #: templates/index.html:93
 msgid ""
-"Check model classifications. Approve matches, reject false positives, "
-"redraw bounding boxes, or manually add missed faces. Each face is "
-"compared independently."
+"Check model classifications. Approve matches, reject false positives, redraw"
+" bounding boxes, or manually add missed faces. Each face is compared "
+"independently."
 msgstr ""
 "Kontroller modellens klassifiseringer. Godkjenn treff, avvis falske "
 "positive, tegn om markeringsrammer, eller legg til manglende ansikter "
@@ -1166,137 +1158,241 @@ msgstr "4. Send til Commons"
 
 #: templates/index.html:97
 msgid ""
-"Send approved matches to Commons as P180 depicts claims. Rejected "
-"bootstrap faces queue P180 removal, fixing incorrect existing data."
+"Send approved matches to Commons as P180 depicts claims. Rejected bootstrap "
+"faces queue P180 removal, fixing incorrect existing data."
 msgstr ""
 "Send godkjente treff til Commons som P180 depicts-påstander. Avviste "
-"bootstrap-ansikter settes i kø for fjerning av P180, og retter opp feil i"
-" eksisterende data."
+"bootstrap-ansikter settes i kø for fjerning av P180, og retter opp feil i "
+"eksisterende data."
 
 #: templates/leaderboard.html:5
 msgid "Top contributors classifying faces on Wikimedia Commons using WikiVisage."
 msgstr ""
-"De mest aktive brukerne som klassifiserer ansikter på Wikimedia Commons "
-"med WikiVisage."
+"De mest aktive brukerne som klassifiserer ansikter på Wikimedia Commons med "
+"WikiVisage."
 
-#: templates/leaderboard.html:157
+#: templates/leaderboard.html:119
+#, python-format
+msgid "%(count)s person built this portrait by classifying faces."
+msgid_plural "%(count)s people built this portrait by classifying faces."
+msgstr[0] "%(count)s person har bygget dette portrettet ved å klassifisere ansikter."
+msgstr[1] "%(count)s personer har bygget dette portrettet ved å klassifisere ansikter."
+
+#: templates/leaderboard.html:119
+msgid "The more you do, the larger your part of it."
+msgstr "Jo mer du gjør, desto større blir din del."
+
+#: templates/leaderboard.html:121
+msgid "Period"
+msgstr "Periode"
+
+#: templates/leaderboard.html:122
 msgid "All Time"
 msgstr "Alle tider"
 
-#: templates/leaderboard.html:158
-msgid "Monthly"
-msgstr "Månedlig"
+#: templates/leaderboard.html:122
+msgid "Last 30 Days"
+msgstr "Siste 30 dager"
 
-#: templates/leaderboard.html:159
-msgid "Daily"
-msgstr "Daglig"
+#: templates/leaderboard.html:122
+msgid "Last 24 Hours"
+msgstr "Siste 24 timer"
 
-#: templates/leaderboard.html:165
-msgid "Classified"
-msgstr "Klassifisert"
+#: templates/leaderboard.html:128 templates/leaderboard.html:162
+#, python-format
+msgid "%(count)s face classified"
+msgid_plural "%(count)s faces classified"
+msgstr[0] "%(count)s ansikt klassifisert"
+msgstr[1] "%(count)s ansikter klassifisert"
 
-#: templates/leaderboard.html:169 templates/leaderboard.html:186
-#: templates/project_detail.html:659
-msgid "SDC Written"
-msgstr "SDC skrevet"
+#: templates/leaderboard.html:128 templates/leaderboard.html:162
+#, python-format
+msgid "%(count)s added to Commons"
+msgid_plural "%(count)s added to Commons"
+msgstr[0] "%(count)s lagt til på Commons"
+msgstr[1] "%(count)s lagt til på Commons"
 
-#: templates/leaderboard.html:173
-msgid "Contributors"
-msgstr "Bidragsytere"
+#: templates/leaderboard.html:138
+msgid "The teal part is yours."
+msgstr "Den turkise delen er din."
 
-#: templates/leaderboard.html:184
-msgid "User"
-msgstr "Bruker"
+#: templates/leaderboard.html:139
+msgid "You are in first place."
+msgstr "Du ligger på førsteplass."
 
-#: templates/leaderboard.html:185
-msgid "Class."
-msgstr "Klass."
+#: templates/leaderboard.html:140
+#, python-format
+msgid "You are number %(rank)s."
+msgstr "Du er nummer %(rank)s."
 
-#: templates/leaderboard.html:187
-msgid "Total"
-msgstr "Totalt"
+#: templates/leaderboard.html:140
+#, python-format
+msgid "%(count)s more to pass %(name)s."
+msgid_plural "%(count)s more to pass %(name)s."
+msgstr[0] "%(count)s til for å passere %(name)s."
+msgstr[1] "%(count)s til for å passere %(name)s."
 
-#: templates/leaderboard.html:215
+#: templates/leaderboard.html:142
+msgid "Show my place"
+msgstr "Vis plassen min"
+
+#: templates/leaderboard.html:144
+msgid "You have chosen not to appear here."
+msgstr "Du har valgt å ikke vises her."
+
+#: templates/leaderboard.html:144
+msgid "Change in Settings"
+msgstr "Endre i innstillingene"
+
+#: templates/leaderboard.html:146
+msgid "None of this face is yours yet. Every face you classify adds to it."
+msgstr ""
+"Ingenting av dette ansiktet er ditt ennå. Hvert ansikt du klassifiserer, "
+"bygger det videre."
+
+#: templates/leaderboard.html:160
+msgid "you"
+msgstr "deg"
+
+#: templates/leaderboard.html:168
+msgid "Each square is one contribution."
+msgstr "Hver rute er ett bidrag."
+
+#: templates/leaderboard.html:168
+#, python-format
+msgid "%(count)s is still blank."
+msgid_plural "%(count)s are still blank."
+msgstr[0] "%(count)s er fortsatt tom."
+msgstr[1] "%(count)s er fortsatt tomme."
+
+#: templates/leaderboard.html:170
+#, python-format
+msgid "Each square stands for about %(count)s contribution."
+msgid_plural "Each square stands for about %(count)s contributions."
+msgstr[0] "Hver rute står for omtrent %(count)s bidrag."
+msgstr[1] "Hver rute står for omtrent %(count)s bidrag."
+
+#: templates/leaderboard.html:172
+msgid "Portrait:"
+msgstr "Portrett:"
+
+#: templates/leaderboard.html:175
 msgid "No daily contributions yet"
 msgstr "Ingen daglige bidrag ennå"
 
-#: templates/leaderboard.html:215
+#: templates/leaderboard.html:175
 msgid "No monthly contributions yet"
 msgstr "Ingen månedlige bidrag ennå"
 
-#: templates/leaderboard.html:215
+#: templates/leaderboard.html:175
 msgid "No contributions yet"
 msgstr "Ingen bidrag ennå"
 
-#: templates/leaderboard.html:217
-msgid "Start classifying faces in a project to appear on the leaderboard."
-msgstr "Begynn å klassifisere ansikter i et prosjekt for å vises på ledertavlen."
+#: templates/leaderboard.html:176
+msgid ""
+"This face is waiting to be drawn. Classify a face and the first square is "
+"yours."
+msgstr ""
+"Dette ansiktet venter på å bli tegnet. Klassifiser et ansikt, så er den "
+"første ruten din."
 
-#: templates/leaderboard.html:222
+#: templates/leaderboard.html:180
 msgid "Log In"
 msgstr "Logg inn"
 
-#: templates/project_detail.html:563
+#: templates/leaderboard.html:201
+#, python-format
+msgid "%(name)s: %(percent)s of all the work here."
+msgstr "%(name)s: %(percent)s av alt arbeidet her."
+
+#: templates/project_detail.html:552
+#, python-format
+msgid "%(num)d collaborator"
+msgid_plural "%(num)d collaborators"
+msgstr[0] "%(num)d samarbeidspartner"
+msgstr[1] "%(num)d samarbeidspartnere"
+
+#: templates/project_detail.html:557
+msgid "Category:"
+msgstr "Kategori:"
+
+#: templates/project_detail.html:562
+msgid "Active"
+msgstr "Aktiv"
+
+#: templates/project_detail.html:562 templates/project_settings.html:89
+msgid "Completed"
+msgstr "Fullført"
+
+#: templates/project_detail.html:570
 msgid "View all related media on Commons with"
 msgstr "Se alle relaterte medier på Commons med"
 
-#: templates/project_detail.html:573 templates/project_detail.html:576
-#: templates/project_detail.html:590 templates/project_detail.html:599
+#: templates/project_detail.html:580 templates/project_detail.html:583
+#: templates/project_detail.html:597 templates/project_detail.html:606
 msgid "Processing Progress"
 msgstr "Fremdrift for behandling"
 
-#: templates/project_detail.html:574
+#: templates/project_detail.html:581
 msgid "No images have been found for this project."
 msgstr "Ingen bilder er funnet for dette prosjektet."
 
-#: templates/project_detail.html:579 templates/project_detail.html:2423
+#: templates/project_detail.html:586 templates/project_detail.html:2446
 msgid ""
-"The background worker is listing the images in this category. This "
-"usually takes a few seconds."
+"The background worker is listing the images in this category. This usually "
+"takes a few seconds."
 msgstr ""
 "Bakgrunnsprosessen lister opp bildene i denne kategorien. Dette tar "
 "vanligvis noen sekunder."
 
-#: templates/project_detail.html:581 templates/project_detail.html:2422
+#: templates/project_detail.html:588 templates/project_detail.html:2445
 msgid ""
-"This project is waiting for a background worker. It starts as soon as one"
-" is free."
+"This project is waiting for a background worker. It starts as soon as one is"
+" free."
 msgstr ""
-"Dette prosjektet venter på en bakgrunnsprosess. Det starter så snart en "
-"er ledig."
+"Dette prosjektet venter på en bakgrunnsprosess. Det starter så snart en er "
+"ledig."
 
-#: templates/project_detail.html:595
+#: templates/project_detail.html:593 templates/project_detail.html:2443
+msgid "Waiting for worker"
+msgstr "Venter på bakgrunnsprosess"
+
+#: templates/project_detail.html:598 templates/project_detail.html:2440
+msgid "Complete"
+msgstr "Fullført"
+
+#: templates/project_detail.html:602
 #, python-format
 msgid "%(num)d images processed"
 msgstr "%(num)d bilder behandlet"
 
-#: templates/project_detail.html:600
+#: templates/project_detail.html:607
 #, python-format
 msgid "%(done)d / %(total)d images"
 msgstr "%(done)d / %(total)d bilder"
 
-#: templates/project_detail.html:613
+#: templates/project_detail.html:620
 msgid ""
-"No faces were detected in any of the images in this category. The project"
-" has been automatically completed."
+"No faces were detected in any of the images in this category. The project "
+"has been automatically completed."
 msgstr ""
-"Ingen ansikter ble oppdaget i noen av bildene i denne kategorien. "
-"Prosjektet har blitt automatisk fullført."
+"Ingen ansikter ble oppdaget i noen av bildene i denne kategorien. Prosjektet"
+" har blitt automatisk fullført."
 
-#: templates/project_detail.html:617
+#: templates/project_detail.html:624
 msgid "You can reactivate this project from"
 msgstr "Du kan reaktivere dette prosjektet fra"
 
-#: templates/project_detail.html:617 templates/project_detail.html:630
-#: templates/project_detail.html:726 templates/project_settings.html:59
+#: templates/project_detail.html:624 templates/project_detail.html:637
+#: templates/project_detail.html:733 templates/project_settings.html:59
 msgid "Project Settings"
 msgstr "Prosjektinnstillinger"
 
-#: templates/project_detail.html:617
+#: templates/project_detail.html:624
 msgid "if images are added to the category later."
 msgstr "hvis bilder legges til i kategorien senere."
 
-#: templates/project_detail.html:619
+#: templates/project_detail.html:626
 msgid ""
 "The project owner can reactivate this project if images are added to the "
 "category later."
@@ -1304,63 +1400,67 @@ msgstr ""
 "Prosjekteieren kan reaktivere dette prosjektet hvis bilder legges til i "
 "kategorien senere."
 
-#: templates/project_detail.html:626
+#: templates/project_detail.html:633
 msgid ""
-"Too few faces were detected to reach autonomous inference. The project "
-"has been automatically completed."
+"Too few faces were detected to reach autonomous inference. The project has "
+"been automatically completed."
 msgstr ""
-"For få ansikter ble oppdaget til å nå autonom inferens. Prosjektet har "
-"blitt automatisk fullført."
+"For få ansikter ble oppdaget til å nå autonom inferens. Prosjektet har blitt"
+" automatisk fullført."
 
-#: templates/project_detail.html:630
+#: templates/project_detail.html:637
 msgid "You can reactivate this project and lower the min_confirmed setting in"
-msgstr ""
-"Du kan gjenaktivere dette prosjektet og senke min_confirmed-innstillingen"
-" i"
-
-#: templates/project_detail.html:632
-msgid "The project owner can reactivate this project and adjust settings."
-msgstr ""
-"Prosjekteieren kan gjenaktivere dette prosjektet og justere "
-"innstillingene."
+msgstr "Du kan gjenaktivere dette prosjektet og senke min_confirmed-innstillingen i"
 
 #: templates/project_detail.html:639
+msgid "The project owner can reactivate this project and adjust settings."
+msgstr "Prosjekteieren kan gjenaktivere dette prosjektet og justere innstillingene."
+
+#: templates/project_detail.html:646
 msgid "Project Statistics"
 msgstr "Prosjektstatistikk"
 
-#: templates/project_detail.html:643
+#: templates/project_detail.html:650
 msgid "Total Faces Found"
 msgstr "Antall ansikter funnet"
 
-#: templates/project_detail.html:647
+#: templates/project_detail.html:654
 msgid "Target Matches"
 msgstr "Treff på målperson"
 
-#: templates/project_detail.html:655
+#: templates/project_detail.html:658
+msgid "Not Target"
+msgstr "Ikke målperson"
+
+#: templates/project_detail.html:662
 msgid "Unclassified"
 msgstr "Uklassifisert"
 
-#: templates/project_detail.html:663 templates/project_detail.html:807
+#: templates/project_detail.html:666
+msgid "SDC Written"
+msgstr "SDC skrevet"
+
+#: templates/project_detail.html:670 templates/project_detail.html:814
 msgid "SDC Pending"
 msgstr "SDC ventende"
 
-#: templates/project_detail.html:674
+#: templates/project_detail.html:681
 msgid "Classification Breakdown"
 msgstr "Fordeling av klassifisering"
 
-#: templates/project_detail.html:678
+#: templates/project_detail.html:685
 msgid "By Human"
 msgstr "Av menneske"
 
-#: templates/project_detail.html:682
+#: templates/project_detail.html:689
 msgid "By Model"
 msgstr "Av modell"
 
-#: templates/project_detail.html:686
+#: templates/project_detail.html:693
 msgid "By Bootstrap"
 msgstr "Av bootstrap"
 
-#: templates/project_detail.html:710
+#: templates/project_detail.html:717
 #, python-format
 msgid ""
 "%(num)d face waiting for model inference. The background worker will "
@@ -1369,20 +1469,20 @@ msgid_plural ""
 "%(num)d faces waiting for model inference. The background worker will "
 "classify them automatically within the next minute."
 msgstr[0] ""
-"%(num)d ansikt venter på modellinferens. Bakgrunnsprosessen vil "
-"klassifisere det automatisk i løpet av det neste minuttet."
+"%(num)d ansikt venter på modellinferens. Bakgrunnsprosessen vil klassifisere"
+" det automatisk i løpet av det neste minuttet."
 msgstr[1] ""
 "%(num)d ansikter venter på modellinferens. Bakgrunnsprosessen vil "
 "klassifisere dem automatisk i løpet av det neste minuttet."
 
-#: templates/project_detail.html:714
+#: templates/project_detail.html:721
 #, python-format
 msgid ""
 "%(num)d unclassified face remaining, but none are currently eligible for "
 "automatic model inference."
 msgid_plural ""
-"%(num)d unclassified faces remaining, but none are currently eligible for"
-" automatic model inference."
+"%(num)d unclassified faces remaining, but none are currently eligible for "
+"automatic model inference."
 msgstr[0] ""
 "%(num)d uklassifisert ansikt gjenstår, men ingen er for øyeblikket "
 "kvalifisert for automatisk modellinferens."
@@ -1390,7 +1490,7 @@ msgstr[1] ""
 "%(num)d uklassifiserte ansikter gjenstår, men ingen er for øyeblikket "
 "kvalifisert for automatisk modellinferens."
 
-#: templates/project_detail.html:718
+#: templates/project_detail.html:725
 #, python-format
 msgid ""
 "The background worker is still processing images (%(pending)d image "
@@ -1399,396 +1499,395 @@ msgid_plural ""
 "The background worker is still processing images (%(pending)d images "
 "remaining). More faces will appear as processing continues."
 msgstr[0] ""
-"Bakgrunnsprosessen behandler fortsatt bilder (%(pending)d bilde "
-"gjenstår). Flere ansikter vil dukke opp etter hvert som behandlingen "
-"fortsetter."
+"Bakgrunnsprosessen behandler fortsatt bilder (%(pending)d bilde gjenstår). "
+"Flere ansikter vil dukke opp etter hvert som behandlingen fortsetter."
 msgstr[1] ""
-"Bakgrunnsprosessen behandler fortsatt bilder (%(pending)d bilder "
-"gjenstår). Flere ansikter vil dukke opp etter hvert som behandlingen "
-"fortsetter."
+"Bakgrunnsprosessen behandler fortsatt bilder (%(pending)d bilder gjenstår). "
+"Flere ansikter vil dukke opp etter hvert som behandlingen fortsetter."
 
-#: templates/project_detail.html:722
+#: templates/project_detail.html:729
 #, python-format
 msgid ""
-"Cannot reach autonomous inference: even if all %(unclassified)d "
-"unclassified faces are target matches, you would have "
-"%(potential)d/%(min)d human-confirmed — below the threshold."
+"Cannot reach autonomous inference: even if all %(unclassified)d unclassified"
+" faces are target matches, you would have %(potential)d/%(min)d human-"
+"confirmed — below the threshold."
 msgstr ""
 "Kan ikke nå automatisk inferens: selv om alle %(unclassified)d "
 "uklassifiserte ansikter er treff, ville du hatt %(potential)d/%(min)d "
 "menneskebekreftet — under terskelen."
 
-#: templates/project_detail.html:726
+#: templates/project_detail.html:733
 msgid "Lower the min_confirmed setting in"
 msgstr "Senk min_confirmed-innstillingen i"
 
-#: templates/project_detail.html:726
+#: templates/project_detail.html:733
 msgid "to proceed, or wait for the background worker to detect more faces."
 msgstr "for å fortsette, eller vent til bakgrunnsjobben oppdager flere ansikter."
 
-#: templates/project_detail.html:728
+#: templates/project_detail.html:735
 msgid ""
-"Ask the project owner to lower the min_confirmed setting, or wait for the"
-" background worker to detect more faces."
+"Ask the project owner to lower the min_confirmed setting, or wait for the "
+"background worker to detect more faces."
 msgstr ""
 "Be prosjekteieren om å senke min_confirmed-innstillingen, eller vent til "
 "bakgrunnsprosessen oppdager flere ansikter."
 
-#: templates/project_detail.html:733
+#: templates/project_detail.html:740
 #, python-format
 msgid ""
-"%(count)d unclassified faces remaining. Classify at least %(needed)d more"
-" target faces to enable autonomous inference (%(confirmed)d/%(min)d "
-"human-confirmed)."
+"%(count)d unclassified faces remaining. Classify at least %(needed)d more "
+"target faces to enable autonomous inference (%(confirmed)d/%(min)d human-"
+"confirmed)."
 msgstr ""
 "%(count)d uklassifiserte ansikter gjenstår. Klassifiser minst %(needed)d "
 "flere ansikter av målpersonen for å aktivere automatisk inferens "
 "(%(confirmed)d/%(min)d menneskebekreftet)."
 
-#: templates/project_detail.html:737
+#: templates/project_detail.html:744
 #, python-format
 msgid ""
-"Tip: You have %(count)d bootstrapped matches from existing Commons "
-"depicts claims. These were auto-classified and may be incorrect — verify "
-"them in Classification Results below to count them as human-confirmed."
+"Tip: You have %(count)d bootstrapped matches from existing Commons depicts "
+"claims. These were auto-classified and may be incorrect — verify them in "
+"Classification Results below to count them as human-confirmed."
 msgstr ""
 "Tips: Du har %(count)d bootstrappede treff fra eksisterende depicts-"
 "påstander på Commons. Disse ble autoklassifisert og kan være feil — "
 "verifiser dem i Klassifiseringsresultater nedenfor for å telle dem som "
 "menneskebekreftet."
 
-#: templates/project_detail.html:754 templates/project_detail.html:2573
+#: templates/project_detail.html:761 templates/project_detail.html:2596
 #, python-brace-format
 msgid "Model inference complete — {num} new match found."
 msgstr "Modellklassifisering fullført — {num} nytt treff funnet."
 
-#: templates/project_detail.html:754 templates/project_detail.html:2574
+#: templates/project_detail.html:761 templates/project_detail.html:2597
 #, python-brace-format
 msgid "Model inference complete — {num} new matches found."
 msgstr "Modellklassifisering fullført — {num} nye treff funnet."
 
-#: templates/project_detail.html:756
+#: templates/project_detail.html:763
 msgid "Model inference complete."
 msgstr "Modellklassifisering fullført."
 
-#: templates/project_detail.html:758 templates/project_detail.html:2575
+#: templates/project_detail.html:765 templates/project_detail.html:2598
 msgid "Waiting for the last image to be processed before running the model…"
 msgstr "Venter på at det siste bildet skal behandles før modellen kjøres…"
 
-#: templates/project_detail.html:758 templates/project_detail.html:2576
+#: templates/project_detail.html:765 templates/project_detail.html:2599
 #, python-brace-format
 msgid "Waiting for {num} more images to be processed before running the model…"
 msgstr "Venter på at {num} flere bilder skal behandles før modellen kjøres…"
 
-#: templates/project_detail.html:760
+#: templates/project_detail.html:767
 #, python-format
 msgid "Model inference in progress — %(num)d face remaining…"
 msgid_plural "Model inference in progress — %(num)d faces remaining…"
 msgstr[0] "Modellklassifisering pågår — %(num)d ansikt gjenstår…"
 msgstr[1] "Modellklassifisering pågår — %(num)d ansikter gjenstår…"
 
-#: templates/project_detail.html:776
+#: templates/project_detail.html:783
 msgid "Start Classifying"
 msgstr "Start klassifisering"
 
-#: templates/project_detail.html:781
+#: templates/project_detail.html:788
 msgid "Are you sure you want to leave this project?"
 msgstr "Er du sikker på at du vil forlate dette prosjektet?"
 
-#: templates/project_detail.html:789
+#: templates/project_detail.html:790
+msgid "Leave Project"
+msgstr "Forlat prosjekt"
+
+#: templates/project_detail.html:796
 msgid "Classification Results"
 msgstr "Klassifiseringsresultater"
 
-#: templates/project_detail.html:791
+#: templates/project_detail.html:798
 #, python-format
 msgid ""
-"Faces classified by the model, bootstrap, or human review. Lower distance"
-" = closer match to the target. Threshold: %(threshold)s."
+"Faces classified by the model, bootstrap, or human review. Lower distance = "
+"closer match to the target. Threshold: %(threshold)s."
 msgstr ""
-"Ansikter klassifisert av modellen, bootstrap eller menneskelig "
-"gjennomgang. Lavere avstand = nærmere treff på målpersonen. Terskel: "
-"%(threshold)s."
+"Ansikter klassifisert av modellen, bootstrap eller menneskelig gjennomgang. "
+"Lavere avstand = nærmere treff på målpersonen. Terskel: %(threshold)s."
 
-#: templates/project_detail.html:795
+#: templates/project_detail.html:802
 msgid "Filter by result"
 msgstr "Filtrer etter resultat"
 
-#: templates/project_detail.html:796 templates/project_detail.html:915
+#: templates/project_detail.html:803 templates/project_detail.html:922
 msgid "All"
 msgstr "Alle"
 
-#: templates/project_detail.html:797 templates/project_detail.html:916
+#: templates/project_detail.html:804 templates/project_detail.html:923
 msgid "Matches"
 msgstr "Treff"
 
-#: templates/project_detail.html:798 templates/project_detail.html:917
+#: templates/project_detail.html:805 templates/project_detail.html:924
 msgid "Non-matches"
 msgstr "Ikke-treff"
 
-#: templates/project_detail.html:799 templates/project_detail.html:906
-#: templates/project_detail.html:929
+#: templates/project_detail.html:806 templates/project_detail.html:913
+#: templates/project_detail.html:936
 msgid "Rejected"
 msgstr "Avvist"
 
-#: templates/project_detail.html:801
+#: templates/project_detail.html:808
 msgid "Filter by source"
 msgstr "Filtrer etter kilde"
 
-#: templates/project_detail.html:802 templates/project_detail.html:918
+#: templates/project_detail.html:809 templates/project_detail.html:925
 msgid "All sources"
 msgstr "Alle kilder"
 
-#: templates/project_detail.html:803 templates/project_detail.html:919
+#: templates/project_detail.html:810 templates/project_detail.html:926
 msgid "Model"
 msgstr "Modell"
 
-#: templates/project_detail.html:804 templates/project_detail.html:920
+#: templates/project_detail.html:811 templates/project_detail.html:927
 msgid "Bootstrap"
 msgstr "Bootstrap"
 
-#: templates/project_detail.html:805 templates/project_detail.html:921
+#: templates/project_detail.html:812 templates/project_detail.html:928
 msgid "Human"
 msgstr "Menneske"
 
-#: templates/project_detail.html:808
+#: templates/project_detail.html:815
 msgid "Sort results"
 msgstr "Sorter resultater"
 
-#: templates/project_detail.html:809
+#: templates/project_detail.html:816
 msgid "Threshold: Low → High"
 msgstr "Terskel: Lav → Høy"
 
-#: templates/project_detail.html:810
+#: templates/project_detail.html:817
 msgid "Threshold: High → Low"
 msgstr "Terskel: Høy → Lav"
 
-#: templates/project_detail.html:815
+#: templates/project_detail.html:822
 msgid "Gallery pagination"
 msgstr "Galleri-paginering"
 
-#: templates/project_detail.html:822 templates/project_detail.html:864
-#: templates/project_detail.html:1971
+#: templates/project_detail.html:829 templates/project_detail.html:871
+#: templates/project_detail.html:1994
 msgid "Send Edits to Wikimedia Commons"
 msgstr "Send redigeringer til Wikimedia Commons"
 
-#: templates/project_detail.html:824
+#: templates/project_detail.html:831
 msgid ""
-"Write P180 depicts claims for all approved target faces that have not yet"
-" been written to Commons. Review the Classification Results above to "
-"remove false positives before sending."
+"Write P180 depicts claims for all approved target faces that have not yet "
+"been written to Commons. Review the Classification Results above to remove "
+"false positives before sending."
 msgstr ""
-"Skriv P180 depicts-påstander for alle godkjente målansikter som ennå ikke"
-" er skrevet til Commons. Gjennomgå klassifiseringsresultatene ovenfor for"
-" å fjerne falske positive før sending."
+"Skriv P180 depicts-påstander for alle godkjente målansikter som ennå ikke er"
+" skrevet til Commons. Gjennomgå klassifiseringsresultatene ovenfor for å "
+"fjerne falske positive før sending."
 
-#: templates/project_detail.html:827
+#: templates/project_detail.html:834
 msgid "All structured data edits will be published under the"
 msgstr "Alle strukturerte dataredigeringer vil bli publisert under"
 
-#: templates/project_detail.html:832
+#: templates/project_detail.html:839
 #, python-format
 msgid "%(num)d face ready to send"
 msgid_plural "%(num)d faces ready to send"
 msgstr[0] "%(num)d ansikt klart til å sende"
 msgstr[1] "%(num)d ansikter klare til å sende"
 
-#: templates/project_detail.html:833 templates/project_detail.html:1988
+#: templates/project_detail.html:840 templates/project_detail.html:2011
 msgid "and"
 msgstr "og"
 
-#: templates/project_detail.html:834
+#: templates/project_detail.html:841
 #, python-format
 msgid "%(num)d ready to be removed."
 msgid_plural "%(num)d ready to be removed."
 msgstr[0] "%(num)d klar til å bli fjernet."
 msgstr[1] "%(num)d klare til å bli fjernet."
 
-#: templates/project_detail.html:838
+#: templates/project_detail.html:845
 #, python-format
 msgid "%(num)d face ready to send."
 msgid_plural "%(num)d faces ready to send."
 msgstr[0] "%(num)d ansikt klart til å sende."
 msgstr[1] "%(num)d ansikter klare til å sende."
 
-#: templates/project_detail.html:842
+#: templates/project_detail.html:849
 #, python-format
 msgid "%(num)d image ready to be removed."
 msgid_plural "%(num)d images ready to be removed."
 msgstr[0] "%(num)d bilde klart til å bli fjernet."
 msgstr[1] "%(num)d bilder klare til å bli fjernet."
 
-#: templates/project_detail.html:845 templates/project_detail.html:1968
-#: templates/project_detail.html:1989
+#: templates/project_detail.html:852 templates/project_detail.html:1991
+#: templates/project_detail.html:2012
 msgid "No pending faces to write. All approved faces have already been sent."
-msgstr ""
-"Ingen ventende ansikter å skrive. Alle godkjente ansikter er allerede "
-"sendt."
+msgstr "Ingen ventende ansikter å skrive. Alle godkjente ansikter er allerede sendt."
 
-#: templates/project_detail.html:851
+#: templates/project_detail.html:858
 msgid "Starting..."
 msgstr "Starter..."
 
-#: templates/project_detail.html:856 templates/project_detail.html:1970
+#: templates/project_detail.html:863 templates/project_detail.html:1993
 #, python-brace-format
 msgid "Worker error: {error}"
 msgstr "Feil i bakgrunnsprosess: {error}"
 
-#: templates/project_detail.html:867 templates/project_detail.html:1975
+#: templates/project_detail.html:874 templates/project_detail.html:1998
 msgid "Stop Upload"
 msgstr "Stopp opplasting"
 
-#: templates/project_detail.html:876
+#: templates/project_detail.html:883
 msgid "Edit Bounding Box"
 msgstr "Rediger markeringsboks"
 
-#: templates/project_detail.html:881
+#: templates/project_detail.html:888
 msgid "Drag on the image to draw a new bounding box."
 msgstr "Dra på bildet for å tegne en ny markeringsboks."
 
-#: templates/project_detail.html:882
+#: templates/project_detail.html:889
 msgid "View on Commons"
 msgstr "Vis på Commons"
 
-#: templates/project_detail.html:885
+#: templates/project_detail.html:892
 msgid "Full resolution"
 msgstr "Full oppløsning"
 
-#: templates/project_detail.html:890
+#: templates/project_detail.html:897
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: templates/project_detail.html:891
+#: templates/project_detail.html:898
 msgid "Save"
 msgstr "Lagre"
 
-#: templates/project_detail.html:905 templates/project_detail.html:928
+#: templates/project_detail.html:912 templates/project_detail.html:935
 msgid "Verified"
 msgstr "Verifisert"
 
-#: templates/project_detail.html:907
+#: templates/project_detail.html:914
 msgid "human"
 msgstr "menneske"
 
-#: templates/project_detail.html:908 templates/project_detail.html:930
+#: templates/project_detail.html:915 templates/project_detail.html:937
 msgid "SDC pending"
 msgstr "SDC ventende"
 
-#: templates/project_detail.html:911
+#: templates/project_detail.html:918
 msgid "Error saving classification"
 msgstr "Feil ved lagring av klassifisering"
 
-#: templates/project_detail.html:912
+#: templates/project_detail.html:919
 msgid "Error saving new bounding box"
 msgstr "Feil ved lagring av ny markeringsboks"
 
-#: templates/project_detail.html:922
+#: templates/project_detail.html:929
 msgid "Approve"
 msgstr "Godkjenn"
 
-#: templates/project_detail.html:923
+#: templates/project_detail.html:930
 msgid "Reject"
 msgstr "Avvis"
 
-#: templates/project_detail.html:924
+#: templates/project_detail.html:931
 msgid "Edit bounding box"
 msgstr "Rediger markeringsboks"
 
-#: templates/project_detail.html:925
+#: templates/project_detail.html:932
 msgid "Loading..."
 msgstr "Laster..."
 
-#: templates/project_detail.html:926
+#: templates/project_detail.html:933
 msgid "Match"
 msgstr "Treff"
 
-#: templates/project_detail.html:927
+#: templates/project_detail.html:934
 msgid "Not target"
 msgstr "Ikke målperson"
 
-#: templates/project_detail.html:931
+#: templates/project_detail.html:938
 msgid "Face distance from target centroid"
 msgstr "Ansiktsavstand fra målpersonens tyngdepunkt (centroid)"
 
-#: templates/project_detail.html:932
+#: templates/project_detail.html:939
 msgid "No classification results yet."
 msgstr "Ingen klassifiseringsresultater ennå."
 
-#: templates/project_detail.html:933
+#: templates/project_detail.html:940
 msgid "Failed to load results. Please try again."
 msgstr "Kunne ikke laste resultater. Prøv igjen."
 
-#: templates/project_detail.html:934
+#: templates/project_detail.html:941
 msgid "Auto-detected"
 msgstr "Autodetektert"
 
-#: templates/project_detail.html:935
+#: templates/project_detail.html:942
 msgid "The image could not be loaded. Please try again."
 msgstr "Bildet kunne ikke lastes. Prøv igjen."
 
-#: templates/project_detail.html:1599
+#: templates/project_detail.html:1622
 #, python-brace-format
 msgid "Page {current} of {total}"
 msgstr "Side {current} av {total}"
 
-#: templates/project_detail.html:1962
+#: templates/project_detail.html:1985
 msgid "Queued — waiting for background worker..."
 msgstr "I kø — venter på bakgrunnsprosess..."
 
-#: templates/project_detail.html:1963
+#: templates/project_detail.html:1986
 msgid "Worker is writing claims..."
 msgstr "Bakgrunnsprosessen skriver påstander..."
 
-#: templates/project_detail.html:1964
+#: templates/project_detail.html:1987
 msgid "Worker is removing claims..."
 msgstr "Bakgrunnsprosessen fjerner påstander..."
 
-#: templates/project_detail.html:1965
+#: templates/project_detail.html:1988
 #, python-brace-format
 msgid "{written} of {total} written..."
 msgstr "{written} av {total} skrevet..."
 
-#: templates/project_detail.html:1966
+#: templates/project_detail.html:1989
 msgid "Done!"
 msgstr "Ferdig!"
 
-#: templates/project_detail.html:1967
+#: templates/project_detail.html:1990
 #, python-brace-format
 msgid "All {num} claims written successfully!"
 msgstr "Alle {num} påstander ble skrevet!"
 
-#: templates/project_detail.html:1969
+#: templates/project_detail.html:1992
 msgid "Failed to queue edits. Please try again."
 msgstr "Kunne ikke sette redigeringer i kø. Prøv igjen."
 
-#: templates/project_detail.html:1972
+#: templates/project_detail.html:1995
 msgid "Writing in progress..."
 msgstr "Skriving pågår..."
 
-#: templates/project_detail.html:1973
+#: templates/project_detail.html:1996
 #, python-brace-format
 msgid "{num} images ready to be removed"
 msgstr "{num} bilder klare til å bli fjernet"
 
-#: templates/project_detail.html:1974
+#: templates/project_detail.html:1997
 msgid "All edits completed successfully!"
 msgstr "Alle redigeringer ble fullført!"
 
-#: templates/project_detail.html:1976
+#: templates/project_detail.html:1999
 msgid "Stopping..."
 msgstr "Stopper..."
 
-#: templates/project_detail.html:1977
+#: templates/project_detail.html:2000
 #, python-brace-format
 msgid "Upload stopped by user. {written} claims were written before stopping."
 msgstr ""
-"Opplastingen ble stoppet av brukeren. {written} påstander ble skrevet før"
-" den stoppet."
+"Opplastingen ble stoppet av brukeren. {written} påstander ble skrevet før "
+"den stoppet."
 
-#: templates/project_detail.html:1978
+#: templates/project_detail.html:2001
 msgid "Failed to stop upload. Please try again."
 msgstr "Kunne ikke stoppe opplasting. Prøv igjen."
 
-#: templates/project_detail.html:1979
+#: templates/project_detail.html:2002
 msgid ""
 "Your edits have been queued. You do not need to stay on this page — the "
 "background worker will process them automatically."
@@ -1796,53 +1895,53 @@ msgstr ""
 "Redigeringene dine er lagt i kø. Du trenger ikke å bli på denne siden — "
 "bakgrunnsarbeideren vil behandle dem automatisk."
 
-#: templates/project_detail.html:1980
+#: templates/project_detail.html:2003
 msgid "1 face ready to send."
 msgstr "1 ansikt klart til å sende."
 
-#: templates/project_detail.html:1981
+#: templates/project_detail.html:2004
 #, python-brace-format
 msgid "{num} faces ready to send."
 msgstr "{num} ansikter klare til å sende."
 
-#: templates/project_detail.html:1982
+#: templates/project_detail.html:2005
 msgid "1 face ready to send"
 msgstr "1 ansikt klart til å sende"
 
-#: templates/project_detail.html:1983
+#: templates/project_detail.html:2006
 #, python-brace-format
 msgid "{num} faces ready to send"
 msgstr "{num} ansikter klare til å sende"
 
-#: templates/project_detail.html:1984
+#: templates/project_detail.html:2007
 msgid "1 ready to be removed."
 msgstr "1 klar til å bli fjernet."
 
-#: templates/project_detail.html:1985
+#: templates/project_detail.html:2008
 #, python-brace-format
 msgid "{num} ready to be removed."
 msgstr "{num} klare til å bli fjernet."
 
-#: templates/project_detail.html:1986
+#: templates/project_detail.html:2009
 msgid "1 image ready to be removed."
 msgstr "1 bilde klart til å bli fjernet."
 
-#: templates/project_detail.html:1987
+#: templates/project_detail.html:2010
 #, python-brace-format
 msgid "{num} images ready to be removed."
 msgstr "{num} bilder klare til å bli fjernet."
 
-#: templates/project_detail.html:2418
+#: templates/project_detail.html:2441
 #, python-brace-format
 msgid "{done} / {total} images"
 msgstr "{done} / {total} bilder"
 
-#: templates/project_detail.html:2419
+#: templates/project_detail.html:2442
 #, python-brace-format
 msgid "{num} images processed"
 msgstr "{num} bilder behandlet"
 
-#: templates/project_detail.html:2424
+#: templates/project_detail.html:2447
 #, python-brace-format
 msgid ""
 "The background worker is still processing images ({pending} image "
@@ -1851,39 +1950,43 @@ msgstr ""
 "Bakgrunnsprosessen behandler fortsatt bilder ({pending} bilde gjenstår). "
 "Flere ansikter vil dukke opp etter hvert som behandlingen fortsetter."
 
-#: templates/project_detail.html:2425
+#: templates/project_detail.html:2448
 #, python-brace-format
 msgid ""
 "The background worker is still processing images ({pending} images "
 "remaining). More faces will appear as processing continues."
 msgstr ""
-"Bakgrunnsprosessen behandler fortsatt bilder ({pending} bilder gjenstår)."
-" Flere ansikter vil dukke opp etter hvert som behandlingen fortsetter."
+"Bakgrunnsprosessen behandler fortsatt bilder ({pending} bilder gjenstår). "
+"Flere ansikter vil dukke opp etter hvert som behandlingen fortsetter."
 
-#: templates/project_detail.html:2426 templates/project_detail.html:2427
+#: templates/project_detail.html:2449 templates/project_detail.html:2450
 #, python-brace-format
 msgid ""
-"{num} face waiting for model inference. The background worker will "
-"classify it automatically within the next minute."
+"{num} face waiting for model inference. The background worker will classify "
+"it automatically within the next minute."
 msgid_plural ""
-"{num} faces waiting for model inference. The background worker will "
-"classify them automatically within the next minute."
+"{num} faces waiting for model inference. The background worker will classify"
+" them automatically within the next minute."
 msgstr[0] ""
-"{num} ansikt venter på modellinferens. Bakgrunnsprosessen vil "
-"klassifisere det automatisk i løpet av det neste minuttet."
+"{num} ansikt venter på modellinferens. Bakgrunnsprosessen vil klassifisere "
+"det automatisk i løpet av det neste minuttet."
 msgstr[1] ""
-"{num} ansikter venter på modellinferens. Bakgrunnsprosessen vil "
-"klassifisere dem automatisk i løpet av det neste minuttet."
+"{num} ansikter venter på modellinferens. Bakgrunnsprosessen vil klassifisere"
+" dem automatisk i løpet av det neste minuttet."
 
-#: templates/project_detail.html:2571
+#: templates/project_detail.html:2594
 #, python-brace-format
 msgid "Model inference in progress — {num} face remaining…"
 msgstr "Modellklassifisering pågår — {num} ansikt gjenstår…"
 
-#: templates/project_detail.html:2572
+#: templates/project_detail.html:2595
 #, python-brace-format
 msgid "Model inference in progress — {num} faces remaining…"
 msgstr "Modellklassifisering pågår — {num} ansikter gjenstår…"
+
+#: templates/project_new.html:7
+msgid "Create New Project"
+msgstr "Opprett nytt prosjekt"
 
 #: templates/project_new.html:8
 msgid ""
@@ -1913,6 +2016,10 @@ msgstr "Kategorinavn uten prefikset \"Category:\""
 msgid "Project Label (Optional)"
 msgstr "Prosjektnavn (valgfritt)"
 
+#: templates/project_new.html:31 templates/project_settings.html:81
+msgid "e.g. Douglas Adams"
+msgstr "f.eks. Douglas Adams"
+
 #: templates/project_new.html:32
 msgid "Human-readable name for your dashboard"
 msgstr "Et gjenkjennelig navn for kontrollpanelet ditt"
@@ -1934,8 +2041,8 @@ msgid ""
 "Human-confirmed faces needed before the model classifies on its own. The "
 "default of 5 works well for most categories."
 msgstr ""
-"Antall menneskebekreftede ansikter som trengs før modellen klassifiserer "
-"på egenhånd. Standarden på 5 fungerer bra for de fleste kategorier."
+"Antall menneskebekreftede ansikter som trengs før modellen klassifiserer på "
+"egenhånd. Standarden på 5 fungerer bra for de fleste kategorier."
 
 #: templates/project_new.html:51
 msgid "Create My Own"
@@ -1969,33 +2076,29 @@ msgstr "Denne kategorien finnes på Commons, men inneholder ingen filer."
 
 #: templates/project_new.html:67
 msgid "Could not check the category right now. You can still create the project."
-msgstr ""
-"Kunne ikke sjekke kategorien akkurat nå. Du kan fortsatt opprette "
-"prosjektet."
+msgstr "Kunne ikke sjekke kategorien akkurat nå. Du kan fortsatt opprette prosjektet."
 
 #: templates/project_new.html:68
-msgid ""
-"With this category size, the default of 5 confirmed faces should work "
-"well."
+msgid "With this category size, the default of 5 confirmed faces should work well."
 msgstr ""
-"Med denne kategoristørrelsen bør standarden på 5 bekreftede ansikter "
-"fungere bra."
+"Med denne kategoristørrelsen bør standarden på 5 bekreftede ansikter fungere"
+" bra."
 
 #: templates/project_new.html:69
 msgid ""
 "This is a medium-sized category. Consider raising Min Confirmed Faces to "
 "10–15 for better accuracy."
 msgstr ""
-"Dette er en mellomstor kategori. Vurder å øke Min bekreftede ansikter til"
-" 10–15 for bedre nøyaktighet."
+"Dette er en mellomstor kategori. Vurder å øke Min bekreftede ansikter til "
+"10–15 for bedre nøyaktighet."
 
 #: templates/project_new.html:70
 msgid ""
-"This is a large category. Consider raising Min Confirmed Faces to 40–50 "
-"for better accuracy."
+"This is a large category. Consider raising Min Confirmed Faces to 40–50 for "
+"better accuracy."
 msgstr ""
-"Dette er en stor kategori. Vurder å øke Min bekreftede ansikter til 40–50"
-" for bedre nøyaktighet."
+"Dette er en stor kategori. Vurder å øke Min bekreftede ansikter til 40–50 "
+"for bedre nøyaktighet."
 
 #: templates/project_new.html:71
 msgid "Note: Only the first 9,000 images will be processed."
@@ -2040,14 +2143,13 @@ msgstr "Skyggemodus - registrer bare modellvurderinger"
 #: templates/project_settings.html:99
 msgid ""
 "Asks the experimental LiftWing Qwen model to judge from Commons metadata "
-"whether a file could show a person. Shadow mode only records those "
-"verdicts for evaluation; nothing is filtered out and processing is "
-"unchanged."
+"whether a file could show a person. Shadow mode only records those verdicts "
+"for evaluation; nothing is filtered out and processing is unchanged."
 msgstr ""
-"Ber den eksperimentelle LiftWing Qwen-modellen om å vurdere ut fra "
-"Commons-metadata om en fil kan vise en person. Skyggemodus registrerer "
-"bare vurderingene for evaluering; ingenting filtreres bort og "
-"behandlingen er uendret."
+"Ber den eksperimentelle LiftWing Qwen-modellen om å vurdere ut fra Commons-"
+"metadata om en fil kan vise en person. Skyggemodus registrerer bare "
+"vurderingene for evaluering; ingenting filtreres bort og behandlingen er "
+"uendret."
 
 #: templates/project_settings.html:101
 msgid "LiftWing service status:"
@@ -2100,17 +2202,17 @@ msgid ""
 "contain the target. Do not enforce this filter on this project."
 msgstr ""
 "Den ville ha hoppet over %(dropped)d av de %(total)d bildene du har "
-"bekreftet inneholder målpersonen. Ikke la dette filteret filtrere bort "
-"filer i dette prosjektet."
+"bekreftet inneholder målpersonen. Ikke la dette filteret filtrere bort filer"
+" i dette prosjektet."
 
 #: templates/project_settings.html:140
 #, python-format
 msgid ""
-"It would not have dropped any of the %(total)d images you confirmed "
-"contain the target."
+"It would not have dropped any of the %(total)d images you confirmed contain "
+"the target."
 msgstr ""
-"Den ville ikke ha hoppet over noen av de %(total)d bildene du har "
-"bekreftet inneholder målpersonen."
+"Den ville ikke ha hoppet over noen av de %(total)d bildene du har bekreftet "
+"inneholder målpersonen."
 
 #: templates/project_settings.html:142
 msgid ""
@@ -2123,20 +2225,19 @@ msgstr ""
 #: templates/project_settings.html:145
 #, python-format
 msgid ""
-"It kept %(count)d checked files in which no face was found; those could "
-"have been skipped safely."
+"It kept %(count)d checked files in which no face was found; those could have"
+" been skipped safely."
 msgstr ""
-"Den beholdt %(count)d sjekkede filer der ingen ansikter ble funnet; disse"
-" kunne også trygt ha vært hoppet over."
+"Den beholdt %(count)d sjekkede filer der ingen ansikter ble funnet; disse "
+"kunne også trygt ha vært hoppet over."
 
 #: templates/project_settings.html:148
 msgid ""
-"No verdicts recorded yet. While this mode is on, the worker stores "
-"verdicts for up to 250 checked files per project and cycle."
+"No verdicts recorded yet. While this mode is on, the worker stores verdicts "
+"for up to 250 checked files per project and cycle."
 msgstr ""
 "Ingen vurderinger er registrert ennå. Mens denne modusen er på, lagrer "
-"arbeideren vurderinger for opptil 250 sjekkede filer per prosjekt og "
-"syklus."
+"arbeideren vurderinger for opptil 250 sjekkede filer per prosjekt og syklus."
 
 #: templates/project_settings.html:151
 msgid "Pre-filter stats are unavailable right now."
@@ -2147,8 +2248,8 @@ msgid ""
 "Changes to these values only affect future classifications. Use Re-run "
 "Inference below to reclassify existing model results."
 msgstr ""
-"Endringer i disse verdiene påvirker bare fremtidige klassifiseringer. "
-"Bruk Kjør inferens på nytt nedenfor for å omklassifisere eksisterende "
+"Endringer i disse verdiene påvirker bare fremtidige klassifiseringer. Bruk "
+"Kjør inferens på nytt nedenfor for å omklassifisere eksisterende "
 "modellresultater."
 
 #: templates/project_settings.html:180
@@ -2165,11 +2266,11 @@ msgstr "Generer på nytt"
 
 #: templates/project_settings.html:193
 msgid ""
-"Revoke the invite code? Existing members will not be affected, but no new"
-" members can join with this code."
+"Revoke the invite code? Existing members will not be affected, but no new "
+"members can join with this code."
 msgstr ""
-"Tilbakekall invitasjonskoden? Eksisterende medlemmer vil ikke bli "
-"påvirket, men ingen nye medlemmer kan bli med med denne koden."
+"Tilbakekall invitasjonskoden? Eksisterende medlemmer vil ikke bli påvirket, "
+"men ingen nye medlemmer kan bli med med denne koden."
 
 #: templates/project_settings.html:196
 msgid "Revoke Code"
@@ -2178,8 +2279,8 @@ msgstr "Tilbakekall kode"
 #: templates/project_settings.html:201
 msgid "Invite code has been revoked. Regenerate to allow new members to join."
 msgstr ""
-"Invitasjonskoden er tilbakekalt. Generer en ny for å la nye medlemmer bli"
-" med."
+"Invitasjonskoden er tilbakekalt. Generer en ny for å la nye medlemmer bli "
+"med."
 
 #: templates/project_settings.html:212
 msgid "Project Members"
@@ -2237,18 +2338,18 @@ msgstr "Kjør inferens på nytt"
 
 #: templates/project_settings.html:278
 msgid ""
-"Reset all model-classified faces and let the worker reclassify them using"
-" current settings. Human classifications and faces already written to "
-"Commons are preserved."
+"Reset all model-classified faces and let the worker reclassify them using "
+"current settings. Human classifications and faces already written to Commons"
+" are preserved."
 msgstr ""
-"Nullstill alle modellklassifiserte ansikter og la arbeideren klassifisere"
-" dem på nytt med gjeldende innstillinger. Menneskelige klassifiseringer "
-"og ansikter som allerede er skrevet til Commons bevares."
+"Nullstill alle modellklassifiserte ansikter og la arbeideren klassifisere "
+"dem på nytt med gjeldende innstillinger. Menneskelige klassifiseringer og "
+"ansikter som allerede er skrevet til Commons bevares."
 
 #: templates/project_settings.html:279
 msgid ""
-"This will reset all model-classified faces. The worker will reclassify "
-"them on the next cycle. Continue?"
+"This will reset all model-classified faces. The worker will reclassify them "
+"on the next cycle. Continue?"
 msgstr ""
 "Dette vil nullstille alle modellklassifiserte ansikter. Arbeideren vil "
 "klassifisere dem på nytt i neste syklus. Fortsette?"
@@ -2259,8 +2360,8 @@ msgstr "Faresone"
 
 #: templates/project_settings.html:296
 msgid ""
-"Deleting this project will remove all face bounding boxes and "
-"classification data. Images on Commons will remain untouched."
+"Deleting this project will remove all face bounding boxes and classification"
+" data. Images on Commons will remain untouched."
 msgstr ""
 "Sletting av dette prosjektet vil fjerne alle ansiktsmarkeringer og "
 "klassifiseringsdata. Bilder på Commons vil ikke bli berørt."
