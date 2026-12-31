@@ -4,444 +4,257 @@
 
 {% block extra_head %}
 <style nonce="{{ csp_nonce }}">
-    .dash-header-wrapper {
-        margin-bottom: 4rem;
-    }
-    .header-actions.dash-header-inner {
-        margin-bottom: 0 !important;
-    }
+    /* Every project is a person, so the page is a wall of portraits. What is still unknown is blue
+       squares, what has been worked through is the photograph: the portrait is the progress bar.
+       One person is up next. The rest get a name and one line, teal when it is waiting for you. */
+    body > nav:not(:has(+ .system-banner)) { margin-bottom: 1.5rem; }
+    .flash-messages:not(:has(.flash)) { margin-bottom: 0; }
+    main.container { max-width: 1100px; }
+    .people :focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
 
-    .dash-btn-row {
-        display: flex;
-        align-items: stretch;
-        flex-wrap: wrap;
+    .bar-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin-bottom: 1.5rem; }
+    .bar-top .hello { flex: 1 1 0; min-width: 0; margin: 0; overflow: hidden; color: var(--text-muted); text-overflow: ellipsis; white-space: nowrap; }
+    .quiet {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--text-main);
+        font-weight: 700;
     }
-    .btn-group {
-        display: flex;
-        align-items: stretch;
-        box-shadow: 4px 4px 0px rgba(20, 184, 166, 0.2);
-        transition: box-shadow 0.15s ease, transform 0.15s ease;
-    }
-    .btn-group:hover {
-        transform: translate(-2px, -2px);
-        box-shadow: 6px 6px 0px rgba(20, 184, 166, 0.35);
-    }
-    .btn-group:active {
-        transform: translate(2px, 2px);
-        box-shadow: 2px 2px 0px var(--primary);
-    }
-    .hero-btn {
-        padding: 1rem 2rem !important;
-        font-size: 1.125rem !important;
-        box-shadow: none !important;
-        transform: none !important;
-        border-right: none !important;
-    }
-    .toggle-join-btn {
-        padding: 0 0.9rem;
-        background: var(--surface);
-        border: 3px solid var(--primary);
-        border-left: 3px dashed var(--primary);
-        color: var(--primary);
-        cursor: pointer;
-        display: flex;
+    .quiet:hover { color: var(--primary); text-decoration: none; }
+
+    /* New Project, and the arrow that slides the invite code out from behind it. */
+    .start { display: flex; box-shadow: var(--shadow); }
+    .start .btn { min-height: 44px; box-shadow: none; transform: none; }
+    .start .btn:hover { background: var(--primary); color: var(--bg); }
+    .start .btn + .code-toggle { border-left: none; }
+    .code-toggle {
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        transition: background 0.15s ease, color 0.15s ease;
-        position: relative;
-        margin-left: 6px;
-    }
-    .toggle-join-btn:hover {
-        background: var(--primary);
-        color: var(--bg);
-    }
-    .toggle-join-btn.open {
-        background: var(--primary);
-        color: var(--bg);
-    }
-    .arrow-icon {
-        width: 9px;
-        height: 9px;
-        border-right: 3px solid currentColor;
-        border-bottom: 3px solid currentColor;
-        transform: rotate(-45deg);
-        display: inline-block;
-        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .toggle-join-btn.open .arrow-icon {
-        transform: rotate(45deg);
-    }
-
-    .join-slideout-wrap {
-        display: grid;
-        grid-template-columns: 0fr;
-        transition: grid-template-columns 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .join-slideout-wrap.open {
-        grid-template-columns: 1fr;
-    }
-    .join-slideout {
-        min-width: 0;
-        overflow: hidden;
-    }
-    .join-slideout-inner {
-        display: flex;
-        align-items: flex-end;
-        padding-left: 1.25rem;
-        opacity: 0;
-        transition: opacity 0.15s ease;
-    }
-    .join-slideout-wrap.open .join-slideout-inner {
-        opacity: 1;
-        transition: opacity 0.3s ease 0.2s;
-    }
-
-    .join-form {
-        display: flex;
-        align-items: flex-end;
-        margin: 0;
-        white-space: nowrap;
-    }
-    .join-prompt {
+        gap: 0.9rem;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 0.9rem;
+        background: var(--bg);
+        border: 2px solid var(--primary);
         color: var(--primary);
-        font-family: monospace;
-        font-size: 1.5rem;
-        font-weight: 900;
-        padding-right: 0.75rem;
-        padding-bottom: 0.35rem;
-        line-height: 1;
-        user-select: none;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s;
     }
-    .join-input-group {
-        display: flex;
-        align-items: flex-end;
-        border-bottom: 4px solid var(--border);
-        position: relative;
-        padding-bottom: 0.25rem;
-    }
-    .join-input-group::after {
-        content: '';
+    .code-toggle:hover, .code-toggle[aria-expanded="true"] { background: var(--primary); color: var(--bg); }
+    .code-toggle svg { width: 0.9rem; height: 0.9rem; transition: transform 0.35s cubic-bezier(0.3, 0, 0, 1); }
+    .code-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+    .code-drawer { display: grid; grid-template-columns: 0fr; margin-left: -1.25rem; transition: grid-template-columns 0.45s cubic-bezier(0.3, 0, 0, 1); }
+    .code-drawer.is-open { grid-template-columns: 1fr; }
+    .code-clip { min-width: 0; min-height: 0; overflow: hidden; overflow: clip; }
+    .code-drawer form { --cell: 2.5rem; display: flex; align-items: center; gap: 1rem; padding: 6px 6px 6px 1.75rem; }
+    .code-drawer label { margin: 0; color: var(--text-muted); font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+
+    /* A code is eight characters, so it is eight squares. They are one ordinary text field: the
+       squares lie behind it and the letters are spaced to land in them. */
+    .code { position: relative; flex: none; width: calc(var(--cell) * 8); height: var(--cell); overflow: hidden; overflow: clip; /* hidden would scroll to follow the caret */ }
+    .code:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .code i { position: absolute; top: 1px; bottom: 1px; left: calc(var(--cell) * var(--n) + 1px); width: calc(var(--cell) - 2px); background: #26406e; transition: background 0.2s, transform 0.35s cubic-bezier(0.3, 0, 0, 1.3); }
+    .code i:nth-of-type(even) { background: #1e3459; }
+    .code i.is-next { background: #3d5f9b; }
+    .code i.is-full { background: var(--text-main); }
+    .code-drawer:not(.is-open) i { transform: scale(0); }
+    .code-drawer.is-open i { transition-delay: 0s, calc(0.12s + var(--n) * 0.035s); }
+    .code input[type="text"] {
         position: absolute;
-        bottom: -4px;
-        left: 0;
-        width: 1rem;
-        height: 4px;
-        background: var(--primary);
-        transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .join-form:focus-within .join-input-group::after {
-        width: 100%;
-    }
-    .join-input {
-        min-width: 0;
-        width: 10ch;
-        background: transparent;
+        inset: 0 auto 0 0;
+        width: calc(var(--cell) * 9);  /* one cell spare, or the field scrolls at the last letter */
+        padding: 0 0 0 calc((var(--cell) - 1ch) / 2);
+        background: none;
         border: none;
         outline: none;
-        color: var(--text-main);
-        font-family: monospace;
-        font-size: 1.125rem;
-        letter-spacing: 0.15em;
-        line-height: 1;
-        padding: 0 0.5rem 0.1rem 0;
-    }
-    .join-input::placeholder {
-        color: var(--text-muted);
-        opacity: 0.4;
-        font-size: 0.875rem;
-        letter-spacing: 0.05em;
-    }
-    .join-btn {
-        margin: 0 0 0.25rem 0.75rem;
-        flex-shrink: 0;
-        border: 2px solid var(--primary);
-        background: var(--bg);
-        color: var(--primary);
-        box-shadow: none;
-        transform: none;
-        position: relative;
-        z-index: 1;
-        transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-        padding: 0.5rem 1.25rem !important;
-        font-size: 0.95rem !important;
-    }
-    .join-btn:hover {
-        background: var(--primary);
         color: var(--bg);
-        box-shadow: 2px 2px 0px var(--border);
-    }
-    .join-btn:active {
-        box-shadow: none;
-    }
-    @media (max-width: 600px) {
-        .join-slideout-wrap {
-            width: 100%;
-            grid-template-columns: 1fr;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .join-slideout-wrap.open {
-            grid-template-columns: 1fr;
-            grid-template-rows: 1fr;
-        }
-        .join-slideout {
-            min-height: 0;
-        }
-        .join-slideout-inner {
-            padding-left: 0;
-            padding-top: 1.25rem;
-        }
-        .join-form {
-            white-space: normal;
-        }
-        .join-btn {
-            margin-left: 0.25rem;
-            transform: translate(0, 0);
-            box-shadow: none;
-        }
-        .join-btn:hover {
-            transform: translate(0, 0);
-            box-shadow: none;
-        }
-    }
-    .dash-card-inner {
-        display: flex;
-        gap: 1.5rem;
-        align-items: flex-start;
-    }
-    .dash-thumb {
-        width: 80px;
-        height: 80px;
-        flex-shrink: 0;
-        border: 2px solid var(--border);
-        background: var(--bg);
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .dash-thumb img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top center;
-    }
-    .dash-thumb-placeholder {
-        font-size: 1.75rem;
-        color: var(--text-muted);
-        opacity: 0.4;
-        font-weight: 900;
-    }
-    .dash-card-body {
-        flex: 1;
-        min-width: 0;
-    }
-    .dash-progress {
-        background: var(--bg);
-        border: 2px solid var(--border);
-        height: 0.5rem;
-        width: 100%;
-        margin: 1rem 0 0.5rem;
-    }
-    .dash-progress-bar {
-        background: var(--primary);
-        height: 100%;
-        transition: width 0.3s ease;
-    }
-    .dash-progress-label {
-        display: block;
-        font-size: 0.75rem;
+        caret-color: var(--primary);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-size: 1.25rem;
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: var(--text-muted);
-        margin-bottom: 1rem;
+        letter-spacing: calc(var(--cell) - 1ch);
     }
-    .dash-progress-complete {
-        color: var(--success);
+    .code input::selection { background: var(--primary); }
+    .code-drawer .btn { min-height: 44px; box-shadow: none; }
+    .code-drawer .btn.is-ready { background: var(--primary); color: var(--bg); }
+
+    .portrait { display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--surface); }
+    .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+    .portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    /* Share not known: faint, so it does not pass for a finished one. */
+    .portrait:not([data-done]) img { opacity: 0.4; }
+    /* Never flash the finished photograph before the squares are on it. */
+    .has-js .portrait:not(.is-ready) img { opacity: 0; }
+
+    /* --- Up next --- */
+    .next { display: grid; grid-template-columns: min(30rem, 45%) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: end; margin-bottom: 5rem; }
+    .next .portrait { width: 100%; max-height: calc(100vh - 16rem); min-height: 20rem; }
+    .next-words { container-type: inline-size; }
+    .next h1 { margin: 0; letter-spacing: -0.045em; line-height: 0.95; }
+    .next h1 .lead { display: block; margin-bottom: 0.75rem; color: var(--text-muted); font-size: 1.125rem; font-weight: 600; letter-spacing: 0; line-height: 1.3; text-transform: none; }
+    /* As large as fits with the longest word (--word letters) whole. */
+    .next h1 .name { display: block; font-size: clamp(1.75rem, calc(100cqi / (var(--word) * 0.72)), 5.5rem); overflow-wrap: anywhere; }
+    .next .task { margin: 1.25rem 0 1.5rem; font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 700; line-height: 1.25; }
+    .next .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
+    .next .btn { padding: 1rem 2.25rem; font-size: 1.125rem; }
+    .next .how { margin: 1.75rem 0 0; max-width: 30rem; color: var(--text-muted); }
+
+    .calm { margin: 2rem 0 4rem; max-width: 44rem; }
+    .calm h1 { margin: 0 0 1rem; font-size: clamp(2.125rem, 7vw, 4rem); line-height: 0.95; letter-spacing: -0.045em; }
+    .calm p { margin: 0; color: var(--text-muted); font-size: 1.125rem; }
+
+    /* --- Everyone else --- */
+    .wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 1.5rem; margin: 0; list-style: none; }
+    .wall .who { display: block; color: var(--text-main); font-size: 1.1875rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: anywhere; text-decoration: none; }
+    .wall .who .portrait { margin-bottom: 0.8rem; }
+    .wall .who:hover .label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+    .wall .line { display: inline-flex; align-items: center; min-height: 2rem; color: var(--text-muted); font-size: 0.9375rem; font-weight: 500; line-height: 1.3; }
+    .wall a.line { color: var(--primary); font-weight: 700; }
+    .people .title { margin-bottom: 1.5rem; font-size: clamp(1.75rem, 5vw, 2.5rem); }
+    .people h2 { border: none; padding: 0; margin-bottom: 1.5rem; font-size: 1.5rem; }
+
+    /* The whole code form needs about 700px beside the button (French is the longest). With less
+       room it slides out below instead. */
+    @media (max-width: 1000px) {
+        .code-toggle svg { transform: rotate(90deg); }
+        .code-toggle[aria-expanded="true"] svg { transform: rotate(-90deg); }
+        .code-drawer, .code-drawer.is-open { flex: 1 1 100%; margin: 0; grid-template-columns: minmax(0, 1fr); }
+        .code-drawer { grid-template-rows: 0fr; transition-property: grid-template-rows; }
+        .code-drawer.is-open { grid-template-rows: 1fr; }
+        .code-drawer form { --cell: 2.25rem; justify-content: flex-end; padding: 1rem 4px 6px; }
+        .code-clip { container-type: inline-size; }
     }
-    .dash-status {
-        margin: 1rem 0;
-        padding: 0.75rem 1rem;
-        border: 2px solid var(--border);
-        background: var(--bg);
-        text-align: center;
-        position: relative;
-        overflow: hidden;
-    }
-    .dash-status-pulse {
-        position: absolute;
-        inset: 0;
-        background: var(--primary);
-        opacity: 0.08;
-        animation: pulse 2s ease-in-out infinite;
-    }
-    .dash-status-label {
-        font-size: 0.75rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: var(--text-muted);
-        position: relative;
+    @media (max-width: 900px) { .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 700px) {
+        .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
+        .wall .who { font-size: 1.0625rem; }
+        .wall a.line { min-height: 44px; }
+        .bar-top { margin-bottom: 1rem; }
+        .bar-top .hello { display: none; }  /* the menu already says who is logged in */
+        .start { flex: 1 1 100%; box-shadow: none; }
+        .start > :first-child { flex: 1; }
+        /* As wide as the page, the label and the button on lines of their own. */
+        .code-drawer form { --cell: min(3.5rem, calc((100cqw - 8px) / 8)); flex-wrap: wrap; justify-content: flex-start; gap: 0.75rem; }
+        .code-drawer label, .code-drawer .btn { flex: 1 1 100%; }
+        .next { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-bottom: 3.5rem; }
+        /* A wide cut on a phone, so the button is on the first screen. */
+        .next .portrait { aspect-ratio: auto; height: 36vh; min-height: 13rem; }
+        .next .btn { flex: 1 1 100%; }
+        .next .task { margin: 0.75rem 0 1rem; }
     }
 </style>
+<script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='portrait-fill.js', v=app_version) }}"></script>
 {% endblock %}
 
+{% set unknown = url_for('static', filename='unknown-person.svg') %}
+{% macro portrait(person, columns=20, eager=False) %}
+<span class="portrait"{% if person.done is not none %} data-done="{{ '%.4f' | format(person.done) }}"{% endif %} data-columns="{{ columns }}" data-unknown="{{ unknown }}">
+    <img src="{{ person.portrait or unknown }}" alt=""{% if person.thumb %} data-fallback="{{ person.thumb }}"{% endif %}{% if not eager %} loading="lazy"{% endif %}>
+    <canvas aria-hidden="true"></canvas>
+</span>
+{% endmacro %}
+
 {% block content %}
-<div class="dash-header-wrapper">
-    <div class="header-actions dash-header-inner">
-        <h1>{{ _('Welcome, %(username)s', username=g.user.wiki_username) }}</h1>
-        <div class="dash-btn-row">
-            <div class="btn-group">
-                <a href="{{ url_for('project_new') }}" class="btn btn-primary hero-btn">{{ _('New Project') }}</a>
-                <button
-                    type="button"
-                    class="btn toggle-join-btn"
-                    id="toggleJoinBtn"
-                    aria-label="{{ _('Join project') }}"
-                    aria-controls="joinDrawer"
-                    aria-expanded="false"
-                >
-                    <span class="arrow-icon"></span>
-                </button>
-            </div>
-            <div class="join-slideout-wrap" id="joinDrawer" aria-hidden="true" inert>
-                <div class="join-slideout">
-                    <div class="join-slideout-inner">
-                        <form method="POST" action="{{ url_for('project_join') }}" class="join-form">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <span class="join-prompt">&gt;</span>
-                            <div class="join-input-group">
-                                <input type="text" name="invite_code" class="join-input" id="joinInputEl" placeholder="{{ _('Enter invite code') }}" maxlength="8" required autocomplete="off" spellcheck="false">
-                                <button type="submit" class="btn join-btn">{{ _('Join') }}</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+<div class="people">
+    <script nonce="{{ csp_nonce }}">document.documentElement.classList.add('has-js');</script>
+    <div class="bar-top">
+        <p class="hello">{{ _('Welcome, %(username)s', username=g.user.wiki_username) }}</p>
+        <div class="start">
+            {% if projects %}<a href="{{ url_for('project_new') }}" class="btn btn-sm">{{ _('New Project') }}</a>{% endif %}
+            {# Someone who was only sent a code has no projects yet, so there the arrow gets words. #}
+            <button class="code-toggle" id="codeToggle" type="button" aria-expanded="false" aria-controls="codeDrawer"{% if projects %} aria-label="{{ _('Join with a code') }}" title="{{ _('Join with a code') }}"{% endif %}>
+                {% if not projects %}{{ _('Join with a code') }}{% endif %}
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3.5 1l5 5-5 5"/></svg>
+            </button>
+        </div>
+        <div class="code-drawer" id="codeDrawer" inert>
+            <div class="code-clip">
+                <form method="POST" action="{{ url_for('project_join') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <label for="codeInput">{{ _('Enter invite code') }}</label>
+                    <span class="code">
+                        {% for n in range(8) %}<i style="--n: {{ n }}"></i>{% endfor %}
+                        <input type="text" name="invite_code" id="codeInput" minlength="8" maxlength="8" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+                    </span>
+                    <button type="submit" class="btn btn-sm">{{ _('Join') }}</button>
+                </form>
             </div>
         </div>
     </div>
-</div>
-
-<script nonce="{{ csp_nonce }}">
-    document.addEventListener('DOMContentLoaded', function() {
-        var toggleBtn = document.getElementById('toggleJoinBtn');
-        var drawer = document.getElementById('joinDrawer');
-        var input = document.getElementById('joinInputEl');
-
-        function setDrawerOpen(isOpen) {
-            drawer.classList.toggle('open', isOpen);
-            toggleBtn.classList.toggle('open', isOpen);
-            toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            drawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
-            if (isOpen) {
-                drawer.removeAttribute('inert');
-                setTimeout(function() { input.focus(); }, 350);
-            } else {
-                drawer.setAttribute('inert', '');
-            }
-        }
-
-        function closeDrawer() {
-            setDrawerOpen(false);
-        }
-
-        toggleBtn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            var isOpen = drawer.classList.contains('open');
-            if (isOpen) {
-                closeDrawer();
-            } else {
-                setDrawerOpen(true);
-            }
-        });
-
-        document.addEventListener('click', function(e) {
-            if (drawer.classList.contains('open') && !drawer.contains(e.target)) {
-                closeDrawer();
-            }
-        });
-    });
-</script>
 
 {% if projects %}
-    <div class="grid">
-        {% for project in projects %}
-            <div class="card">
-                <div class="dash-card-inner">
-                    <div class="dash-thumb">
-                        {% if project.p18_thumb_url %}
-                            <img src="{{ project.p18_thumb_url }}" alt="{{ project.label or project.wikidata_qid }}" loading="lazy">
-                        {% else %}
-                            <span class="dash-thumb-placeholder">?</span>
-                        {% endif %}
-                    </div>
-                    <div class="dash-card-body">
-                        <h3 style="margin-bottom: 0.25rem;">
-                            <a href="{{ url_for('project_detail', project_id=project.id) }}">
-                                {{ project.label or project.wikidata_qid }}
-                            </a>
-                        </h3>
-                        <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem;">
-                            {{ _('Category:') }} {{ project.commons_category }}
-                        </p>
-                        
-                        {% set status_labels = {'active': _('Active'), 'paused': _('Paused'), 'completed': _('Completed')} %}
-                        <span class="badge badge-{{ project.status }}">{{ status_labels.get(project.status, project.status) }}</span>
-                        {% if member_counts.get(project.id, 0) > 0 %}
-                            <span class="badge" style="background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); font-size: 0.7rem;">
-                                {{ ngettext('%(num)d collaborator', '%(num)d collaborators', member_counts[project.id], num=member_counts[project.id]) }}
-                            </span>
-                        {% endif %}
-                        
-                        {% if project.images_total == 0 and project.status != 'active' %}
-                            <div class="dash-status">
-                                <span class="dash-status-label">{{ _('No images') }}</span>
-                            </div>
-                        {% elif project.images_total == 0 %}
-                            <div class="dash-status">
-                                <div class="dash-status-pulse"></div>
-                                <span class="dash-status-label">{% if project.id in claimed_ids %}{{ _('Reading category') }}{% else %}{{ _('Waiting for worker') }}{% endif %}&hellip;</span>
-                            </div>
-                        {% elif project.images_processed == project.images_total %}
-                            <div class="dash-progress">
-                                <div class="dash-progress-bar" style="width: 100%;"></div>
-                            </div>
-                            <span class="dash-progress-label dash-progress-complete">{{ _('Complete') }} &mdash; {{ ngettext('%(num)d image processed', '%(num)d images processed', project.images_total, num=project.images_total) }}</span>
-                        {% else %}
-                            {% set pct = (project.images_processed / project.images_total * 100) %}
-                            <div class="dash-progress">
-                                <div class="dash-progress-bar" style="width: {{ pct }}%;"></div>
-                            </div>
-                            <span class="dash-progress-label">{{ _('%(done)d / %(total)d processed', done=project.images_processed, total=project.images_total) }}</span>
-                        {% endif %}
-                        
-                        {% if project.faces_confirmed > 0 %}
-                        <p style="font-size: 0.875rem; margin-bottom: 1.5rem; font-weight: bold;">
-                            {{ _('Faces confirmed:') }} <span style="color: var(--primary);">{{ project.faces_confirmed }}</span>
-                        </p>
-                        {% else %}
-                        <p style="font-size: 0.875rem; margin-bottom: 1.5rem; color: var(--text-muted);">
-                            {{ _('No faces classified yet') }}
-                        </p>
-                        {% endif %}
-                        
-                        <div>
-                            <a href="{{ url_for('classify', project_id=project.id) }}" class="btn btn-primary btn-sm" style="margin: 0 0.5rem 0.5rem 0;">{{ _('Classify') }}</a>
-                            {% if project.user_id == current_user_id %}
-                            <a href="{{ url_for('project_settings', project_id=project.id) }}" class="btn btn-sm" style="margin: 0 0.5rem 0.5rem 0;">{{ _('Settings') }}</a>
-                            {% else %}
-                            <form method="POST" action="{{ url_for('project_leave', project_id=project.id) }}" style="display: inline; margin: 0;" data-confirm="{{ _('Leave this project?') }}">
-                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                                <button type="submit" class="btn btn-sm btn-danger">{{ _('Leave Project') }}</button>
-                            </form>
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
+    {% if up_next %}
+    <section class="next">
+        {{ portrait(up_next, 28, True) }}
+        <div class="next-words">
+            <h1 style="--word: {{ up_next.name.split() | map('length') | max }}"><span class="lead">{{ _('Up next') }}</span><span class="name">{{ up_next.name }}</span></h1>
+            {% if up_next.state == 'classify' %}
+            <p class="task">{{ ngettext('%(num)d photo to classify', '%(num)d photos to classify', up_next.count, num=up_next.count) }}</p>
+            <div class="go">
+                <a class="btn btn-primary" href="{{ url_for('classify', project_id=up_next.id) }}">{{ _('Classify') }}</a>
+                <a class="quiet" href="{{ url_for('project_detail', project_id=up_next.id) }}">{{ _('Open project') }}</a>
             </div>
-        {% endfor %}
-    </div>
+            <p class="how">{{ _('%(percent)s%% of the faces are classified. The portrait fills in as you go.', percent=(100 * up_next.done) | int) }}</p>
+            {% elif up_next.state == 'review' %}
+            <p class="task">{{ ngettext('%(num)d photo to double-check', '%(num)d photos to double-check', up_next.count, num=up_next.count) }}</p>
+            <div class="go">
+                <a class="btn btn-primary" href="{{ url_for('classify', project_id=up_next.id) }}">{{ _('Double-check') }}</a>
+                <a class="quiet" href="{{ url_for('project_detail', project_id=up_next.id) }}">{{ _('Open project') }}</a>
+            </div>
+            <p class="how">{{ _('The model found no match in these. See if it missed one.') }}</p>
+            {% else %}
+            <p class="task">{{ ngettext('%(num)d edit ready for Commons', '%(num)d edits ready for Commons', up_next.count, num=up_next.count) }}</p>
+            <div class="go">
+                <a class="btn btn-primary" href="{{ url_for('project_detail', project_id=up_next.id) }}">{{ _('Check and send') }}</a>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+    {% elif nothing_waiting %}
+    <section class="calm">
+        <h1>{{ _('Nothing needs you right now') }}</h1>
+        <p>{{ _('When there are new faces to classify, they show up here.') }}</p>
+    </section>
+    {% endif %}
+
+    {% if people %}
+    <section>
+        {% set title = _('Your other projects') if up_next else _('Your projects') %}
+        {% if up_next or nothing_waiting %}<h2>{{ title }}</h2>{% else %}<h1 class="title">{{ title }}</h1>{% endif %}
+        <ul class="wall">
+            {% for person in people %}
+            <li>
+                <a class="who" href="{{ url_for('project_detail', project_id=person.id) }}">{{ portrait(person) }}<span class="label">{{ person.name }}</span></a>
+                {% if person.state == 'classify' %}
+                <a class="line" href="{{ url_for('classify', project_id=person.id) }}" aria-label="{{ person.name }}: {{ ngettext('%(num)d photo to classify', '%(num)d photos to classify', person.count, num=person.count) }}">{{ ngettext('%(num)d photo to classify', '%(num)d photos to classify', person.count, num=person.count) }}</a>
+                {% elif person.state == 'review' %}
+                <a class="line" href="{{ url_for('classify', project_id=person.id) }}" aria-label="{{ person.name }}: {{ ngettext('%(num)d photo to double-check', '%(num)d photos to double-check', person.count, num=person.count) }}">{{ ngettext('%(num)d photo to double-check', '%(num)d photos to double-check', person.count, num=person.count) }}</a>
+                {% elif person.state == 'send' %}
+                <a class="line" href="{{ url_for('project_detail', project_id=person.id) }}" aria-label="{{ person.name }}: {{ ngettext('%(num)d edit ready for Commons', '%(num)d edits ready for Commons', person.count, num=person.count) }}">{{ ngettext('%(num)d edit ready for Commons', '%(num)d edits ready for Commons', person.count, num=person.count) }}</a>
+                {% else %}
+                <span class="line">
+                    {%- if person.state == 'sending' %}{{ _('Sending edits to Commons') }}&hellip;
+                    {%- elif person.state == 'unknown' %}{{ _('Status unavailable right now') }}
+                    {%- elif person.state == 'reading' %}{{ _('Reading category') }}&hellip;
+                    {%- elif person.state == 'queued' %}{{ _('Waiting to start') }}&hellip;
+                    {%- elif person.state == 'processing' %}{{ _('Looking for faces, %(done)d of %(total)d photos', done=person.images_processed, total=person.images_total) }}
+                    {%- elif person.state == 'paused' %}{{ _('Paused') }}
+                    {%- elif person.state == 'no_images' %}{{ _('No images') }}
+                    {%- elif person.state == 'no_faces' %}{{ _('No faces found') }}
+                    {%- else %}{{ _('All done') }}
+                    {%- endif -%}
+                </span>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
 
     {% if total_pages > 1 %}
     <nav class="pagination" aria-label="{{ _('Pages') }}">
@@ -471,11 +284,56 @@
     </nav>
     {% endif %}
 
-{% else %}
-    <div class="card" style="text-align: center; padding: 4rem 2rem;">
-        <h2 style="border: none;">{{ _('No Projects Yet') }}</h2>
-        <p style="color: var(--text-muted); margin-bottom: 2rem;">{{ _('Create your first project to start classifying faces.') }}</p>
-        <a href="{{ url_for('project_new') }}" class="btn btn-primary">{{ _('Create New Project') }}</a>
-    </div>
+{% elif not load_failed %}
+    <section class="next">
+        {{ portrait({'done': 0, 'portrait': '', 'thumb': ''}, 28, True) }}
+        <div class="next-words">
+            <h1 style="--word: 9"><span class="name">{{ _('Who do you want to find?') }}</span></h1>
+            <p class="task">{{ _('Choose a person and a Commons category with photos. WikiVisage finds the faces, and you say which ones are right.') }}</p>
+            <div class="go"><a href="{{ url_for('project_new') }}" class="btn btn-primary">{{ _('Choose a person') }}</a></div>
+        </div>
+    </section>
 {% endif %}
+</div>
+<script nonce="{{ csp_nonce }}">
+(function() {
+    fillPortraits(document);
+
+    var toggle = document.getElementById('codeToggle'), drawer = document.getElementById('codeDrawer');
+    var input = document.getElementById('codeInput'), squares = drawer.querySelectorAll('.code i');
+    var join = drawer.querySelector('.btn');
+
+    function open(isOpen) {
+        drawer.classList.toggle('is-open', isOpen);
+        drawer.inert = !isOpen;
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) input.focus({ preventScroll: true });
+    }
+    function fill() {
+        var length = input.value.length;
+        squares.forEach(function(square, n) {
+            square.classList.toggle('is-full', n < length);
+            square.classList.toggle('is-next', n === length);
+        });
+        join.classList.toggle('is-ready', length === squares.length);
+    }
+    toggle.addEventListener('click', function() { open(!drawer.classList.contains('is-open')); });
+    input.addEventListener('input', fill);
+    /* A code copied from a message often brings a space or a line break, and maxlength would then
+       cut off its last letter. */
+    input.addEventListener('paste', function(e) {
+        e.preventDefault();
+        input.value = e.clipboardData.getData('text').replace(/\s/g, '').slice(0, squares.length);
+        fill();
+    });
+    /* A half-typed code is not thrown away by a stray click. */
+    document.addEventListener('click', function(e) {
+        if (!input.value && !drawer.contains(e.target) && !toggle.contains(e.target)) open(false);
+    });
+    drawer.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') { open(false); toggle.focus(); }
+    });
+    fill();  /* the browser may restore a typed code on Back */
+})();
+</script>
 {% endblock %}

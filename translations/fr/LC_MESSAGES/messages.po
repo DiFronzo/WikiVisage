@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WikiVisage BETA\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-17 23:04+0100\n"
+"POT-Creation-Date: 2027-01-01 00:18+0100\n"
 "PO-Revision-Date: 2026-03-07 17:00+0100\n"
 "Last-Translator: WikiVisage Translator\n"
 "Language: fr\n"
@@ -17,52 +17,52 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:305 app.py:2311 app.py:2753 app.py:3014 app.py:3154 app.py:3570
-#: app.py:3645 app.py:3790 app.py:3911 app.py:4259 app.py:4380 app.py:4428
-#: app.py:4471 app.py:4507 app.py:4564 app.py:4639 app.py:4813 app.py:4843
-#: app.py:4879
+#: app.py:310 app.py:2434 app.py:2876 app.py:3137 app.py:3277 app.py:3693
+#: app.py:3768 app.py:3913 app.py:4034 app.py:4382 app.py:4507 app.py:4555
+#: app.py:4598 app.py:4634 app.py:4691 app.py:4766 app.py:4940 app.py:4970
+#: app.py:5006
 msgid "Invalid CSRF token"
 msgstr "Jeton CSRF invalide"
 
-#: app.py:308 app.py:5200
+#: app.py:313 app.py:5368
 msgid "Bad request"
 msgstr "Mauvaise requête"
 
-#: app.py:370 app.py:406
+#: app.py:375 app.py:411
 msgid "Your session has expired. Please log in again."
 msgstr "Votre session a expiré. Veuillez vous reconnecter."
 
-#: app.py:598
+#: app.py:606
 msgid "Invalid bounding box dimensions"
 msgstr "Dimensions de la boîte englobante invalides"
 
-#: app.py:607
+#: app.py:615
 msgid "Bounding box out of allowed range"
 msgstr "La boîte englobante est hors de la plage autorisée"
 
-#: app.py:620 app.py:2761 app.py:3402
+#: app.py:628 app.py:2884 app.py:3525
 msgid "Missing required fields"
 msgstr "Champs obligatoires manquants"
 
-#: app.py:624 app.py:2767 app.py:3409
+#: app.py:632 app.py:2890 app.py:3532
 msgid "Invalid field values"
 msgstr "Valeurs de champ invalides"
 
-#: app.py:645
+#: app.py:653
 msgid "Too many face IDs in dismiss list"
 msgstr "Trop d'identifiants de visage dans la liste de rejet"
 
-#: app.py:674
+#: app.py:682
 msgid "This image could not be read by the face detection service."
 msgstr "Cette image n'a pas pu être lue par le service de détection de visages."
 
-#: app.py:677
+#: app.py:685
 msgid "Face detection service is unavailable. Please try again in a moment."
 msgstr ""
-"Le service de détection de visages est indisponible. Veuillez réessayer "
-"dans un instant."
+"Le service de détection de visages est indisponible. Veuillez réessayer dans"
+" un instant."
 
-#: app.py:680
+#: app.py:688
 msgid ""
 "Could not compute face encoding for the selected region. Try drawing a "
 "slightly larger box."
@@ -70,380 +70,372 @@ msgstr ""
 "Impossible de calculer l'encodage du visage pour la région sélectionnée. "
 "Essayez de dessiner une boîte légèrement plus grande."
 
-#: app.py:689
+#: app.py:697
 #, python-format
 msgid ""
-"This face was already classified by %(user)s. Only they can change their "
-"own classification."
+"This face was already classified by %(user)s. Only they can change their own"
+" classification."
 msgstr ""
-"Ce visage a déjà été classé par %(user)s. Seule cette personne peut "
-"modifier sa propre classification."
+"Ce visage a déjà été classé par %(user)s. Seule cette personne peut modifier"
+" sa propre classification."
 
-#: app.py:693
+#: app.py:701
 msgid "This face has already been classified by another contributor."
 msgstr "Ce visage a déjà été examiné par un autre utilisateur"
 
-#: app.py:814 app.py:5242
+#: app.py:822 app.py:5410
 msgid "The service is temporarily unavailable. Please try again in a moment."
 msgstr ""
 "Le service est temporairement indisponible. Veuillez réessayer dans un "
 "instant."
 
-#: app.py:826
+#: app.py:834
 msgid "Please log in to continue."
 msgstr "Veuillez vous connecter pour continuer."
 
-#: app.py:903
+#: app.py:911
 msgid "Could not reach the Wikimedia login service. Please try again in a moment."
 msgstr ""
 "Impossible de joindre le service de connexion de Wikimedia. Veuillez "
 "réessayer dans un instant."
 
-#: app.py:905
+#: app.py:913
 msgid ""
-"Your Wikimedia authorization has expired or was revoked. Please re-"
-"authorize to continue."
+"Your Wikimedia authorization has expired or was revoked. Please re-authorize"
+" to continue."
 msgstr ""
-"Votre autorisation Wikimedia a expiré ou a été révoquée. Veuillez "
-"autoriser à nouveau pour continuer."
+"Votre autorisation Wikimedia a expiré ou a été révoquée. Veuillez autoriser "
+"à nouveau pour continuer."
 
-#: app.py:1563
+#: app.py:1584
 msgid "Invalid OAuth state. Please try again."
 msgstr "État OAuth invalide. Veuillez réessayer."
 
-#: app.py:1582
+#: app.py:1603
 msgid "Authentication failed. Please try again."
 msgstr "L'authentification a échoué. Veuillez réessayer."
 
-#: app.py:1596
+#: app.py:1617
 msgid "Could not retrieve your profile. Please try again."
 msgstr "Impossible de récupérer votre profil. Veuillez réessayer."
 
-#: app.py:1603
+#: app.py:1624
 msgid "Invalid profile data received."
 msgstr "Données de profil invalides reçues."
 
-#: app.py:1647
+#: app.py:1668
 msgid "Database error. Please try again."
 msgstr "Erreur de base de données. Veuillez réessayer."
 
-#: app.py:1692
+#: app.py:1713
 msgid "You have been logged out."
 msgstr "Vous avez été déconnecté."
 
-#: app.py:1929
+#: app.py:2060
 msgid "Failed to load projects."
 msgstr "Échec du chargement des projets."
 
-#: app.py:2137
+#: app.py:2260
 msgid "Wikidata Q-ID must start with 'Q' (e.g., Q42)."
 msgstr "Le Q-ID Wikidata doit commencer par 'Q' (ex : Q42)."
 
-#: app.py:2139
+#: app.py:2262
 msgid "Commons category is required."
 msgstr "La catégorie Commons est requise."
 
-#: app.py:2145 app.py:4274
+#: app.py:2268 app.py:4401
 msgid "Distance threshold must be between 0.1 and 1.0."
 msgstr "Le seuil de distance doit être compris entre 0,1 et 1,0."
 
-#: app.py:2147 app.py:4276
+#: app.py:2270 app.py:4403
 msgid "Distance threshold must be a number."
 msgstr "Le seuil de distance doit être un nombre."
 
-#: app.py:2154 app.py:4282
+#: app.py:2277 app.py:4409
 msgid "Minimum confirmed must be at least 1."
 msgstr "Le nombre minimum de confirmations doit être d'au moins 1."
 
-#: app.py:2156 app.py:4284
+#: app.py:2279 app.py:4411
 msgid "Minimum confirmed must be a whole number."
 msgstr "Le nombre minimum de confirmations doit être un nombre entier."
 
-#: app.py:2163
+#: app.py:2286
 #, python-format
 msgid ""
 "The Wikidata entity %(qid)s is not an instance of human (Q5). Only human "
 "entities are supported."
 msgstr ""
-"L'entité Wikidata %(qid)s n'est pas une instance d'humain (Q5). Seules "
-"les entités humaines sont prises en charge."
+"L'entité Wikidata %(qid)s n'est pas une instance d'humain (Q5). Seules les "
+"entités humaines sont prises en charge."
 
-#: app.py:2169
+#: app.py:2292
 #, python-format
 msgid "The Commons category \"%(category)s\" does not exist."
 msgstr "La catégorie Commons \"%(category)s\" n'existe pas."
 
-#: app.py:2172
+#: app.py:2295
 #, python-format
 msgid "The Commons category \"%(category)s\" exists but contains no files."
-msgstr ""
-"La catégorie Commons \"%(category)s\" existe mais ne contient aucun "
-"fichier."
+msgstr "La catégorie Commons \"%(category)s\" existe mais ne contient aucun fichier."
 
-#: app.py:2217 app.py:4610
+#: app.py:2340 app.py:4737
 msgid "You are already a member of this project."
 msgstr "Vous êtes déjà membre de ce projet."
 
-#: app.py:2222
+#: app.py:2345
 #, python-format
 msgid ""
-"%(username)s already has a project for this Q-ID and category. You can "
-"ask them for an invite code to join, or create your own."
+"%(username)s already has a project for this Q-ID and category. You can ask "
+"them for an invite code to join, or create your own."
 msgstr ""
-"%(username)s a déjà un projet pour ce Q-ID et cette catégorie. Vous "
-"pouvez lui demander un code d'invitation pour le rejoindre, ou créer le "
-"vôtre."
+"%(username)s a déjà un projet pour ce Q-ID et cette catégorie. Vous pouvez "
+"lui demander un code d'invitation pour le rejoindre, ou créer le vôtre."
 
-#: app.py:2272
+#: app.py:2395
 msgid "Project created successfully!"
 msgstr "Projet créé avec succès !"
 
-#: app.py:2286 app.py:2298
+#: app.py:2409 app.py:2421
 msgid "Failed to create project. Please try again."
 msgstr "Échec de la création du projet. Veuillez réessayer."
 
-#: app.py:2291
+#: app.py:2414
 msgid ""
 "A previously deleted project with this Q-ID and category is still being "
 "cleaned up. Please try again in a minute."
 msgstr ""
-"Un projet précédemment supprimé avec ce Q-ID et cette catégorie est "
-"encore en cours de nettoyage. Veuillez réessayer dans une minute."
+"Un projet précédemment supprimé avec ce Q-ID et cette catégorie est encore "
+"en cours de nettoyage. Veuillez réessayer dans une minute."
 
-#: app.py:2320
+#: app.py:2443
 msgid "A project with this Q-ID and category already exists."
 msgstr "Un projet avec ce Q-ID et cette catégorie existe déjà."
 
-#: app.py:2736 app.py:3434 app.py:3669 app.py:3772
+#: app.py:2859 app.py:3557 app.py:3792 app.py:3895
 msgid "Face not found or access denied"
 msgstr "Visage non trouvé ou accès refusé"
 
-#: app.py:2773 app.py:3037 app.py:3167
+#: app.py:2896 app.py:3160 app.py:3290
 msgid "Image not found or access denied"
 msgstr "Image non trouvée ou accès refusé"
 
-#: app.py:2775 app.py:2892 app.py:3039 app.py:3046 app.py:3169 app.py:3432
-#: app.py:3451 app.py:3671 app.py:3798 app.py:3819 app.py:3848 app.py:3867
-#: app.py:3889 app.py:3918 app.py:3930 app.py:3953 app.py:4008 app.py:4102
-#: app.py:4176
+#: app.py:2898 app.py:3015 app.py:3162 app.py:3169 app.py:3292 app.py:3555
+#: app.py:3574 app.py:3794 app.py:3921 app.py:3942 app.py:3971 app.py:3990
+#: app.py:4012 app.py:4041 app.py:4053 app.py:4076 app.py:4131 app.py:4225
+#: app.py:4299
 msgid "Database error"
 msgstr "Erreur de base de données"
 
-#: app.py:2849
+#: app.py:2972
 msgid "Invalid face ID"
 msgstr "ID de visage invalide"
 
-#: app.py:2871
+#: app.py:2994
 msgid "Failed to save classification"
 msgstr "Échec de l'enregistrement de la classification"
 
-#: app.py:2890
+#: app.py:3013
 msgid "Project not found"
 msgstr "Projet non trouvé"
 
-#: app.py:2968
-msgid ""
-"Failed to remove SDC claim from Commons. The classification was not "
-"undone."
+#: app.py:3091
+msgid "Failed to remove SDC claim from Commons. The classification was not undone."
 msgstr ""
-"Échec de la suppression de la déclaration SDC de Commons. La "
-"classification n'a pas été annulée."
+"Échec de la suppression de la déclaration SDC de Commons. La classification "
+"n'a pas été annulée."
 
-#: app.py:3018 app.py:3031
+#: app.py:3141 app.py:3154
 msgid "Nothing to undo"
 msgstr "Rien à annuler"
 
-#: app.py:3114
+#: app.py:3237
 msgid "Failed to undo classification"
 msgstr "Échec de l'annulation de la classification"
 
-#: app.py:3119 templates/project_detail.html:909
+#: app.py:3242 templates/project_detail.html:916
 msgid "SDC claim was removed."
 msgstr "L'allégation SDC a été supprimée."
 
-#: app.py:3121 templates/project_detail.html:910
+#: app.py:3244 templates/project_detail.html:917
 msgid "SDC claim removal queued."
 msgstr "Suppression de l'allégation SDC mise en file d'attente."
 
-#: app.py:3172 app.py:3675
+#: app.py:3295 app.py:3798
 msgid "Image has not finished processing yet"
 msgstr "L'image n'a pas encore fini d'être traitée"
 
-#: app.py:3179 app.py:3250 app.py:3696 app.py:3766
+#: app.py:3302 app.py:3373 app.py:3819 app.py:3889
 msgid "Failed to download image from Commons"
 msgstr "Échec du téléchargement de l'image depuis Commons"
 
-#: app.py:3253 app.py:3776
+#: app.py:3376 app.py:3899
 msgid "Failed to save face"
 msgstr "Échec de l'enregistrement du visage"
 
-#: app.py:3256 app.py:3779
+#: app.py:3379 app.py:3902
 msgid "Failed to process face region"
 msgstr "Échec du traitement de la région du visage"
 
-#: app.py:3462
+#: app.py:3585
 msgid "Failed to remove SDC claim from Commons. The face was not reclassified."
 msgstr ""
-"Impossible de supprimer la déclaration SDC de Commons. Le visage n'a pas "
-"été reclassé."
+"Impossible de supprimer la déclaration SDC de Commons. Le visage n'a pas été"
+" reclassé."
 
-#: app.py:3616
+#: app.py:3739
 msgid "Failed to save reclassification"
 msgstr "Échec de l'enregistrement de la reclassification"
 
-#: app.py:3796 app.py:3865 app.py:3916 app.py:3951 app.py:4174
+#: app.py:3919 app.py:3988 app.py:4039 app.py:4074 app.py:4297
 msgid "Project not found or access denied"
 msgstr "Projet non trouvé ou accès refusé"
 
-#: app.py:3959
+#: app.py:4082
 msgid "Invalid pagination parameters"
 msgstr "Paramètres de pagination invalides"
 
-#: app.py:4269
+#: app.py:4396
 msgid "Label must be 255 characters or fewer."
 msgstr "Le libellé doit contenir 255 caractères maximum."
 
-#: app.py:4288
+#: app.py:4415
 msgid "Invalid status."
 msgstr "Statut invalide."
 
-#: app.py:4294
+#: app.py:4421
 msgid "Invalid metadata pre-filter mode."
 msgstr "Mode de préfiltrage des métadonnées non valide."
 
-#: app.py:4330
+#: app.py:4457
 msgid "Settings updated."
 msgstr "Paramètres mis à jour."
 
-#: app.py:4349 app.py:4755
+#: app.py:4476 app.py:4882
 #, python-format
 msgid ""
 "Warning: You currently have %(confirmed)d/%(min)d human-confirmed target "
 "faces. Autonomous inference will not run until this threshold is met."
 msgstr ""
 "Attention\\u00a0: Vous avez actuellement %(confirmed)d/%(min)d visages "
-"cibles confirmés par un humain. L'inférence autonome ne s'exécutera pas "
-"tant que ce seuil ne sera pas atteint."
+"cibles confirmés par un humain. L'inférence autonome ne s'exécutera pas tant"
+" que ce seuil ne sera pas atteint."
 
-#: app.py:4359 app.py:4765
+#: app.py:4486 app.py:4892
 #, python-format
 msgid ""
-"Tip: You have %(count)d bootstrapped matches from existing Commons "
-"depicts claims. Approve them in Model Results to count them as human-"
-"confirmed."
+"Tip: You have %(count)d bootstrapped matches from existing Commons depicts "
+"claims. Approve them in Model Results to count them as human-confirmed."
 msgstr ""
 "Astuce : Vous avez %(count)d correspondances bootstrap provenant de "
 "déclarations depicts existantes sur Commons. Approuvez-les dans les "
 "Résultats du Modèle pour les compter comme confirmées par un humain."
 
-#: app.py:4371
+#: app.py:4498
 msgid "Failed to update settings."
 msgstr "Échec de la mise à jour des paramètres."
 
-#: app.py:4392 app.py:4440
+#: app.py:4519 app.py:4567
 msgid "No member specified."
 msgstr "Aucun membre spécifié."
 
-#: app.py:4398 app.py:4446
+#: app.py:4525 app.py:4573
 msgid "Invalid member."
 msgstr "Membre invalide."
 
-#: app.py:4403
+#: app.py:4530
 msgid "You cannot remove yourself from your own project."
 msgstr "Vous ne pouvez pas vous retirer de votre propre projet."
 
-#: app.py:4413
+#: app.py:4540
 msgid "Member removed and banned from rejoining."
 msgstr "Membre supprimé et banni définitivement."
 
-#: app.py:4415 app.py:4458
+#: app.py:4542 app.py:4585
 msgid "Member not found."
 msgstr "Membre introuvable."
 
-#: app.py:4418
+#: app.py:4545
 msgid "Failed to remove member."
 msgstr "Échec du retrait du membre."
 
-#: app.py:4456
+#: app.py:4583
 msgid "Member unbanned."
 msgstr "Membre réadmis."
 
-#: app.py:4461
+#: app.py:4588
 msgid "Failed to unban member."
 msgstr "Échec de la réadmission du membre."
 
-#: app.py:4482
+#: app.py:4609
 msgid "You cannot leave a project you own. Delete it instead."
-msgstr ""
-"Vous ne pouvez pas quitter un projet que vous possédez. Supprimez-le "
-"plutôt."
+msgstr "Vous ne pouvez pas quitter un projet que vous possédez. Supprimez-le plutôt."
 
-#: app.py:4492
+#: app.py:4619
 msgid "You have left the project."
 msgstr "Vous avez quitté le projet."
 
-#: app.py:4494
+#: app.py:4621
 msgid "You are not a member of this project."
 msgstr "Vous n'êtes pas membre de ce projet."
 
-#: app.py:4497
+#: app.py:4624
 msgid "Failed to leave the project."
 msgstr "Échec de la sortie du projet."
 
-#: app.py:4529
+#: app.py:4656
 msgid "Invite code generated."
 msgstr "Code d'invitation généré."
 
-#: app.py:4541
+#: app.py:4668
 msgid "Failed to generate invite code."
 msgstr "Échec de la génération du code d'invitation."
 
-#: app.py:4550
+#: app.py:4677
 msgid "Invite code revoked."
 msgstr "Code d'invitation révoqué."
 
-#: app.py:4553
+#: app.py:4680
 msgid "Failed to revoke invite code."
 msgstr "Échec de la révocation du code d'invitation."
 
-#: app.py:4555
+#: app.py:4682
 msgid "Invalid action."
 msgstr "Action invalide."
 
-#: app.py:4568
+#: app.py:4695
 msgid "Please enter an invite code."
 msgstr "Veuillez saisir un code d'invitation."
 
-#: app.py:4583 app.py:4603
+#: app.py:4710 app.py:4730
 msgid "Something went wrong. Please try again."
 msgstr "Quelque chose s'est mal passé. Veuillez réessayer."
 
-#: app.py:4587
+#: app.py:4714
 msgid "Invalid invite code."
 msgstr "Code d'invitation invalide."
 
-#: app.py:4593
+#: app.py:4720
 msgid "You are the owner of this project."
 msgstr "Vous êtes le propriétaire de ce projet."
 
-#: app.py:4608
+#: app.py:4735
 msgid "You have been banned from this project."
 msgstr "Vous avez été banni de ce projet."
 
-#: app.py:4621
+#: app.py:4748
 #, python-format
 msgid "Joined %(username)s's project \"%(label)s\" successfully!"
 msgstr "Vous avez rejoint le projet « %(label)s » de %(username)s !"
 
-#: app.py:4630
+#: app.py:4757
 msgid "Failed to join project."
 msgstr "Échec de l'adhésion au projet."
 
-#: app.py:4734
+#: app.py:4861
 msgid "Failed to re-run inference."
 msgstr "Échec de la relance de l'inférence."
 
-#: app.py:4742 templates/project_settings.html:286
+#: app.py:4869 templates/project_settings.html:286
 msgid ""
 "This project is paused. Set it to Active or Completed before re-running "
 "inference."
@@ -451,85 +443,85 @@ msgstr ""
 "Ce projet est en pause. Passez-le à Actif ou Terminé avant de relancer "
 "l'inférence."
 
-#: app.py:4748 templates/project_settings.html:288
+#: app.py:4875 templates/project_settings.html:288
 msgid ""
-"A Commons edit run is in progress. Wait for it to finish (or stop it) "
-"before re-running inference."
+"A Commons edit run is in progress. Wait for it to finish (or stop it) before"
+" re-running inference."
 msgstr ""
-"Une modification de Commons est en cours. Attendez qu'elle se termine (ou"
-" arrêtez-la) avant de relancer l'inférence."
+"Une modification de Commons est en cours. Attendez qu'elle se termine (ou "
+"arrêtez-la) avant de relancer l'inférence."
 
-#: app.py:4771
+#: app.py:4898
 msgid "No faces were reset."
 msgstr "Aucun visage n'a été réinitialisé."
 
-#: app.py:4778
+#: app.py:4905
 #, python-format
 msgid ""
-"Reset %(num)d model-classified faces. The worker will re-classify them on"
-" the next cycle."
+"Reset %(num)d model-classified faces. The worker will re-classify them on "
+"the next cycle."
 msgstr ""
-"%(num)d visages classifiés par le modèle ont été réinitialisés. Le worker"
-" les reclassifiera au prochain cycle."
+"%(num)d visages classifiés par le modèle ont été réinitialisés. Le worker "
+"les reclassifiera au prochain cycle."
 
-#: app.py:4784
+#: app.py:4911
 msgid "No model-classified faces to reset."
 msgstr "Aucun visage classifié par le modèle à réinitialiser."
 
-#: app.py:4792
+#: app.py:4919
 #, python-format
 msgid ""
-"You have %(confirmed)d/%(min)d human-confirmed target faces — inference "
-"will run on the next worker cycle."
+"You have %(confirmed)d/%(min)d human-confirmed target faces — inference will"
+" run on the next worker cycle."
 msgstr ""
 "Vous avez %(confirmed)d/%(min)d visages cibles confirmés par un humain — "
 "l'inférence s'exécutera au prochain cycle du worker."
 
-#: app.py:4822
+#: app.py:4949
 msgid "Project deleted."
 msgstr "Projet supprimé."
 
-#: app.py:4824
+#: app.py:4951
 msgid "Project not found."
 msgstr "Projet non trouvé."
 
-#: app.py:4827
+#: app.py:4954
 msgid "Failed to delete project."
 msgstr "Échec de la suppression du projet."
 
-#: app.py:4852
+#: app.py:4979
 msgid "Settings saved."
 msgstr "Paramètres enregistrés."
 
-#: app.py:4855
+#: app.py:4982
 msgid "Failed to save settings."
 msgstr "Échec de l'enregistrement des paramètres."
 
-#: app.py:4888
+#: app.py:5015
 msgid "Could not log you out on all devices. Please try again."
 msgstr "Impossible de vous déconnecter de tous les appareils. Veuillez réessayer."
 
-#: app.py:4891
+#: app.py:5018
 msgid "You have been logged out on all devices."
 msgstr "Vous avez été déconnecté de tous les appareils."
 
-#: app.py:4968
+#: app.py:5124
 msgid "Failed to load leaderboard."
 msgstr "Échec du chargement du classement."
 
-#: app.py:5207
+#: app.py:5375
 msgid "Forbidden"
 msgstr "Interdit"
 
-#: app.py:5216
+#: app.py:5384
 msgid "Page not found"
 msgstr "Page non trouvée"
 
-#: app.py:5222
+#: app.py:5390
 msgid "Rate limit exceeded. Please try again later."
 msgstr "Limite de débit dépassée. Veuillez réessayer plus tard."
 
-#: app.py:5254
+#: app.py:5422
 msgid "Internal server error"
 msgstr "Erreur interne du serveur"
 
@@ -543,8 +535,8 @@ msgstr "Masquer du classement"
 
 #: templates/account_settings.html:81
 msgid ""
-"Your contributions will still count, but your name will not appear on the"
-" public leaderboard."
+"Your contributions will still count, but your name will not appear on the "
+"public leaderboard."
 msgstr ""
 "Vos contributions seront toujours comptabilisées, mais votre nom "
 "n'apparaîtra pas dans le classement public."
@@ -559,11 +551,11 @@ msgstr "Sessions"
 
 #: templates/account_settings.html:104
 msgid ""
-"Log out on every browser and device where you are signed in, including "
-"this one."
+"Log out on every browser and device where you are signed in, including this "
+"one."
 msgstr ""
-"Déconnectez-vous de tous les navigateurs et appareils où vous êtes "
-"connecté, y compris celui-ci."
+"Déconnectez-vous de tous les navigateurs et appareils où vous êtes connecté,"
+" y compris celui-ci."
 
 #: templates/account_settings.html:105
 msgid "Log out on all devices?"
@@ -575,12 +567,12 @@ msgstr "Se déconnecter partout"
 
 #: templates/base.html:14
 msgid ""
-"Active learning facial recognition for Wikimedia Commons. Train a model "
-"to recognize people and add P180 depicts Structured Data automatically."
+"Active learning facial recognition for Wikimedia Commons. Train a model to "
+"recognize people and add P180 depicts Structured Data automatically."
 msgstr ""
 "Reconnaissance faciale par apprentissage actif pour Wikimedia Commons. "
-"Entraînez un modèle pour reconnaître des personnes et ajoutez P180 "
-"depicts dans les Structured Data automatiquement."
+"Entraînez un modèle pour reconnaître des personnes et ajoutez P180 depicts "
+"dans les Structured Data automatiquement."
 
 #: templates/base.html:573
 msgid "Skip to content"
@@ -595,12 +587,12 @@ msgid "Dashboard"
 msgstr "Tableau de bord"
 
 #: templates/base.html:593 templates/base.html:601 templates/leaderboard.html:3
-#: templates/leaderboard.html:154
+#: templates/leaderboard.html:117
 msgid "Leaderboard"
 msgstr "Classement"
 
-#: templates/base.html:594 templates/dashboard.html:432
-#: templates/project_detail.html:779 templates/project_settings.html:3
+#: templates/base.html:594 templates/project_detail.html:786
+#: templates/project_settings.html:3
 msgid "Settings"
 msgstr "Paramètres"
 
@@ -620,7 +612,7 @@ msgstr "Langue"
 msgid "Choosing a language loads this page in that language."
 msgstr "Le choix d'une langue recharge cette page dans cette langue."
 
-#: templates/base.html:728 templates/project_detail.html:858
+#: templates/base.html:728 templates/project_detail.html:865
 msgid "Re-authorize"
 msgstr "Autoriser à nouveau"
 
@@ -629,13 +621,13 @@ msgid ""
 "The background worker appears to be offline. Image processing and face "
 "detection are paused."
 msgstr ""
-"Le processus d'arrière-plan semble être hors ligne. Le traitement des "
-"images et la détection des visages sont en pause."
+"Le processus d'arrière-plan semble être hors ligne. Le traitement des images"
+" et la détection des visages sont en pause."
 
 #: templates/base.html:737 templates/base.html:743 templates/base.html:749
 #: templates/base.html:755 templates/base.html:824
-#: templates/project_detail.html:566 templates/project_detail.html:764
-#: templates/project_detail.html:877
+#: templates/project_detail.html:573 templates/project_detail.html:771
+#: templates/project_detail.html:884
 msgid "Close"
 msgstr "Fermer"
 
@@ -662,16 +654,15 @@ msgstr "Consentement aux cookies"
 #: templates/base.html:771
 msgid ""
 "This site uses two cookies. The session cookie is required: it keeps you "
-"logged in and protects forms. The language cookie remembers your language"
-" for a year, but only if you accept. Mascot and install-banner "
-"preferences are kept in local storage in your browser, not in a cookie."
+"logged in and protects forms. The language cookie remembers your language "
+"for a year, but only if you accept. Mascot and install-banner preferences "
+"are kept in local storage in your browser, not in a cookie."
 msgstr ""
-"Ce site utilise deux cookies. Le cookie de session est obligatoire : il "
-"vous garde connecté et protège les formulaires. Le cookie de langue "
-"mémorise votre langue pendant un an, mais seulement si vous acceptez. Les"
-" préférences de la mascotte et de la bannière d’installation sont "
-"conservées dans le stockage local de votre navigateur, pas dans un "
-"cookie."
+"Ce site utilise deux cookies. Le cookie de session est obligatoire : il vous"
+" garde connecté et protège les formulaires. Le cookie de langue mémorise "
+"votre langue pendant un an, mais seulement si vous acceptez. Les préférences"
+" de la mascotte et de la bannière d’installation sont conservées dans le "
+"stockage local de votre navigateur, pas dans un cookie."
 
 #: templates/base.html:773
 msgid "Accept"
@@ -687,24 +678,24 @@ msgstr "Installer"
 
 #: templates/base.html:1139
 msgid ""
-"Classify faces on the go! Tap Share, then \"Add to Home Screen\" to get "
-"the app."
+"Classify faces on the go! Tap Share, then \"Add to Home Screen\" to get the "
+"app."
 msgstr ""
 "Classez des visages en déplacement ! Appuyez sur Partager, puis \"Sur "
 "l'écran d'accueil\" pour obtenir l'app."
 
 #: templates/base.html:1153
 msgid ""
-"Classify faces faster! Add WikiVisage to your home screen for instant, "
-"full-screen access."
+"Classify faces faster! Add WikiVisage to your home screen for instant, full-"
+"screen access."
 msgstr ""
-"Classez des visages plus vite ! Ajoutez WikiVisage à votre écran "
-"d'accueil pour un accès instantané en plein écran."
+"Classez des visages plus vite ! Ajoutez WikiVisage à votre écran d'accueil "
+"pour un accès instantané en plein écran."
 
 #: templates/base.html:1166
 msgid ""
-"Classify faces on the go! Tap your browser menu and choose \"Install\" to"
-" get the app."
+"Classify faces on the go! Tap your browser menu and choose \"Install\" to "
+"get the app."
 msgstr ""
 "Classez des visages en déplacement ! Ouvrez le menu du navigateur et "
 "choisissez \"Installer\" pour obtenir l'app."
@@ -713,353 +704,357 @@ msgstr ""
 msgid "Dismiss"
 msgstr "Fermer"
 
-#: templates/classify.html:3 templates/dashboard.html:430
+#: templates/classify.html:3 templates/dashboard.html:199
 msgid "Classify"
 msgstr "Classer"
 
-#: templates/classify.html:440
+#: templates/classify.html:399
 msgid "All Classified!"
 msgstr "Tout est classé !"
 
-#: templates/classify.html:441
+#: templates/classify.html:400
 msgid ""
-"No more unclassified faces. However, the model rejected some faces you "
-"might want to review."
+"No more unclassified faces. However, the model rejected some faces you might"
+" want to review."
 msgstr ""
-"Plus de visages non classés. Cependant, le modèle a rejeté certains "
-"visages que vous pourriez vouloir examiner."
+"Plus de visages non classés. Cependant, le modèle a rejeté certains visages "
+"que vous pourriez vouloir examiner."
 
-#: templates/classify.html:443
+#: templates/classify.html:401
 #, python-format
 msgid "%(num)d image with model-rejected faces to review."
 msgid_plural "%(num)d images with model-rejected faces to review."
 msgstr[0] "%(num)d image avec des visages rejetés par le modèle à examiner."
 msgstr[1] "%(num)d images avec des visages rejetés par le modèle à examiner."
 
-#: templates/classify.html:447 templates/classify.html:466
+#: templates/classify.html:403
+msgid "All Caught Up!"
+msgstr "Tout est à jour !"
+
+#: templates/classify.html:404
+msgid "No more faces to classify for this project right now."
+msgstr "Plus de visages à classer pour ce projet pour le moment."
+
+#: templates/classify.html:408
+msgid "Review Model Rejections"
+msgstr "Examiner les rejets du modèle"
+
+#: templates/classify.html:410 templates/classify.html:427
+#: templates/project_settings.html:60
+msgid "Back to Project"
+msgstr "Retour au projet"
+
+#: templates/classify.html:415
 #, python-format
 msgid "%(num)d skipped image."
 msgid_plural "%(num)d skipped images."
 msgstr[0] "%(num)d image ignorée."
 msgstr[1] "%(num)d images ignorées."
 
-#: templates/classify.html:450 templates/classify.html:469
+#: templates/classify.html:415
 msgid "Show skipped"
 msgstr "Afficher les images ignorées"
 
-#: templates/classify.html:455
-msgid "Review Model Rejections"
-msgstr "Examiner les rejets du modèle"
+#: templates/classify.html:424
+#, python-format
+msgid "Reference portrait of %(name)s"
+msgstr "Portrait de référence de %(name)s"
 
-#: templates/classify.html:456 templates/classify.html:474
-#: templates/classify.html:480 templates/project_settings.html:60
-msgid "Back to Project"
-msgstr "Retour au projet"
+#: templates/classify.html:429
+msgid "Undo Last"
+msgstr "Annuler le dernier"
+
+#: templates/classify.html:433
+#, python-format
+msgid "%(num)d photo to review"
+msgid_plural "%(num)d photos to review"
+msgstr[0] "%(num)d photo à revoir"
+msgstr[1] "%(num)d photos à revoir"
+
+#: templates/classify.html:435
+#, python-format
+msgid "%(num)d photo left"
+msgid_plural "%(num)d photos left"
+msgstr[0] "%(num)d photo restante"
+msgstr[1] "%(num)d photos restantes"
+
+#: templates/classify.html:443
+#, python-format
+msgid "Is this %(name)s?"
+msgstr "Est-ce %(name)s ?"
+
+#: templates/classify.html:444
+msgid "The model said no. You decide."
+msgstr "Le modèle a dit non. À vous de décider."
+
+#: templates/classify.html:447
+msgid "Reference"
+msgstr "Référence"
+
+#: templates/classify.html:451
+msgid "In this photo"
+msgstr "Sur cette photo"
+
+#: templates/classify.html:458
+#, python-format
+msgid "Which one is %(name)s?"
+msgstr "Lequel de ces visages est %(name)s ?"
 
 #: templates/classify.html:461
-msgid "All Caught Up!"
-msgstr "Tout est à jour !"
+msgid "The model said none of them. You decide."
+msgstr "Le modèle a dit aucun. À vous de décider."
 
-#: templates/classify.html:462
-msgid "No more faces to classify for this project right now."
-msgstr "Plus de visages à classer pour ce projet pour le moment."
+#: templates/classify.html:461
+msgid "Pick the matching face, in the photo or among the close-ups."
+msgstr "Choisissez le visage qui correspond, sur la photo ou parmi les gros plans."
 
-#: templates/classify.html:483
-#, python-format
-msgid "%(num)d review"
-msgid_plural "%(num)d reviews"
-msgstr[0] "%(num)d examen"
-msgstr[1] "%(num)d examens"
+#: templates/classify.html:468
+msgid "Image to classify"
+msgstr "Image à classifier"
+
+#: templates/classify.html:485 templates/classify.html:535
+msgid "Hide numbers"
+msgstr "Masquer les numéros"
 
 #: templates/classify.html:487
-#, python-format
-msgid "%(num)d remaining"
-msgid_plural "%(num)d remaining"
-msgstr[0] "%(num)d restant"
-msgstr[1] "%(num)d restants"
-
-#: templates/classify.html:496
-msgid "Model Review"
-msgstr "Examen du modèle"
-
-#: templates/classify.html:497
-msgid ""
-"The model classified these faces as not matching. Confirm or correct "
-"below."
-msgstr ""
-"Le modèle a classé ces visages comme ne correspondant pas. Confirmez ou "
-"corrigez ci-dessous."
-
-#: templates/classify.html:503
-msgid "Click on the face if it actually is"
-msgstr "Cliquez sur le visage s'il s'agit bien de"
-
-#: templates/classify.html:503
-msgid ", or press \"None\" to confirm the model's rejection."
-msgstr ", ou appuyez sur \"Aucun\" pour confirmer le rejet du modèle."
-
-#: templates/classify.html:505
-msgid "Click on the face of"
-msgstr "Cliquez sur le visage de"
-
-#: templates/classify.html:505
-msgid ", or press \"None\" if they are not in this photo."
-msgstr ", ou appuyez sur \"Aucun\" s'il n'est pas sur cette photo."
-
-#: templates/classify.html:508
-msgid "The model says this is not"
-msgstr "Le modèle dit que ce n'est pas"
-
-#: templates/classify.html:508
-msgid ". Is that correct?"
-msgstr ". Est-ce correct ?"
-
-#: templates/classify.html:512
 msgid "Draw a box around a missed face"
 msgstr "Dessiner un cadre autour d'un visage manqué"
 
-#: templates/classify.html:512 templates/classify.html:592
+#: templates/classify.html:487 templates/classify.html:532
 msgid "+ Add Missing Face"
 msgstr "+ Ajouter un visage manquant"
 
-#: templates/classify.html:514
-msgid "Show or hide the face labels"
-msgstr "Afficher ou masquer les étiquettes des visages"
+#: templates/classify.html:494
+#, python-format
+msgid "Face %(num)d"
+msgstr "Visage %(num)d"
 
-#: templates/classify.html:514 templates/classify.html:593
-msgid "Hide labels"
-msgstr "Masquer les étiquettes"
+#: templates/classify.html:506
+msgid "Yes"
+msgstr "Oui"
 
-#: templates/classify.html:516
+#: templates/classify.html:510
+msgid "No"
+msgstr "Non"
+
+#: templates/classify.html:510
+msgid "None of These"
+msgstr "Aucun de ceux-là"
+
+#: templates/classify.html:511
+msgid "Not sure, skip"
+msgstr "Pas sûr, passer"
+
+#: templates/classify.html:517 templates/classify.html:524
+#: templates/project_detail.html:900
+msgid "Saving..."
+msgstr "Enregistrement..."
+
+#: templates/classify.html:525
+msgid "Undoing..."
+msgstr "Annulation..."
+
+#: templates/classify.html:526
+msgid "Failed to undo. Please try again."
+msgstr "Échec de l'annulation. Veuillez réessayer."
+
+#: templates/classify.html:527
+msgid "Detecting face..."
+msgstr "Détection du visage..."
+
+#: templates/classify.html:528
+msgid "An error occurred while saving. Please try again."
+msgstr "Une erreur s'est produite lors de l'enregistrement. Veuillez réessayer."
+
+#: templates/classify.html:529
+msgid "Failed to add manual face. Please try again."
+msgstr "Échec de l'ajout manuel du visage. Veuillez réessayer."
+
+#: templates/classify.html:530
+msgid "The image could not be loaded. Please reload the page."
+msgstr "L'image n'a pas pu être chargée. Veuillez recharger la page."
+
+#: templates/classify.html:531
+msgid "Cancel Drawing"
+msgstr "Annuler le dessin"
+
+#: templates/classify.html:533
 msgid "Click and drag on the image to draw a face box. Press Esc to cancel."
 msgstr ""
 "Cliquez et faites glisser sur l'image pour dessiner un cadre de visage. "
 "Appuyez sur Échap pour annuler."
 
-#: templates/classify.html:522
-msgid "Image to classify"
-msgstr "Image à classifier"
+#: templates/classify.html:534
+msgid "Drag a finger across the face to draw a box around it."
+msgstr "Faites glisser un doigt sur le visage pour tracer un cadre autour."
 
-#: templates/classify.html:529 templates/classify.html:531
-#: templates/classify.html:561
-#, python-format
-msgid "Face %(num)d"
-msgstr "Visage %(num)d"
+#: templates/classify.html:536
+msgid "Show numbers"
+msgstr "Afficher les numéros"
 
-#: templates/classify.html:541 templates/classify.html:544
-#: templates/classify.html:550
-msgid "Yes"
-msgstr "Oui"
-
-#: templates/classify.html:541
-msgid "Override Model"
-msgstr "Passer outre le modèle"
-
-#: templates/classify.html:542 templates/classify.html:545
-#: templates/classify.html:551
-msgid "No"
-msgstr "Non"
-
-#: templates/classify.html:542
-msgid "Confirm Rejection"
-msgstr "Confirmer le rejet"
-
-#: templates/classify.html:544
-msgid "Target"
-msgstr "Cible"
-
-#: templates/classify.html:545 templates/project_detail.html:651
-msgid "Not Target"
-msgstr "Pas la cible"
-
-#: templates/classify.html:547 templates/classify.html:552
-#: templates/classify.html:558 templates/classify.html:564
-msgid "Skip"
-msgstr "Ignorer"
-
-#: templates/classify.html:553 templates/classify.html:565
-msgid "Undo"
-msgstr "Annuler"
-
-#: templates/classify.html:557
-msgid "None of These"
-msgstr "Aucun de ceux-là"
-
-#: templates/classify.html:562
-msgid "Labels"
-msgstr "Étiquettes"
-
-#: templates/classify.html:563
-msgid "None"
-msgstr "Aucun"
-
-#: templates/classify.html:571
-msgid "Undo Last"
-msgstr "Annuler le dernier"
-
-#: templates/classify.html:577 templates/classify.html:584
-#: templates/project_detail.html:893
-msgid "Saving..."
-msgstr "Enregistrement..."
-
-#: templates/classify.html:585
-msgid "Undoing..."
-msgstr "Annulation..."
-
-#: templates/classify.html:586
-msgid "Failed to undo. Please try again."
-msgstr "Échec de l'annulation. Veuillez réessayer."
-
-#: templates/classify.html:587
-msgid "Detecting face..."
-msgstr "Détection du visage..."
-
-#: templates/classify.html:588
-msgid "An error occurred while saving. Please try again."
-msgstr "Une erreur s'est produite lors de l'enregistrement. Veuillez réessayer."
-
-#: templates/classify.html:589
-msgid "Failed to add manual face. Please try again."
-msgstr "Échec de l'ajout manuel du visage. Veuillez réessayer."
-
-#: templates/classify.html:590
-msgid "The image could not be loaded. Please reload the page."
-msgstr "L'image n'a pas pu être chargée. Veuillez recharger la page."
-
-#: templates/classify.html:591
-msgid "Cancel Drawing"
-msgstr "Annuler le dessin"
-
-#: templates/classify.html:594
-msgid "Show labels"
-msgstr "Afficher les étiquettes"
-
-#: templates/classify.html:595
+#: templates/classify.html:537
 #, python-brace-format
 msgid "Error: {message}"
 msgstr "Erreur : {message}"
 
-#: templates/classify.html:596
+#: templates/classify.html:538
 msgid "Unknown error"
 msgstr "Erreur inconnue"
 
-#: templates/dashboard.html:293
+#: templates/dashboard.html:166
 #, python-format
 msgid "Welcome, %(username)s"
 msgstr "Bienvenue, %(username)s"
 
-#: templates/dashboard.html:296 templates/project_new.html:3
+#: templates/dashboard.html:168 templates/project_new.html:3
 msgid "New Project"
 msgstr "Nouveau projet"
 
-#: templates/dashboard.html:301
-msgid "Join project"
-msgstr "Rejoindre un projet"
+#: templates/dashboard.html:170 templates/dashboard.html:171
+msgid "Join with a code"
+msgstr "Rejoindre avec un code"
 
-#: templates/dashboard.html:315
+#: templates/dashboard.html:179
 msgid "Enter invite code"
 msgstr "Saisir un code d'invitation"
 
-#: templates/dashboard.html:316
+#: templates/dashboard.html:184
 msgid "Join"
 msgstr "Rejoindre"
 
-#: templates/dashboard.html:386
-msgid "Category:"
-msgstr "Catégorie :"
+#: templates/dashboard.html:195
+msgid "Up next"
+msgstr "À suivre"
 
-#: templates/dashboard.html:389 templates/project_detail.html:555
-msgid "Active"
-msgstr "Actif"
-
-#: templates/dashboard.html:389 templates/project_detail.html:555
-msgid "Paused"
-msgstr "En pause"
-
-#: templates/dashboard.html:389 templates/project_detail.html:555
-#: templates/project_settings.html:89
-msgid "Completed"
-msgstr "Terminé"
-
-#: templates/dashboard.html:393 templates/project_detail.html:545
+#: templates/dashboard.html:197 templates/dashboard.html:234
 #, python-format
-msgid "%(num)d collaborator"
-msgid_plural "%(num)d collaborators"
-msgstr[0] "%(num)d collaborateur"
-msgstr[1] "%(num)d collaborateurs"
+msgid "%(num)d photo to classify"
+msgid_plural "%(num)d photos to classify"
+msgstr[0] "%(num)d photo à classer"
+msgstr[1] "%(num)d photos à classer"
 
-#: templates/dashboard.html:399
-msgid "No images"
-msgstr "Aucune image"
+#: templates/dashboard.html:200 templates/dashboard.html:207
+msgid "Open project"
+msgstr "Ouvrir le projet"
 
-#: templates/dashboard.html:404 templates/project_detail.html:586
-#: templates/project_detail.html:2421
+#: templates/dashboard.html:202
+#, python-format
+msgid "%(percent)s%% of the faces are classified. The portrait fills in as you go."
+msgstr ""
+"%(percent)s%% des visages sont classés. Le portrait se complète au fur et à "
+"mesure."
+
+#: templates/dashboard.html:204 templates/dashboard.html:236
+#, python-format
+msgid "%(num)d photo to double-check"
+msgid_plural "%(num)d photos to double-check"
+msgstr[0] "%(num)d photo à revérifier"
+msgstr[1] "%(num)d photos à revérifier"
+
+#: templates/dashboard.html:206
+msgid "Double-check"
+msgstr "Revérifier"
+
+#: templates/dashboard.html:209
+msgid "The model found no match in these. See if it missed one."
+msgstr ""
+"Le modèle n'a trouvé aucune correspondance sur celles-ci. Voyez s'il en a "
+"manqué une."
+
+#: templates/dashboard.html:211 templates/dashboard.html:238
+#, python-format
+msgid "%(num)d edit ready for Commons"
+msgid_plural "%(num)d edits ready for Commons"
+msgstr[0] "%(num)d modification prête pour Commons"
+msgstr[1] "%(num)d modifications prêtes pour Commons"
+
+#: templates/dashboard.html:213
+msgid "Check and send"
+msgstr "Vérifier et envoyer"
+
+#: templates/dashboard.html:220
+msgid "Nothing needs you right now"
+msgstr "Rien ne vous attend pour le moment"
+
+#: templates/dashboard.html:221
+msgid "When there are new faces to classify, they show up here."
+msgstr "Dès qu'il y a de nouveaux visages à classer, ils apparaissent ici."
+
+#: templates/dashboard.html:227
+msgid "Your other projects"
+msgstr "Vos autres projets"
+
+#: templates/dashboard.html:227
+msgid "Your projects"
+msgstr "Vos projets"
+
+#: templates/dashboard.html:241
+msgid "Sending edits to Commons"
+msgstr "Envoi des modifications à Commons"
+
+#: templates/dashboard.html:242
+msgid "Status unavailable right now"
+msgstr "État indisponible pour le moment"
+
+#: templates/dashboard.html:243 templates/project_detail.html:593
+#: templates/project_detail.html:2444
 msgid "Reading category"
 msgstr "Lecture de la catégorie"
 
-#: templates/dashboard.html:404 templates/project_detail.html:586
-#: templates/project_detail.html:2420
-msgid "Waiting for worker"
-msgstr "En attente du processus"
+#: templates/dashboard.html:244
+msgid "Waiting to start"
+msgstr "En attente de démarrage"
 
-#: templates/dashboard.html:410 templates/project_detail.html:591
-#: templates/project_detail.html:2417
-msgid "Complete"
+#: templates/dashboard.html:245
+#, python-format
+msgid "Looking for faces, %(done)d of %(total)d photos"
+msgstr "Recherche de visages, %(done)d photos sur %(total)d"
+
+#: templates/dashboard.html:246 templates/project_detail.html:562
+msgid "Paused"
+msgstr "En pause"
+
+#: templates/dashboard.html:247
+msgid "No images"
+msgstr "Aucune image"
+
+#: templates/dashboard.html:248
+msgid "No faces found"
+msgstr "Aucun visage trouvé"
+
+#: templates/dashboard.html:249
+msgid "All done"
 msgstr "Terminé"
 
-#: templates/dashboard.html:410
-#, python-format
-msgid "%(num)d image processed"
-msgid_plural "%(num)d images processed"
-msgstr[0] "%(num)d image traitée"
-msgstr[1] "%(num)d images traitées"
-
-#: templates/dashboard.html:416
-#, python-format
-msgid "%(done)d / %(total)d processed"
-msgstr "%(done)d / %(total)d traitées"
-
-#: templates/dashboard.html:421
-msgid "Faces confirmed:"
-msgstr "Visages confirmés :"
-
-#: templates/dashboard.html:425
-msgid "No faces classified yet"
-msgstr "Aucun visage classé pour le moment"
-
-#: templates/dashboard.html:434
-msgid "Leave this project?"
-msgstr "Quitter ce projet ?"
-
-#: templates/dashboard.html:436 templates/project_detail.html:783
-msgid "Leave Project"
-msgstr "Quitter le projet"
-
-#: templates/dashboard.html:447
+#: templates/dashboard.html:260
 msgid "Pages"
 msgstr "Pages"
 
-#: templates/dashboard.html:449 templates/dashboard.html:451
-#: templates/project_detail.html:1597
+#: templates/dashboard.html:262 templates/dashboard.html:264
+#: templates/project_detail.html:1620
 msgid "Prev"
 msgstr "Précédent"
 
-#: templates/dashboard.html:467 templates/dashboard.html:469
-#: templates/project_detail.html:1598
+#: templates/dashboard.html:280 templates/dashboard.html:282
+#: templates/project_detail.html:1621
 msgid "Next"
 msgstr "Suivant"
 
-#: templates/dashboard.html:476
-msgid "No Projects Yet"
-msgstr "Aucun projet pour le moment"
+#: templates/dashboard.html:291
+msgid "Who do you want to find?"
+msgstr "Qui voulez-vous trouver ?"
 
-#: templates/dashboard.html:477
-msgid "Create your first project to start classifying faces."
-msgstr "Créez votre premier projet pour commencer à classer les visages."
+#: templates/dashboard.html:292
+msgid ""
+"Choose a person and a Commons category with photos. WikiVisage finds the "
+"faces, and you say which ones are right."
+msgstr ""
+"Choisissez une personne et une catégorie Commons contenant des photos. "
+"WikiVisage trouve les visages, et vous dites lesquels sont les bons."
 
-#: templates/dashboard.html:478 templates/project_new.html:7
-msgid "Create New Project"
-msgstr "Créer un nouveau projet"
+#: templates/dashboard.html:293
+msgid "Choose a person"
+msgstr "Choisir une personne"
 
 #: templates/error.html:3
 msgid "Error"
@@ -1075,11 +1070,11 @@ msgstr "ERR_TARGET_ESCAPED_CLASSIFICATION"
 
 #: templates/error.html:191
 msgid ""
-"The page you are looking for has eluded our detection algorithms. It "
-"might have been deleted, moved, or never existed."
+"The page you are looking for has eluded our detection algorithms. It might "
+"have been deleted, moved, or never existed."
 msgstr ""
-"La page que vous recherchez a échappé à nos algorithmes de détection. "
-"Elle a peut-être été supprimée, déplacée, ou n'a jamais existé."
+"La page que vous recherchez a échappé à nos algorithmes de détection. Elle a"
+" peut-être été supprimée, déplacée, ou n'a jamais existé."
 
 #: templates/error.html:192 templates/error.html:199
 msgid "Go Back Home"
@@ -1095,14 +1090,14 @@ msgstr "Accueil"
 
 #: templates/index.html:5
 msgid ""
-"Train an ML model to recognize specific people in Wikimedia Commons "
-"images. Classify faces, review model results, and write P180 depicts "
-"Structured Data to Commons automatically."
+"Train an ML model to recognize specific people in Wikimedia Commons images. "
+"Classify faces, review model results, and write P180 depicts Structured Data"
+" to Commons automatically."
 msgstr ""
-"Entraînez un modèle ML pour reconnaître des personnes spécifiques dans "
-"les images de Wikimedia Commons. Classifiez les visages, examinez les "
-"résultats du modèle et écrivez P180 depicts dans les Structured Data sur "
-"Commons automatiquement."
+"Entraînez un modèle ML pour reconnaître des personnes spécifiques dans les "
+"images de Wikimedia Commons. Classifiez les visages, examinez les résultats "
+"du modèle et écrivez P180 depicts dans les Structured Data sur Commons "
+"automatiquement."
 
 #: templates/index.html:70
 msgid "WikiVisage logo"
@@ -1110,20 +1105,21 @@ msgstr "Logo WikiVisage"
 
 #: templates/index.html:72
 msgid ""
-"Active learning facial recognition for Wikimedia Commons. Train an ML "
-"model to recognize specific people and automatically add P180 (depicts) "
-"Structured Data to matching images."
+"Active learning facial recognition for Wikimedia Commons. Train an ML model "
+"to recognize specific people and automatically add P180 (depicts) Structured"
+" Data to matching images."
 msgstr ""
 "Reconnaissance faciale par apprentissage actif pour Wikimedia Commons. "
-"Entraînez un modèle ML pour reconnaître des personnes spécifiques et "
-"ajoutez automatiquement des données structurées P180 (représente) aux "
-"images correspondantes."
+"Entraînez un modèle ML pour reconnaître des personnes spécifiques et ajoutez"
+" automatiquement des données structurées P180 (représente) aux images "
+"correspondantes."
 
 #: templates/index.html:75
 msgid "Log in with Wikimedia"
 msgstr "Se connecter avec Wikimedia"
 
-#: templates/index.html:77 templates/leaderboard.html:220
+#: templates/index.html:77 templates/leaderboard.html:146
+#: templates/leaderboard.html:178
 msgid "Go to Dashboard"
 msgstr "Aller au tableau de bord"
 
@@ -1138,12 +1134,12 @@ msgstr "1. Créer un projet"
 #: templates/index.html:85
 msgid ""
 "Enter a Wikidata Q-ID and Commons category. The system scans all images, "
-"detects faces with bounding boxes, and bootstraps from existing P180 "
-"depicts claims."
+"detects faces with bounding boxes, and bootstraps from existing P180 depicts"
+" claims."
 msgstr ""
 "Saisissez un Q-ID Wikidata et une catégorie Commons. Le système scanne "
-"toutes les images, détecte les visages avec des boîtes englobantes et "
-"amorce depuis les affirmations P180 depicts existantes."
+"toutes les images, détecte les visages avec des boîtes englobantes et amorce"
+" depuis les affirmations P180 depicts existantes."
 
 #: templates/index.html:88
 msgid "2. Classify Faces"
@@ -1151,9 +1147,8 @@ msgstr "2. Classer les visages"
 
 #: templates/index.html:89
 msgid ""
-"Review detected faces one by one with Yes/No buttons. After enough "
-"examples, the model classifies remaining faces automatically using face "
-"encodings."
+"Review detected faces one by one with Yes/No buttons. After enough examples,"
+" the model classifies remaining faces automatically using face encodings."
 msgstr ""
 "Examinez les visages détectés un par un avec des boutons Oui/Non. Après "
 "suffisamment d'exemples, le modèle classe automatiquement les visages "
@@ -1165,14 +1160,13 @@ msgstr "3. Réviser et modifier"
 
 #: templates/index.html:93
 msgid ""
-"Check model classifications. Approve matches, reject false positives, "
-"redraw bounding boxes, or manually add missed faces. Each face is "
-"compared independently."
+"Check model classifications. Approve matches, reject false positives, redraw"
+" bounding boxes, or manually add missed faces. Each face is compared "
+"independently."
 msgstr ""
 "Vérifiez les classifications du modèle. Approuvez les correspondances, "
 "rejetez les faux positifs, redessinez les boîtes englobantes ou ajoutez "
-"manuellement les visages manqués. Chaque visage est comparé "
-"indépendamment."
+"manuellement les visages manqués. Chaque visage est comparé indépendamment."
 
 #: templates/index.html:96
 msgid "4. Send to Commons"
@@ -1180,13 +1174,12 @@ msgstr "4. Envoyer vers Commons"
 
 #: templates/index.html:97
 msgid ""
-"Send approved matches to Commons as P180 depicts claims. Rejected "
-"bootstrap faces queue P180 removal, fixing incorrect existing data."
+"Send approved matches to Commons as P180 depicts claims. Rejected bootstrap "
+"faces queue P180 removal, fixing incorrect existing data."
 msgstr ""
-"Envoyez les correspondances approuvées vers Commons en tant "
-"qu'affirmations P180 depicts. Les visages bootstrap rejetés sont mis en "
-"file d'attente pour la suppression P180, corrigeant les données "
-"existantes incorrectes."
+"Envoyez les correspondances approuvées vers Commons en tant qu'affirmations "
+"P180 depicts. Les visages bootstrap rejetés sont mis en file d'attente pour "
+"la suppression P180, corrigeant les données existantes incorrectes."
 
 #: templates/leaderboard.html:5
 msgid "Top contributors classifying faces on Wikimedia Commons using WikiVisage."
@@ -1194,126 +1187,228 @@ msgstr ""
 "Les contributeurs les plus actifs qui classent des visages sur Wikimedia "
 "Commons avec WikiVisage."
 
-#: templates/leaderboard.html:157
+#: templates/leaderboard.html:119
+#, python-format
+msgid "%(count)s person built this portrait by classifying faces."
+msgid_plural "%(count)s people built this portrait by classifying faces."
+msgstr[0] "%(count)s personne a construit ce portrait en classant des visages."
+msgstr[1] "%(count)s personnes ont construit ce portrait en classant des visages."
+
+#: templates/leaderboard.html:119
+msgid "The more you do, the larger your part of it."
+msgstr "Plus vous en faites, plus votre part est grande."
+
+#: templates/leaderboard.html:121
+msgid "Period"
+msgstr "Période"
+
+#: templates/leaderboard.html:122
 msgid "All Time"
 msgstr "Tout le temps"
 
-#: templates/leaderboard.html:158
-msgid "Monthly"
-msgstr "Mensuel"
+#: templates/leaderboard.html:122
+msgid "Last 30 Days"
+msgstr "30 derniers jours"
 
-#: templates/leaderboard.html:159
-msgid "Daily"
-msgstr "Journalier"
+#: templates/leaderboard.html:122
+msgid "Last 24 Hours"
+msgstr "24 dernières heures"
 
-#: templates/leaderboard.html:165
-msgid "Classified"
-msgstr "Classés"
+#: templates/leaderboard.html:128 templates/leaderboard.html:162
+#, python-format
+msgid "%(count)s face classified"
+msgid_plural "%(count)s faces classified"
+msgstr[0] "%(count)s visage classé"
+msgstr[1] "%(count)s visages classés"
 
-#: templates/leaderboard.html:169 templates/leaderboard.html:186
-#: templates/project_detail.html:659
-msgid "SDC Written"
-msgstr "SDC envoyés"
+#: templates/leaderboard.html:128 templates/leaderboard.html:162
+#, python-format
+msgid "%(count)s added to Commons"
+msgid_plural "%(count)s added to Commons"
+msgstr[0] "%(count)s ajouté à Commons"
+msgstr[1] "%(count)s ajoutés à Commons"
 
-#: templates/leaderboard.html:173
-msgid "Contributors"
-msgstr "Contributeurs"
+#: templates/leaderboard.html:138
+msgid "The teal part is yours."
+msgstr "La partie turquoise est la vôtre."
 
-#: templates/leaderboard.html:184
-msgid "User"
-msgstr "Utilisateur"
+#: templates/leaderboard.html:139
+msgid "You are in first place."
+msgstr "Vous êtes en première place."
 
-#: templates/leaderboard.html:185
-msgid "Class."
-msgstr "Class."
+#: templates/leaderboard.html:140
+#, python-format
+msgid "You are number %(rank)s."
+msgstr "Vous êtes numéro %(rank)s."
 
-#: templates/leaderboard.html:187
-msgid "Total"
-msgstr "Total"
+#: templates/leaderboard.html:140
+#, python-format
+msgid "%(count)s more to pass %(name)s."
+msgid_plural "%(count)s more to pass %(name)s."
+msgstr[0] "Encore %(count)s pour dépasser %(name)s."
+msgstr[1] "Encore %(count)s pour dépasser %(name)s."
 
-#: templates/leaderboard.html:215
+#: templates/leaderboard.html:142
+msgid "Show my place"
+msgstr "Voir ma place"
+
+#: templates/leaderboard.html:144
+msgid "You have chosen not to appear here."
+msgstr "Vous avez choisi de ne pas apparaître ici."
+
+#: templates/leaderboard.html:144
+msgid "Change in Settings"
+msgstr "Modifier dans les paramètres"
+
+#: templates/leaderboard.html:146
+msgid "None of this face is yours yet. Every face you classify adds to it."
+msgstr ""
+"Rien de ce visage n'est encore à vous. Chaque visage que vous classez le "
+"complète."
+
+#: templates/leaderboard.html:160
+msgid "you"
+msgstr "vous"
+
+#: templates/leaderboard.html:168
+msgid "Each square is one contribution."
+msgstr "Chaque carré est une contribution."
+
+#: templates/leaderboard.html:168
+#, python-format
+msgid "%(count)s is still blank."
+msgid_plural "%(count)s are still blank."
+msgstr[0] "%(count)s est encore vide."
+msgstr[1] "%(count)s sont encore vides."
+
+#: templates/leaderboard.html:170
+#, python-format
+msgid "Each square stands for about %(count)s contribution."
+msgid_plural "Each square stands for about %(count)s contributions."
+msgstr[0] "Chaque carré représente environ %(count)s contribution."
+msgstr[1] "Chaque carré représente environ %(count)s contributions."
+
+#: templates/leaderboard.html:172
+msgid "Portrait:"
+msgstr "Portrait :"
+
+#: templates/leaderboard.html:175
 msgid "No daily contributions yet"
 msgstr "Aucune contribution quotidienne pour le moment"
 
-#: templates/leaderboard.html:215
+#: templates/leaderboard.html:175
 msgid "No monthly contributions yet"
 msgstr "Aucune contribution mensuelle pour le moment"
 
-#: templates/leaderboard.html:215
+#: templates/leaderboard.html:175
 msgid "No contributions yet"
 msgstr "Aucune contribution pour le moment"
 
-#: templates/leaderboard.html:217
-msgid "Start classifying faces in a project to appear on the leaderboard."
+#: templates/leaderboard.html:176
+msgid ""
+"This face is waiting to be drawn. Classify a face and the first square is "
+"yours."
 msgstr ""
-"Commencez à classer des visages dans un projet pour apparaître dans le "
-"classement."
+"Ce visage attend d'être dessiné. Classez un visage et le premier carré est à"
+" vous."
 
-#: templates/leaderboard.html:222
+#: templates/leaderboard.html:180
 msgid "Log In"
 msgstr "Se connecter"
 
-#: templates/project_detail.html:563
+#: templates/leaderboard.html:201
+#, python-format
+msgid "%(name)s: %(percent)s of all the work here."
+msgstr "%(name)s : %(percent)s de tout le travail."
+
+#: templates/project_detail.html:552
+#, python-format
+msgid "%(num)d collaborator"
+msgid_plural "%(num)d collaborators"
+msgstr[0] "%(num)d collaborateur"
+msgstr[1] "%(num)d collaborateurs"
+
+#: templates/project_detail.html:557
+msgid "Category:"
+msgstr "Catégorie :"
+
+#: templates/project_detail.html:562
+msgid "Active"
+msgstr "Actif"
+
+#: templates/project_detail.html:562 templates/project_settings.html:89
+msgid "Completed"
+msgstr "Terminé"
+
+#: templates/project_detail.html:570
 msgid "View all related media on Commons with"
 msgstr "Voir tous les médias associés sur Commons avec"
 
-#: templates/project_detail.html:573 templates/project_detail.html:576
-#: templates/project_detail.html:590 templates/project_detail.html:599
+#: templates/project_detail.html:580 templates/project_detail.html:583
+#: templates/project_detail.html:597 templates/project_detail.html:606
 msgid "Processing Progress"
 msgstr "Progression du traitement"
 
-#: templates/project_detail.html:574
+#: templates/project_detail.html:581
 msgid "No images have been found for this project."
 msgstr "Aucune image n'a été trouvée pour ce projet."
 
-#: templates/project_detail.html:579 templates/project_detail.html:2423
+#: templates/project_detail.html:586 templates/project_detail.html:2446
 msgid ""
-"The background worker is listing the images in this category. This "
-"usually takes a few seconds."
+"The background worker is listing the images in this category. This usually "
+"takes a few seconds."
 msgstr ""
 "Le processus d'arrière-plan énumère les images de cette catégorie. Cela "
 "prend généralement quelques secondes."
 
-#: templates/project_detail.html:581 templates/project_detail.html:2422
+#: templates/project_detail.html:588 templates/project_detail.html:2445
 msgid ""
-"This project is waiting for a background worker. It starts as soon as one"
-" is free."
+"This project is waiting for a background worker. It starts as soon as one is"
+" free."
 msgstr ""
-"Ce projet attend un processus d'arrière-plan. Il démarre dès qu'un "
-"processus est disponible."
+"Ce projet attend un processus d'arrière-plan. Il démarre dès qu'un processus"
+" est disponible."
 
-#: templates/project_detail.html:595
+#: templates/project_detail.html:593 templates/project_detail.html:2443
+msgid "Waiting for worker"
+msgstr "En attente du processus"
+
+#: templates/project_detail.html:598 templates/project_detail.html:2440
+msgid "Complete"
+msgstr "Terminé"
+
+#: templates/project_detail.html:602
 #, python-format
 msgid "%(num)d images processed"
 msgstr "%(num)d images traitées"
 
-#: templates/project_detail.html:600
+#: templates/project_detail.html:607
 #, python-format
 msgid "%(done)d / %(total)d images"
 msgstr "%(done)d / %(total)d images"
 
-#: templates/project_detail.html:613
+#: templates/project_detail.html:620
 msgid ""
-"No faces were detected in any of the images in this category. The project"
-" has been automatically completed."
+"No faces were detected in any of the images in this category. The project "
+"has been automatically completed."
 msgstr ""
-"Aucun visage n'a été détecté dans les images de cette catégorie. Le "
-"projet a été automatiquement terminé."
+"Aucun visage n'a été détecté dans les images de cette catégorie. Le projet a"
+" été automatiquement terminé."
 
-#: templates/project_detail.html:617
+#: templates/project_detail.html:624
 msgid "You can reactivate this project from"
 msgstr "Vous pouvez réactiver ce projet depuis"
 
-#: templates/project_detail.html:617 templates/project_detail.html:630
-#: templates/project_detail.html:726 templates/project_settings.html:59
+#: templates/project_detail.html:624 templates/project_detail.html:637
+#: templates/project_detail.html:733 templates/project_settings.html:59
 msgid "Project Settings"
 msgstr "Paramètres du projet"
 
-#: templates/project_detail.html:617
+#: templates/project_detail.html:624
 msgid "if images are added to the category later."
 msgstr "si des images sont ajoutées à la catégorie plus tard."
 
-#: templates/project_detail.html:619
+#: templates/project_detail.html:626
 msgid ""
 "The project owner can reactivate this project if images are added to the "
 "category later."
@@ -1321,61 +1416,67 @@ msgstr ""
 "Le propriétaire du projet peut réactiver ce projet si des images sont "
 "ajoutées à la catégorie plus tard."
 
-#: templates/project_detail.html:626
+#: templates/project_detail.html:633
 msgid ""
-"Too few faces were detected to reach autonomous inference. The project "
-"has been automatically completed."
+"Too few faces were detected to reach autonomous inference. The project has "
+"been automatically completed."
 msgstr ""
-"Trop peu de visages ont été détectés pour atteindre l'inférence autonome."
-" Le projet a été automatiquement terminé."
+"Trop peu de visages ont été détectés pour atteindre l'inférence autonome. Le"
+" projet a été automatiquement terminé."
 
-#: templates/project_detail.html:630
+#: templates/project_detail.html:637
 msgid "You can reactivate this project and lower the min_confirmed setting in"
 msgstr "Vous pouvez réactiver ce projet et réduire le paramètre min_confirmed dans"
 
-#: templates/project_detail.html:632
-msgid "The project owner can reactivate this project and adjust settings."
-msgstr ""
-"Le propriétaire du projet peut réactiver ce projet et ajuster les "
-"paramètres."
-
 #: templates/project_detail.html:639
+msgid "The project owner can reactivate this project and adjust settings."
+msgstr "Le propriétaire du projet peut réactiver ce projet et ajuster les paramètres."
+
+#: templates/project_detail.html:646
 msgid "Project Statistics"
 msgstr "Statistiques du projet"
 
-#: templates/project_detail.html:643
+#: templates/project_detail.html:650
 msgid "Total Faces Found"
 msgstr "Total des visages trouvés"
 
-#: templates/project_detail.html:647
+#: templates/project_detail.html:654
 msgid "Target Matches"
 msgstr "Correspondances cibles"
 
-#: templates/project_detail.html:655
+#: templates/project_detail.html:658
+msgid "Not Target"
+msgstr "Pas la cible"
+
+#: templates/project_detail.html:662
 msgid "Unclassified"
 msgstr "Non classés"
 
-#: templates/project_detail.html:663 templates/project_detail.html:807
+#: templates/project_detail.html:666
+msgid "SDC Written"
+msgstr "SDC envoyés"
+
+#: templates/project_detail.html:670 templates/project_detail.html:814
 msgid "SDC Pending"
 msgstr "SDC en attente"
 
-#: templates/project_detail.html:674
+#: templates/project_detail.html:681
 msgid "Classification Breakdown"
 msgstr "Répartition des classifications"
 
-#: templates/project_detail.html:678
+#: templates/project_detail.html:685
 msgid "By Human"
 msgstr "Par un humain"
 
-#: templates/project_detail.html:682
+#: templates/project_detail.html:689
 msgid "By Model"
 msgstr "Par le modèle"
 
-#: templates/project_detail.html:686
+#: templates/project_detail.html:693
 msgid "By Bootstrap"
 msgstr "Par Bootstrap"
 
-#: templates/project_detail.html:710
+#: templates/project_detail.html:717
 #, python-format
 msgid ""
 "%(num)d face waiting for model inference. The background worker will "
@@ -1384,28 +1485,28 @@ msgid_plural ""
 "%(num)d faces waiting for model inference. The background worker will "
 "classify them automatically within the next minute."
 msgstr[0] ""
-"%(num)d visage en attente de l'inférence du modèle. Le processus d"
-"'arrière-plan le classera automatiquement dans la minute qui suit."
+"%(num)d visage en attente de l'inférence du modèle. Le processus d'arrière-"
+"plan le classera automatiquement dans la minute qui suit."
 msgstr[1] ""
-"%(num)d visages en attente de l'inférence du modèle. Le processus d"
-"'arrière-plan les classera automatiquement dans la minute qui suit."
+"%(num)d visages en attente de l'inférence du modèle. Le processus d'arrière-"
+"plan les classera automatiquement dans la minute qui suit."
 
-#: templates/project_detail.html:714
+#: templates/project_detail.html:721
 #, python-format
 msgid ""
 "%(num)d unclassified face remaining, but none are currently eligible for "
 "automatic model inference."
 msgid_plural ""
-"%(num)d unclassified faces remaining, but none are currently eligible for"
-" automatic model inference."
+"%(num)d unclassified faces remaining, but none are currently eligible for "
+"automatic model inference."
 msgstr[0] ""
-"%(num)d visage non classifié restant, mais aucun n'est actuellement "
-"éligible pour l'inférence automatique du modèle."
+"%(num)d visage non classifié restant, mais aucun n'est actuellement éligible"
+" pour l'inférence automatique du modèle."
 msgstr[1] ""
 "%(num)d visages non classifiés restants, mais aucun n'est actuellement "
 "éligible pour l'inférence automatique du modèle."
 
-#: templates/project_detail.html:718
+#: templates/project_detail.html:725
 #, python-format
 msgid ""
 "The background worker is still processing images (%(pending)d image "
@@ -1415,497 +1516,499 @@ msgid_plural ""
 "remaining). More faces will appear as processing continues."
 msgstr[0] ""
 "Le processus d'arrière-plan traite encore les images (%(pending)d image "
-"restante). D'autres visages apparaîtront au fur et à mesure du "
-"traitement."
+"restante). D'autres visages apparaîtront au fur et à mesure du traitement."
 msgstr[1] ""
 "Le processus d'arrière-plan traite encore les images (%(pending)d images "
-"restantes). D'autres visages apparaîtront au fur et à mesure du "
-"traitement."
+"restantes). D'autres visages apparaîtront au fur et à mesure du traitement."
 
-#: templates/project_detail.html:722
+#: templates/project_detail.html:729
 #, python-format
 msgid ""
-"Cannot reach autonomous inference: even if all %(unclassified)d "
-"unclassified faces are target matches, you would have "
-"%(potential)d/%(min)d human-confirmed — below the threshold."
+"Cannot reach autonomous inference: even if all %(unclassified)d unclassified"
+" faces are target matches, you would have %(potential)d/%(min)d human-"
+"confirmed — below the threshold."
 msgstr ""
-"Impossible d'atteindre l'inférence autonome : même si les "
-"%(unclassified)d visages non classés correspondent tous, vous auriez "
-"%(potential)d/%(min)d confirmés par un humain — en dessous du seuil."
+"Impossible d'atteindre l'inférence autonome : même si les %(unclassified)d "
+"visages non classés correspondent tous, vous auriez %(potential)d/%(min)d "
+"confirmés par un humain — en dessous du seuil."
 
-#: templates/project_detail.html:726
+#: templates/project_detail.html:733
 msgid "Lower the min_confirmed setting in"
 msgstr "Réduisez le paramètre min_confirmed dans"
 
-#: templates/project_detail.html:726
+#: templates/project_detail.html:733
 msgid "to proceed, or wait for the background worker to detect more faces."
 msgstr "pour continuer, ou attendez que la tâche de fond détecte d'autres visages."
 
-#: templates/project_detail.html:728
+#: templates/project_detail.html:735
 msgid ""
-"Ask the project owner to lower the min_confirmed setting, or wait for the"
-" background worker to detect more faces."
+"Ask the project owner to lower the min_confirmed setting, or wait for the "
+"background worker to detect more faces."
 msgstr ""
-"Demandez au propriétaire du projet de réduire le paramètre min_confirmed,"
-" ou attendez que le processus d'arrière-plan détecte plus de visages."
+"Demandez au propriétaire du projet de réduire le paramètre min_confirmed, ou"
+" attendez que le processus d'arrière-plan détecte plus de visages."
 
-#: templates/project_detail.html:733
+#: templates/project_detail.html:740
 #, python-format
 msgid ""
-"%(count)d unclassified faces remaining. Classify at least %(needed)d more"
-" target faces to enable autonomous inference (%(confirmed)d/%(min)d "
-"human-confirmed)."
+"%(count)d unclassified faces remaining. Classify at least %(needed)d more "
+"target faces to enable autonomous inference (%(confirmed)d/%(min)d human-"
+"confirmed)."
 msgstr ""
-"%(count)d visages non classés restants. Classez encore au moins "
-"%(needed)d visages cibles pour activer l'inférence autonome "
-"(%(confirmed)d/%(min)d confirmés par un humain)."
+"%(count)d visages non classés restants. Classez encore au moins %(needed)d "
+"visages cibles pour activer l'inférence autonome (%(confirmed)d/%(min)d "
+"confirmés par un humain)."
 
-#: templates/project_detail.html:737
+#: templates/project_detail.html:744
 #, python-format
 msgid ""
-"Tip: You have %(count)d bootstrapped matches from existing Commons "
-"depicts claims. These were auto-classified and may be incorrect — verify "
-"them in Classification Results below to count them as human-confirmed."
+"Tip: You have %(count)d bootstrapped matches from existing Commons depicts "
+"claims. These were auto-classified and may be incorrect — verify them in "
+"Classification Results below to count them as human-confirmed."
 msgstr ""
 "Astuce : Vous avez %(count)d correspondances bootstrap provenant de "
-"déclarations depicts existantes sur Commons. Elles ont été autoclassées "
-"et peuvent être incorrectes — vérifiez-les dans les Résultats de "
-"classification ci-dessous pour les compter comme confirmées par un "
-"humain."
+"déclarations depicts existantes sur Commons. Elles ont été autoclassées et "
+"peuvent être incorrectes — vérifiez-les dans les Résultats de classification"
+" ci-dessous pour les compter comme confirmées par un humain."
 
-#: templates/project_detail.html:754 templates/project_detail.html:2573
+#: templates/project_detail.html:761 templates/project_detail.html:2596
 #, python-brace-format
 msgid "Model inference complete — {num} new match found."
 msgstr "Inférence du modèle terminée — {num} nouvelle correspondance trouvée."
 
-#: templates/project_detail.html:754 templates/project_detail.html:2574
+#: templates/project_detail.html:761 templates/project_detail.html:2597
 #, python-brace-format
 msgid "Model inference complete — {num} new matches found."
 msgstr "Inférence du modèle terminée — {num} nouvelles correspondances trouvées."
 
-#: templates/project_detail.html:756
+#: templates/project_detail.html:763
 msgid "Model inference complete."
 msgstr "Inférence du modèle terminée."
 
-#: templates/project_detail.html:758 templates/project_detail.html:2575
+#: templates/project_detail.html:765 templates/project_detail.html:2598
 msgid "Waiting for the last image to be processed before running the model…"
 msgstr "En attente du traitement de la dernière image avant de lancer le modèle…"
 
-#: templates/project_detail.html:758 templates/project_detail.html:2576
+#: templates/project_detail.html:765 templates/project_detail.html:2599
 #, python-brace-format
 msgid "Waiting for {num} more images to be processed before running the model…"
 msgstr ""
-"En attente du traitement de {num} images supplémentaires avant d'exécuter"
-" le modèle…"
+"En attente du traitement de {num} images supplémentaires avant d'exécuter le"
+" modèle…"
 
-#: templates/project_detail.html:760
+#: templates/project_detail.html:767
 #, python-format
 msgid "Model inference in progress — %(num)d face remaining…"
 msgid_plural "Model inference in progress — %(num)d faces remaining…"
 msgstr[0] "Inférence du modèle en cours — %(num)d visage restant…"
 msgstr[1] "Inférence du modèle en cours — %(num)d visages restants…"
 
-#: templates/project_detail.html:776
+#: templates/project_detail.html:783
 msgid "Start Classifying"
 msgstr "Commencer le classement"
 
-#: templates/project_detail.html:781
+#: templates/project_detail.html:788
 msgid "Are you sure you want to leave this project?"
 msgstr "Êtes-vous sûr de vouloir quitter ce projet ?"
 
-#: templates/project_detail.html:789
+#: templates/project_detail.html:790
+msgid "Leave Project"
+msgstr "Quitter le projet"
+
+#: templates/project_detail.html:796
 msgid "Classification Results"
 msgstr "Résultats de classification"
 
-#: templates/project_detail.html:791
+#: templates/project_detail.html:798
 #, python-format
 msgid ""
-"Faces classified by the model, bootstrap, or human review. Lower distance"
-" = closer match to the target. Threshold: %(threshold)s."
+"Faces classified by the model, bootstrap, or human review. Lower distance = "
+"closer match to the target. Threshold: %(threshold)s."
 msgstr ""
 "Visages classés par le modèle, le bootstrap ou la revue humaine. Une "
-"distance plus faible = une correspondance plus proche de la cible. Seuil "
-": %(threshold)s."
+"distance plus faible = une correspondance plus proche de la cible. Seuil : "
+"%(threshold)s."
 
-#: templates/project_detail.html:795
+#: templates/project_detail.html:802
 msgid "Filter by result"
 msgstr "Filtrer par résultat"
 
-#: templates/project_detail.html:796 templates/project_detail.html:915
+#: templates/project_detail.html:803 templates/project_detail.html:922
 msgid "All"
 msgstr "Tous"
 
-#: templates/project_detail.html:797 templates/project_detail.html:916
+#: templates/project_detail.html:804 templates/project_detail.html:923
 msgid "Matches"
 msgstr "Correspondances"
 
-#: templates/project_detail.html:798 templates/project_detail.html:917
+#: templates/project_detail.html:805 templates/project_detail.html:924
 msgid "Non-matches"
 msgstr "Non-correspondances"
 
-#: templates/project_detail.html:799 templates/project_detail.html:906
-#: templates/project_detail.html:929
+#: templates/project_detail.html:806 templates/project_detail.html:913
+#: templates/project_detail.html:936
 msgid "Rejected"
 msgstr "Rejeté"
 
-#: templates/project_detail.html:801
+#: templates/project_detail.html:808
 msgid "Filter by source"
 msgstr "Filtrer par source"
 
-#: templates/project_detail.html:802 templates/project_detail.html:918
+#: templates/project_detail.html:809 templates/project_detail.html:925
 msgid "All sources"
 msgstr "Toutes les sources"
 
-#: templates/project_detail.html:803 templates/project_detail.html:919
+#: templates/project_detail.html:810 templates/project_detail.html:926
 msgid "Model"
 msgstr "Modèle"
 
-#: templates/project_detail.html:804 templates/project_detail.html:920
+#: templates/project_detail.html:811 templates/project_detail.html:927
 msgid "Bootstrap"
 msgstr "Bootstrap"
 
-#: templates/project_detail.html:805 templates/project_detail.html:921
+#: templates/project_detail.html:812 templates/project_detail.html:928
 msgid "Human"
 msgstr "Humain"
 
-#: templates/project_detail.html:808
+#: templates/project_detail.html:815
 msgid "Sort results"
 msgstr "Trier les résultats"
 
-#: templates/project_detail.html:809
+#: templates/project_detail.html:816
 msgid "Threshold: Low → High"
 msgstr "Seuil : Bas → Haut"
 
-#: templates/project_detail.html:810
+#: templates/project_detail.html:817
 msgid "Threshold: High → Low"
 msgstr "Seuil : Haut → Bas"
 
-#: templates/project_detail.html:815
+#: templates/project_detail.html:822
 msgid "Gallery pagination"
 msgstr "Pagination de la galerie"
 
-#: templates/project_detail.html:822 templates/project_detail.html:864
-#: templates/project_detail.html:1971
+#: templates/project_detail.html:829 templates/project_detail.html:871
+#: templates/project_detail.html:1994
 msgid "Send Edits to Wikimedia Commons"
 msgstr "Envoyer les modifications vers Wikimedia Commons"
 
-#: templates/project_detail.html:824
+#: templates/project_detail.html:831
 msgid ""
-"Write P180 depicts claims for all approved target faces that have not yet"
-" been written to Commons. Review the Classification Results above to "
-"remove false positives before sending."
+"Write P180 depicts claims for all approved target faces that have not yet "
+"been written to Commons. Review the Classification Results above to remove "
+"false positives before sending."
 msgstr ""
 "Écrire des allégations P180 (représente) pour tous les visages cibles "
 "approuvés qui n'ont pas encore été envoyés sur Commons. Examinez les "
-"résultats de classification ci-dessus pour supprimer les faux positifs "
-"avant l'envoi."
+"résultats de classification ci-dessus pour supprimer les faux positifs avant"
+" l'envoi."
 
-#: templates/project_detail.html:827
+#: templates/project_detail.html:834
 msgid "All structured data edits will be published under the"
 msgstr "Toutes les modifications de données structurées seront publiées sous la"
 
-#: templates/project_detail.html:832
+#: templates/project_detail.html:839
 #, python-format
 msgid "%(num)d face ready to send"
 msgid_plural "%(num)d faces ready to send"
 msgstr[0] "%(num)d visage prêt à être envoyé"
 msgstr[1] "%(num)d visages prêts à être envoyés"
 
-#: templates/project_detail.html:833 templates/project_detail.html:1988
+#: templates/project_detail.html:840 templates/project_detail.html:2011
 msgid "and"
 msgstr "et"
 
-#: templates/project_detail.html:834
+#: templates/project_detail.html:841
 #, python-format
 msgid "%(num)d ready to be removed."
 msgid_plural "%(num)d ready to be removed."
 msgstr[0] "%(num)d prêt à être supprimé."
 msgstr[1] "%(num)d prêts à être supprimés."
 
-#: templates/project_detail.html:838
+#: templates/project_detail.html:845
 #, python-format
 msgid "%(num)d face ready to send."
 msgid_plural "%(num)d faces ready to send."
 msgstr[0] "%(num)d visage prêt à être envoyé."
 msgstr[1] "%(num)d visages prêts à être envoyés."
 
-#: templates/project_detail.html:842
+#: templates/project_detail.html:849
 #, python-format
 msgid "%(num)d image ready to be removed."
 msgid_plural "%(num)d images ready to be removed."
 msgstr[0] "%(num)d image prête à être supprimée."
 msgstr[1] "%(num)d images prêtes à être supprimées."
 
-#: templates/project_detail.html:845 templates/project_detail.html:1968
-#: templates/project_detail.html:1989
+#: templates/project_detail.html:852 templates/project_detail.html:1991
+#: templates/project_detail.html:2012
 msgid "No pending faces to write. All approved faces have already been sent."
 msgstr ""
-"Aucun visage en attente d'écriture. Tous les visages approuvés ont déjà "
-"été envoyés."
+"Aucun visage en attente d'écriture. Tous les visages approuvés ont déjà été "
+"envoyés."
 
-#: templates/project_detail.html:851
+#: templates/project_detail.html:858
 msgid "Starting..."
 msgstr "Démarrage..."
 
-#: templates/project_detail.html:856 templates/project_detail.html:1970
+#: templates/project_detail.html:863 templates/project_detail.html:1993
 #, python-brace-format
 msgid "Worker error: {error}"
 msgstr "Erreur du processus : {error}"
 
-#: templates/project_detail.html:867 templates/project_detail.html:1975
+#: templates/project_detail.html:874 templates/project_detail.html:1998
 msgid "Stop Upload"
 msgstr "Arrêter l'envoi"
 
-#: templates/project_detail.html:876
+#: templates/project_detail.html:883
 msgid "Edit Bounding Box"
 msgstr "Modifier la boîte englobante"
 
-#: templates/project_detail.html:881
+#: templates/project_detail.html:888
 msgid "Drag on the image to draw a new bounding box."
 msgstr "Faites glisser sur l'image pour dessiner une nouvelle boîte englobante."
 
-#: templates/project_detail.html:882
+#: templates/project_detail.html:889
 msgid "View on Commons"
 msgstr "Voir sur Commons"
 
-#: templates/project_detail.html:885
+#: templates/project_detail.html:892
 msgid "Full resolution"
 msgstr "Pleine résolution"
 
-#: templates/project_detail.html:890
+#: templates/project_detail.html:897
 msgid "Cancel"
 msgstr "Annuler"
 
-#: templates/project_detail.html:891
+#: templates/project_detail.html:898
 msgid "Save"
 msgstr "Enregistrer"
 
-#: templates/project_detail.html:905 templates/project_detail.html:928
+#: templates/project_detail.html:912 templates/project_detail.html:935
 msgid "Verified"
 msgstr "Vérifié"
 
-#: templates/project_detail.html:907
+#: templates/project_detail.html:914
 msgid "human"
 msgstr "humain"
 
-#: templates/project_detail.html:908 templates/project_detail.html:930
+#: templates/project_detail.html:915 templates/project_detail.html:937
 msgid "SDC pending"
 msgstr "SDC en attente"
 
-#: templates/project_detail.html:911
+#: templates/project_detail.html:918
 msgid "Error saving classification"
 msgstr "Erreur lors de l'enregistrement de la classification"
 
-#: templates/project_detail.html:912
+#: templates/project_detail.html:919
 msgid "Error saving new bounding box"
 msgstr "Erreur lors de l'enregistrement de la nouvelle boîte englobante"
 
-#: templates/project_detail.html:922
+#: templates/project_detail.html:929
 msgid "Approve"
 msgstr "Approuver"
 
-#: templates/project_detail.html:923
+#: templates/project_detail.html:930
 msgid "Reject"
 msgstr "Rejeter"
 
-#: templates/project_detail.html:924
+#: templates/project_detail.html:931
 msgid "Edit bounding box"
 msgstr "Modifier la boîte englobante"
 
-#: templates/project_detail.html:925
+#: templates/project_detail.html:932
 msgid "Loading..."
 msgstr "Chargement..."
 
-#: templates/project_detail.html:926
+#: templates/project_detail.html:933
 msgid "Match"
 msgstr "Correspondance"
 
-#: templates/project_detail.html:927
+#: templates/project_detail.html:934
 msgid "Not target"
 msgstr "Pas la cible"
 
-#: templates/project_detail.html:931
+#: templates/project_detail.html:938
 msgid "Face distance from target centroid"
 msgstr "Distance du visage par rapport au centroïde cible"
 
-#: templates/project_detail.html:932
+#: templates/project_detail.html:939
 msgid "No classification results yet."
 msgstr "Aucun résultat de classification pour l'instant."
 
-#: templates/project_detail.html:933
+#: templates/project_detail.html:940
 msgid "Failed to load results. Please try again."
 msgstr "Échec du chargement des résultats. Veuillez réessayer."
 
-#: templates/project_detail.html:934
+#: templates/project_detail.html:941
 msgid "Auto-detected"
 msgstr "Autodétecté"
 
-#: templates/project_detail.html:935
+#: templates/project_detail.html:942
 msgid "The image could not be loaded. Please try again."
 msgstr "L'image n'a pas pu être chargée. Veuillez réessayer."
 
-#: templates/project_detail.html:1599
+#: templates/project_detail.html:1622
 #, python-brace-format
 msgid "Page {current} of {total}"
 msgstr "Page {current} sur {total}"
 
-#: templates/project_detail.html:1962
+#: templates/project_detail.html:1985
 msgid "Queued — waiting for background worker..."
 msgstr "En file d'attente — en attente du processus en arrière-plan..."
 
-#: templates/project_detail.html:1963
+#: templates/project_detail.html:1986
 msgid "Worker is writing claims..."
 msgstr "Le processus écrit les allégations..."
 
-#: templates/project_detail.html:1964
+#: templates/project_detail.html:1987
 msgid "Worker is removing claims..."
 msgstr "Le processus supprime les allégations..."
 
-#: templates/project_detail.html:1965
+#: templates/project_detail.html:1988
 #, python-brace-format
 msgid "{written} of {total} written..."
 msgstr "{written} sur {total} écrites..."
 
-#: templates/project_detail.html:1966
+#: templates/project_detail.html:1989
 msgid "Done!"
 msgstr "Terminé !"
 
-#: templates/project_detail.html:1967
+#: templates/project_detail.html:1990
 #, python-brace-format
 msgid "All {num} claims written successfully!"
 msgstr "Les {num} allégations ont toutes été écrites avec succès !"
 
-#: templates/project_detail.html:1969
+#: templates/project_detail.html:1992
 msgid "Failed to queue edits. Please try again."
 msgstr "Échec de la mise en file d'attente. Veuillez réessayer."
 
-#: templates/project_detail.html:1972
+#: templates/project_detail.html:1995
 msgid "Writing in progress..."
 msgstr "Écriture en cours..."
 
-#: templates/project_detail.html:1973
+#: templates/project_detail.html:1996
 #, python-brace-format
 msgid "{num} images ready to be removed"
 msgstr "{num} images prêtes à être supprimées"
 
-#: templates/project_detail.html:1974
+#: templates/project_detail.html:1997
 msgid "All edits completed successfully!"
 msgstr "Toutes les modifications ont été effectuées avec succès !"
 
-#: templates/project_detail.html:1976
+#: templates/project_detail.html:1999
 msgid "Stopping..."
 msgstr "Arrêt en cours..."
 
-#: templates/project_detail.html:1977
+#: templates/project_detail.html:2000
 #, python-brace-format
 msgid "Upload stopped by user. {written} claims were written before stopping."
 msgstr ""
-"Envoi arrêté par l'utilisateur. {written} déclarations ont été écrites "
-"avant l'arrêt."
+"Envoi arrêté par l'utilisateur. {written} déclarations ont été écrites avant"
+" l'arrêt."
 
-#: templates/project_detail.html:1978
+#: templates/project_detail.html:2001
 msgid "Failed to stop upload. Please try again."
 msgstr "Échec de l'arrêt de l'envoi. Veuillez réessayer."
 
-#: templates/project_detail.html:1979
+#: templates/project_detail.html:2002
 msgid ""
 "Your edits have been queued. You do not need to stay on this page — the "
 "background worker will process them automatically."
 msgstr ""
-"Vos modifications ont été mises en file d'attente. Vous n'avez pas besoin"
-" de rester sur cette page — le processus de fond les traitera "
-"automatiquement."
+"Vos modifications ont été mises en file d'attente. Vous n'avez pas besoin de"
+" rester sur cette page — le processus de fond les traitera automatiquement."
 
-#: templates/project_detail.html:1980
+#: templates/project_detail.html:2003
 msgid "1 face ready to send."
 msgstr "1 visage prêt à être envoyé."
 
-#: templates/project_detail.html:1981
+#: templates/project_detail.html:2004
 #, python-brace-format
 msgid "{num} faces ready to send."
 msgstr "{num} visages prêts à être envoyés."
 
-#: templates/project_detail.html:1982
+#: templates/project_detail.html:2005
 msgid "1 face ready to send"
 msgstr "1 visage prêt à être envoyé"
 
-#: templates/project_detail.html:1983
+#: templates/project_detail.html:2006
 #, python-brace-format
 msgid "{num} faces ready to send"
 msgstr "{num} visages prêts à être envoyés"
 
-#: templates/project_detail.html:1984
+#: templates/project_detail.html:2007
 msgid "1 ready to be removed."
 msgstr "1 prêt à être supprimé."
 
-#: templates/project_detail.html:1985
+#: templates/project_detail.html:2008
 #, python-brace-format
 msgid "{num} ready to be removed."
 msgstr "{num} prêts à être supprimés."
 
-#: templates/project_detail.html:1986
+#: templates/project_detail.html:2009
 msgid "1 image ready to be removed."
 msgstr "1 image prête à être supprimée."
 
-#: templates/project_detail.html:1987
+#: templates/project_detail.html:2010
 #, python-brace-format
 msgid "{num} images ready to be removed."
 msgstr "{num} images prêtes à être supprimées."
 
-#: templates/project_detail.html:2418
+#: templates/project_detail.html:2441
 #, python-brace-format
 msgid "{done} / {total} images"
 msgstr "{done} / {total} images"
 
-#: templates/project_detail.html:2419
+#: templates/project_detail.html:2442
 #, python-brace-format
 msgid "{num} images processed"
 msgstr "{num} images traitées"
 
-#: templates/project_detail.html:2424
+#: templates/project_detail.html:2447
 #, python-brace-format
 msgid ""
 "The background worker is still processing images ({pending} image "
 "remaining). More faces will appear as processing continues."
 msgstr ""
 "Le processus d'arrière-plan traite encore les images ({pending} image "
-"restante). D'autres visages apparaîtront au fur et à mesure du "
-"traitement."
+"restante). D'autres visages apparaîtront au fur et à mesure du traitement."
 
-#: templates/project_detail.html:2425
+#: templates/project_detail.html:2448
 #, python-brace-format
 msgid ""
 "The background worker is still processing images ({pending} images "
 "remaining). More faces will appear as processing continues."
 msgstr ""
 "Le processus d'arrière-plan traite encore les images ({pending} images "
-"restantes). D'autres visages apparaîtront au fur et à mesure du "
-"traitement."
+"restantes). D'autres visages apparaîtront au fur et à mesure du traitement."
 
-#: templates/project_detail.html:2426 templates/project_detail.html:2427
+#: templates/project_detail.html:2449 templates/project_detail.html:2450
 #, python-brace-format
 msgid ""
-"{num} face waiting for model inference. The background worker will "
-"classify it automatically within the next minute."
+"{num} face waiting for model inference. The background worker will classify "
+"it automatically within the next minute."
 msgid_plural ""
-"{num} faces waiting for model inference. The background worker will "
-"classify them automatically within the next minute."
+"{num} faces waiting for model inference. The background worker will classify"
+" them automatically within the next minute."
 msgstr[0] ""
 "{num} visage en attente de l'inférence du modèle. Le processus d'arrière-"
 "plan le classera automatiquement dans la minute qui suit."
 msgstr[1] ""
-"{num} visages en attente de l'inférence du modèle. Le processus d"
-"'arrière-plan les classera automatiquement dans la minute qui suit."
+"{num} visages en attente de l'inférence du modèle. Le processus d'arrière-"
+"plan les classera automatiquement dans la minute qui suit."
 
-#: templates/project_detail.html:2571
+#: templates/project_detail.html:2594
 #, python-brace-format
 msgid "Model inference in progress — {num} face remaining…"
 msgstr "Inférence du modèle en cours — {num} visage restant…"
 
-#: templates/project_detail.html:2572
+#: templates/project_detail.html:2595
 #, python-brace-format
 msgid "Model inference in progress — {num} faces remaining…"
 msgstr "Inférence du modèle en cours — {num} visages restants…"
+
+#: templates/project_new.html:7
+msgid "Create New Project"
+msgstr "Créer un nouveau projet"
 
 #: templates/project_new.html:8
 msgid ""
@@ -1935,6 +2038,10 @@ msgstr "Nom de la catégorie sans le préfixe \"Category:\""
 msgid "Project Label (Optional)"
 msgstr "Libellé du projet (optionnel)"
 
+#: templates/project_new.html:31 templates/project_settings.html:81
+msgid "e.g. Douglas Adams"
+msgstr "p. ex. Douglas Adams"
+
 #: templates/project_new.html:32
 msgid "Human-readable name for your dashboard"
 msgstr "Nom lisible par l'humain pour votre tableau de bord"
@@ -1956,9 +2063,9 @@ msgid ""
 "Human-confirmed faces needed before the model classifies on its own. The "
 "default of 5 works well for most categories."
 msgstr ""
-"Nombre de visages confirmés par un humain nécessaires avant que le modèle"
-" ne classifie de lui-même. La valeur par défaut de 5 convient à la "
-"plupart des catégories."
+"Nombre de visages confirmés par un humain nécessaires avant que le modèle ne"
+" classifie de lui-même. La valeur par défaut de 5 convient à la plupart des "
+"catégories."
 
 #: templates/project_new.html:51
 msgid "Create My Own"
@@ -1993,32 +2100,30 @@ msgstr "Cette catégorie existe sur Commons mais ne contient aucun fichier."
 #: templates/project_new.html:67
 msgid "Could not check the category right now. You can still create the project."
 msgstr ""
-"Impossible de vérifier la catégorie pour le moment. Vous pouvez tout de "
-"même créer le projet."
+"Impossible de vérifier la catégorie pour le moment. Vous pouvez tout de même"
+" créer le projet."
 
 #: templates/project_new.html:68
-msgid ""
-"With this category size, the default of 5 confirmed faces should work "
-"well."
+msgid "With this category size, the default of 5 confirmed faces should work well."
 msgstr ""
-"Avec cette taille de catégorie, la valeur par défaut de 5 visages "
-"confirmés devrait bien fonctionner."
+"Avec cette taille de catégorie, la valeur par défaut de 5 visages confirmés "
+"devrait bien fonctionner."
 
 #: templates/project_new.html:69
 msgid ""
 "This is a medium-sized category. Consider raising Min Confirmed Faces to "
 "10–15 for better accuracy."
 msgstr ""
-"Ceci est une catégorie de taille moyenne. Envisagez d'augmenter Min "
-"visages confirmés à 10–15 pour une meilleure précision."
+"Ceci est une catégorie de taille moyenne. Envisagez d'augmenter Min visages "
+"confirmés à 10–15 pour une meilleure précision."
 
 #: templates/project_new.html:70
 msgid ""
-"This is a large category. Consider raising Min Confirmed Faces to 40–50 "
-"for better accuracy."
+"This is a large category. Consider raising Min Confirmed Faces to 40–50 for "
+"better accuracy."
 msgstr ""
-"Ceci est une grande catégorie. Envisagez d'augmenter Min visages "
-"confirmés à 40–50 pour une meilleure précision."
+"Ceci est une grande catégorie. Envisagez d'augmenter Min visages confirmés à"
+" 40–50 pour une meilleure précision."
 
 #: templates/project_new.html:71
 msgid "Note: Only the first 9,000 images will be processed."
@@ -2063,14 +2168,13 @@ msgstr "Mode fantôme - enregistrer uniquement les verdicts du modèle"
 #: templates/project_settings.html:99
 msgid ""
 "Asks the experimental LiftWing Qwen model to judge from Commons metadata "
-"whether a file could show a person. Shadow mode only records those "
-"verdicts for evaluation; nothing is filtered out and processing is "
-"unchanged."
+"whether a file could show a person. Shadow mode only records those verdicts "
+"for evaluation; nothing is filtered out and processing is unchanged."
 msgstr ""
 "Demande au modèle expérimental LiftWing Qwen de juger, d'après les "
-"métadonnées de Commons, si un fichier pourrait montrer une personne. Le "
-"mode fantôme enregistre seulement ces verdicts pour évaluation ; rien "
-"n'est filtré et le traitement reste inchangé."
+"métadonnées de Commons, si un fichier pourrait montrer une personne. Le mode"
+" fantôme enregistre seulement ces verdicts pour évaluation ; rien n'est "
+"filtré et le traitement reste inchangé."
 
 #: templates/project_settings.html:101
 msgid "LiftWing service status:"
@@ -2122,15 +2226,14 @@ msgid ""
 "It would have dropped %(dropped)d of the %(total)d images you confirmed "
 "contain the target. Do not enforce this filter on this project."
 msgstr ""
-"Il aurait ignoré %(dropped)d des %(total)d images que vous avez "
-"confirmées comme contenant la cible. N'appliquez pas ce filtre sur ce "
-"projet."
+"Il aurait ignoré %(dropped)d des %(total)d images que vous avez confirmées "
+"comme contenant la cible. N'appliquez pas ce filtre sur ce projet."
 
 #: templates/project_settings.html:140
 #, python-format
 msgid ""
-"It would not have dropped any of the %(total)d images you confirmed "
-"contain the target."
+"It would not have dropped any of the %(total)d images you confirmed contain "
+"the target."
 msgstr ""
 "Il n'aurait ignoré aucune des %(total)d images que vous avez confirmées "
 "comme contenant la cible."
@@ -2146,20 +2249,20 @@ msgstr ""
 #: templates/project_settings.html:145
 #, python-format
 msgid ""
-"It kept %(count)d checked files in which no face was found; those could "
-"have been skipped safely."
+"It kept %(count)d checked files in which no face was found; those could have"
+" been skipped safely."
 msgstr ""
-"Il a conservé %(count)d fichiers vérifiés dans lesquels aucun visage n'a "
-"été trouvé ; ceux-ci auraient aussi pu être ignorés sans risque."
+"Il a conservé %(count)d fichiers vérifiés dans lesquels aucun visage n'a été"
+" trouvé ; ceux-ci auraient aussi pu être ignorés sans risque."
 
 #: templates/project_settings.html:148
 msgid ""
-"No verdicts recorded yet. While this mode is on, the worker stores "
-"verdicts for up to 250 checked files per project and cycle."
+"No verdicts recorded yet. While this mode is on, the worker stores verdicts "
+"for up to 250 checked files per project and cycle."
 msgstr ""
 "Aucun verdict enregistré pour le moment. Tant que ce mode est actif, le "
-"worker enregistre des verdicts pour jusqu'à 250 fichiers vérifiés par "
-"projet et par cycle."
+"worker enregistre des verdicts pour jusqu'à 250 fichiers vérifiés par projet"
+" et par cycle."
 
 #: templates/project_settings.html:151
 msgid "Pre-filter stats are unavailable right now."
@@ -2188,8 +2291,8 @@ msgstr "Régénérer"
 
 #: templates/project_settings.html:193
 msgid ""
-"Revoke the invite code? Existing members will not be affected, but no new"
-" members can join with this code."
+"Revoke the invite code? Existing members will not be affected, but no new "
+"members can join with this code."
 msgstr ""
 "Révoquer le code d'invitation ? Les membres existants ne seront pas "
 "affectés, mais aucun nouveau membre ne pourra rejoindre avec ce code."
@@ -2260,21 +2363,21 @@ msgstr "Relancer l'inférence"
 
 #: templates/project_settings.html:278
 msgid ""
-"Reset all model-classified faces and let the worker reclassify them using"
-" current settings. Human classifications and faces already written to "
-"Commons are preserved."
+"Reset all model-classified faces and let the worker reclassify them using "
+"current settings. Human classifications and faces already written to Commons"
+" are preserved."
 msgstr ""
-"Réinitialiser tous les visages classifiés par le modèle et laisser le "
-"worker les reclassifier avec les paramètres actuels. Les classifications "
-"humaines et les visages déjà écrits sur Commons sont préservés."
+"Réinitialiser tous les visages classifiés par le modèle et laisser le worker"
+" les reclassifier avec les paramètres actuels. Les classifications humaines "
+"et les visages déjà écrits sur Commons sont préservés."
 
 #: templates/project_settings.html:279
 msgid ""
-"This will reset all model-classified faces. The worker will reclassify "
-"them on the next cycle. Continue?"
+"This will reset all model-classified faces. The worker will reclassify them "
+"on the next cycle. Continue?"
 msgstr ""
-"Cela réinitialisera tous les visages classifiés par le modèle. Le worker "
-"les reclassifiera au prochain cycle. Continuer ?"
+"Cela réinitialisera tous les visages classifiés par le modèle. Le worker les"
+" reclassifiera au prochain cycle. Continuer ?"
 
 #: templates/project_settings.html:295
 msgid "Danger Zone"
@@ -2282,20 +2385,20 @@ msgstr "Zone de danger"
 
 #: templates/project_settings.html:296
 msgid ""
-"Deleting this project will remove all face bounding boxes and "
-"classification data. Images on Commons will remain untouched."
+"Deleting this project will remove all face bounding boxes and classification"
+" data. Images on Commons will remain untouched."
 msgstr ""
 "La suppression de ce projet supprimera toutes les boîtes englobantes de "
-"visages et les données de classification. Les images sur Commons "
-"resteront inchangées."
+"visages et les données de classification. Les images sur Commons resteront "
+"inchangées."
 
 #: templates/project_settings.html:297
 msgid ""
 "Are you absolutely sure you want to delete this project? This cannot be "
 "undone."
 msgstr ""
-"Êtes-vous absolument sûr de vouloir supprimer ce projet ? Cette action "
-"est irréversible."
+"Êtes-vous absolument sûr de vouloir supprimer ce projet ? Cette action est "
+"irréversible."
 
 #: templates/project_settings.html:299
 msgid "Delete Project"

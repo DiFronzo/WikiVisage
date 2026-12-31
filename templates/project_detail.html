@@ -554,7 +554,7 @@
             {% endif %}
             <p class="project-links">
                 <a href="https://www.wikidata.org/wiki/{{ project.wikidata_qid }}" target="_blank" rel="noopener">{{ project.wikidata_qid }}</a> &bull;
-                <a href="https://commons.wikimedia.org/wiki/Category:{{ project.commons_category | urlencode }}" target="_blank" rel="noopener">Category:{{ project.commons_category }}</a>
+                <a href="https://commons.wikimedia.org/wiki/Category:{{ project.commons_category | urlencode }}" target="_blank" rel="noopener">{{ _('Category:') }}{{ project.commons_category }}</a>
             </p>
         </div>
     </div>

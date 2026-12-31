@@ -6,221 +6,246 @@
 
 {% block extra_head %}
 <style nonce="{{ csp_nonce }}">
-    /* --- Leaderboard Card --- */
-    .leaderboard-card {
-        padding: 0;
-        animation-delay: 0.25s;
-    }
+    /* One portrait, drawn by everyone. The face is the chart: each contributor owns a part of it as
+       large as their share, from the top down in the order of the list. The size of a name says
+       the rank. White is the work, teal is yours, and nothing else is decorated. */
+    main.container { max-width: 1100px; }
+    .drawn :focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
 
-    /* --- Leaderboard Table --- */
-    .leaderboard-table {
-        width: 100%;
-        border-collapse: collapse;
+    body > nav:not(:has(+ .system-banner)) { margin-bottom: 1.5rem; }
+    .flash-messages:not(:has(.flash)) { margin-bottom: 0; }
+
+    .drawn {
+        display: grid;
+        grid-template-columns: min(30rem, 45%) minmax(0, 1fr);
+        grid-template-areas: "face head" "face work";
+        grid-template-rows: auto 1fr;
+        column-gap: clamp(1.5rem, 5vw, 4rem);
     }
-    .leaderboard-table th {
-        text-align: left;
-        padding: 1rem 1.5rem;
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--primary);
-        border-bottom: 2px solid var(--border);
-        font-weight: 800;
-        white-space: nowrap;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    }
-    .leaderboard-table th.num {
-        text-align: right;
-    }
-    .leaderboard-table td {
-        padding: 1rem 1.5rem;
-        border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
-        font-weight: 600;
-    }
-    .leaderboard-table td.num {
-        text-align: right;
-        font-variant-numeric: tabular-nums;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-        letter-spacing: 0.03em;
-    }
-    .leaderboard-table tbody tr {
-        transition: background-color 0.15s ease;
-    }
-    .leaderboard-table tbody tr:hover td {
-        background-color: color-mix(in srgb, var(--primary) 5%, transparent);
-    }
-    .leaderboard-table tbody tr:last-child td {
-        border-bottom: none;
-    }
-    .rank {
-        font-weight: 900;
-        min-width: 2rem;
-        display: inline-block;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    .drawn-head { grid-area: head; padding-top: 1rem; }
+    .drawn-work { grid-area: work; margin-top: 1.5rem; container-type: inline-size; }
+    .drawn h1 { margin: 0; font-size: clamp(2.125rem, 6vw, 4rem); line-height: 0.95; letter-spacing: -0.045em; }
+    .lede { margin: 1rem 0 0; max-width: 34rem; font-size: 1.125rem; line-height: 1.4; }
+    .sum { margin: 0.9rem 0 0; color: var(--text-muted); font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+    .sum strong { color: var(--text-main); }
+    .periods { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1rem; }
+    .periods a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
         color: var(--text-muted);
-    }
-    .rank-1 { color: #fbbf24; text-shadow: 0 0 12px rgba(251, 191, 36, 0.5); }
-    .rank-2 { color: #94a3b8; text-shadow: 0 0 12px rgba(148, 163, 184, 0.4); }
-    .rank-3 { color: #d97706; text-shadow: 0 0 12px rgba(217, 119, 6, 0.4); }
-    .username-link {
-        color: var(--text-main);
-        font-weight: 800;
-        text-decoration: none;
-        transition: color 0.15s ease;
-    }
-    .username-link:hover {
-        color: var(--primary);
-    }
-    .total-col {
-        color: var(--primary);
-        font-weight: 900;
-        text-shadow: 0 0 15px color-mix(in srgb, var(--primary) 30%, transparent);
-    }
-    .table-scroll {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    /* --- Empty State Card --- */
-    .empty-leaderboard {
-        position: relative;
-        overflow: hidden;
-        border: 2px solid var(--border);
-        background: linear-gradient(135deg, var(--surface) 0%, var(--bg) 100%);
-        text-align: center;
-        padding: 4rem 2rem;
-    }
-
-    /* --- Period Filter Bar --- */
-    .filter-bar {
-        display: flex;
-        gap: 0;
-        margin-bottom: 2rem;
-    }
-    .filter-bar a {
-        flex: 1;
-        text-align: center;
-        padding: 0.75rem 1.5rem;
-        border: 2px solid var(--border);
-        color: var(--text-muted);
-        text-decoration: none;
+        font-size: 0.9375rem;
         font-weight: 700;
-        font-size: 0.875rem;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        transition: all 0.15s ease;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        text-decoration: none;
     }
-    .filter-bar a:first-child {
-        border-radius: 0.5rem 0 0 0.5rem;
-    }
-    .filter-bar a:last-child {
-        border-radius: 0 0.5rem 0.5rem 0;
-    }
-    .filter-bar a:not(:first-child) {
-        border-left: none;
-    }
-    .filter-bar a:hover {
-        color: var(--primary);
-        background: color-mix(in srgb, var(--primary) 10%, transparent);
-    }
-    .filter-bar a.active {
-        color: var(--bg);
-        background: var(--primary);
-        border-color: var(--primary);
-    }
-    .filter-bar a.active + a {
-        border-left-color: var(--primary);
-    }
+    .periods a:hover { color: var(--text-main); }
+    .periods a.active { color: var(--text-main); box-shadow: inset 0 -3px 0 var(--primary); }
 
-    @media (max-width: 600px) {
-        .leaderboard-table th,
-        .leaderboard-table td {
-            padding: 0.75rem;
-            font-size: 0.875rem;
-        }
-        .leaderboard-table th { font-size: 0.625rem; }
-        .stats-grid { grid-template-columns: 1fr !important; }
-        .filter-bar a {
-            padding: 0.625rem 0.75rem;
-            font-size: 0.8rem;
-            letter-spacing: 0.02em;
-        }
+    .face { grid-area: face; align-self: start; position: sticky; top: 1.5rem; margin: 0; }
+    /* As large as the window allows, with the words under it still in view. */
+    .face canvas { display: block; width: min(100%, calc((100vh - 14.5rem) * 0.8)); aspect-ratio: 84 / 105; }
+    .face figcaption { margin-top: 1rem; min-height: 4.5rem; color: var(--text-muted); font-size: 1rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .face figcaption strong { color: var(--text-main); }
+    .face .mine { color: var(--primary); }
+
+    .names { list-style: none; }
+    .name {
+        display: grid;
+        grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+        align-items: baseline;
+        column-gap: 0.75rem;
+        padding: 0.7rem 0;
+        scroll-margin: 50vh 0 30vh;
+        --step: 0;
+        --beside: 11rem;  /* what the place and the total take of the row */
+    }
+    .name:nth-child(1) { --step: 1; }
+    .name:nth-child(2) { --step: 0.8; }
+    .name:nth-child(3) { --step: 0.64; }
+    .name:nth-child(n+4):nth-child(-n+6) { --step: 0.5; }
+    .name .rank { color: var(--text-muted); font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .name .who, .name .total { color: var(--text-main); font-weight: 800; letter-spacing: -0.025em; transition: color 0.15s; }
+    /* Each place is set smaller than the one above it. --word is the longest word so far down the
+       list, so the size also shrinks until every word fits whole without upsetting that order. */
+    .name .who {
+        font-size: max(1.1875rem, calc(var(--step) * min(4rem, (100cqi - var(--beside)) / (var(--word) * 0.6))));
+        line-height: 1.05;
+        overflow-wrap: anywhere;
+        text-decoration: none;
+    }
+    .name .who:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+    .name .total { font-size: 1.1875rem; font-variant-numeric: tabular-nums; text-align: right; }
+    .name:nth-child(-n+3) .total { font-size: 1.625rem; }
+    .name .made-of { grid-column: 2 / -1; margin-top: 0.25rem; color: var(--text-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+    .name.is-me .who, .name.is-me .total { color: var(--primary); }
+    /* One person singled out: the others' names step back together with their squares. */
+    .names.has-lit .name:not(.is-lit) .who, .names.has-lit .name:not(.is-lit) .total { color: var(--text-muted); }
+
+    .foot { margin-top: 2.5rem; color: var(--text-muted); font-size: 0.875rem; }
+    .join { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    .join + p { margin: 1rem 0 2rem; color: var(--text-muted); font-size: 1.0625rem; }
+
+    @media (max-width: 760px) and (min-height: 500px) {
+        /* The face stays on top while the names pass under it, and scrolling lights up each part. */
+        .drawn { display: block; }
+        .drawn-head { padding-top: 0; }
+        .drawn-work { margin-top: 0; }
+        .face { top: 0; z-index: 5; margin: 0 -1.5rem; padding: 0.75rem 1.5rem; background: linear-gradient(var(--bg) calc(100% - 1rem), transparent); }
+        .face canvas { width: calc(38vh * 0.8); margin: 0 auto; }
+        .face figcaption { min-height: 3.75rem; margin-top: 0.6rem; font-size: 0.9375rem; line-height: 1.35; }
+        .names { padding-top: 0.5rem; }
+        .name { grid-template-columns: 1.5rem minmax(0, 1fr) auto; --beside: 9rem; }
+        .name:nth-child(-n+3) .total { font-size: 1.375rem; }
+    }
+    @media (max-width: 600px) and (min-height: 500px) {
+        .face { margin: 0 -1rem; padding: 0.75rem 1rem; }
+    }
+    @media (max-height: 499px) {
+        .drawn { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); column-gap: 1.5rem; }
+        .face { top: 0.5rem; }
+        .face canvas { width: calc((100vh - 7rem) * 0.8); }
+        .face figcaption { margin-top: 0.5rem; font-size: 0.875rem; }
     }
 </style>
+<script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='leaderboard-portrait.js', v=app_version) }}"></script>
 {% endblock %}
 
 {% block content %}
-<h1>{{ _('Leaderboard') }}</h1>
-
-<div class="filter-bar">
-    <a href="{{ url_for('leaderboard', period='all') }}" class="{{ 'active' if period == 'all' else '' }}">{{ _('All Time') }}</a>
-    <a href="{{ url_for('leaderboard', period='month') }}" class="{{ 'active' if period == 'month' else '' }}">{{ _('Monthly') }}</a>
-    <a href="{{ url_for('leaderboard', period='daily') }}" class="{{ 'active' if period == 'daily' else '' }}">{{ _('Daily') }}</a>
-</div>
-
-<div class="stats-grid" style="margin-bottom: 3rem; grid-template-columns: repeat(3, 1fr);">
-    <div class="stat-box stat-box-success">
-        <div class="stat-value">{{ totals.classifications }}</div>
-        <div class="stat-label">{{ _('Classified') }}</div>
-    </div>
-    <div class="stat-box stat-box-info">
-        <div class="stat-value">{{ totals.sdc_tags }}</div>
-        <div class="stat-label">{{ _('SDC Written') }}</div>
-    </div>
-    <div class="stat-box stat-box-primary">
-        <div class="stat-value">{{ rows | length }}</div>
-        <div class="stat-label">{{ _('Contributors') }}</div>
-    </div>
-</div>
-
-{% if rows %}
-<div class="card leaderboard-card decorated-card">
-    <div class="table-scroll">
-    <table class="leaderboard-table">
-        <thead>
-            <tr>
-                <th style="width: 4rem;">#</th>
-                <th>{{ _('User') }}</th>
-                <th class="num">{{ _('Class.') }}</th>
-                <th class="num">{{ _('SDC Written') }}</th>
-                <th class="num">{{ _('Total') }}</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for row in rows %}
-            <tr>
-                <td>
-                    <span class="rank rank-{{ loop.index }}">{{ loop.index }}</span>
-                </td>
-                <td>
-                    <a href="https://commons.wikimedia.org/wiki/User:{{ row.wiki_username | urlencode }}"
-                       class="username-link"
-                       target="_blank"
-                       rel="noopener">{{ row.wiki_username }}</a>
-                </td>
-                <td class="num">{{ row.classifications }}</td>
-                <td class="num">{{ row.sdc_tags }}</td>
-                <td class="num total-col">
-                    {{ row.classifications + row.sdc_tags }}
-                </td>
-            </tr>
+{% macro b(text) %}<strong>{{ text }}</strong>{% endmacro %}
+<div class="drawn">
+    <header class="drawn-head">
+        <h1>{{ _('Leaderboard') }}</h1>
+        {% if rows %}
+        <p class="lede">{{ ngettext('%(count)s person built this portrait by classifying faces.', '%(count)s people built this portrait by classifying faces.', rows | length, count=rows | length | thousands) }} {{ _('The more you do, the larger your part of it.') }}</p>
+        {% endif %}
+        <nav class="periods" aria-label="{{ _('Period') }}">
+            {% for value, name in (('all', _('All Time')), ('month', _('Last 30 Days')), ('daily', _('Last 24 Hours'))) %}
+            <a href="{{ url_for('leaderboard', period=value) }}"{% if period == value %} class="active" aria-current="page"{% endif %}>{{ name }}</a>
             {% endfor %}
-        </tbody>
-    </table>
-    </div>
+        </nav>
+        {% if rows %}
+        {# What the chosen period adds up to, so it follows the period. #}
+        <p class="sum">{{ ngettext('%(count)s face classified', '%(count)s faces classified', totals.classifications, count=b(totals.classifications | thousands)) }}, {{ ngettext('%(count)s added to Commons', '%(count)s added to Commons', totals.sdc_tags, count=b(totals.sdc_tags | thousands)) }}</p>
+        {% endif %}
+    </header>
+
+{% if not load_failed %}
+        <figure class="face">
+            {# Decoration for a screen reader: the list carries every fact the portrait shows. #}
+            <canvas id="portrait" aria-hidden="true"></canvas>
+            <figcaption id="portraitNote">
+                {% if place and place.status == 'listed' %}
+                <span class="mine">{{ _('The teal part is yours.') }}</span>
+                    {% if place.rank == 1 %}{{ _('You are in first place.') }}
+                    {% else %}{{ _('You are number %(rank)s.', rank=place.rank) }} {{ ngettext('%(count)s more to pass %(name)s.', '%(count)s more to pass %(name)s.', place.needed, count=place.needed | thousands, name=b(place.ahead)) }}
+                    {% endif %}
+                    {% if place.rank > 3 %}<a href="#me">{{ _('Show my place') }}</a>{% endif %}
+                {% elif place and place.status == 'hidden' %}
+                {{ _('You have chosen not to appear here.') }} <a href="{{ url_for('account_settings') }}">{{ _('Change in Settings') }}</a>
+                {% elif place and rows %}
+                {{ _('None of this face is yours yet. Every face you classify adds to it.') }} <a href="{{ url_for('dashboard') }}">{{ _('Go to Dashboard') }}</a>
+                {% endif %}
+            </figcaption>
+        </figure>
+
+        <div class="drawn-work">
+        {% if rows %}
+            <ol class="names" id="names">
+                {% set longest = namespace(word=1) %}
+                {% for row in rows %}
+                {% set longest.word = [longest.word, row.wiki_username.split() | map('length') | max] | max %}
+                {% set me = g.user and row.wiki_username == g.user.wiki_username %}
+                <li class="name{% if me %} is-me{% endif %}" style="--word: {{ longest.word }}"{% if me %} id="me"{% endif %} data-total="{{ row.total }}" data-name="{{ row.wiki_username }}">
+                    <span class="rank">{{ loop.index }}</span>
+                    <a class="who" href="https://commons.wikimedia.org/wiki/User:{{ row.wiki_username | urlencode }}" target="_blank" rel="noopener">{{ row.wiki_username }}{% if me %} ({{ _('you') }}){% endif %}</a>
+                    <span class="total">{{ row.total | thousands }}</span>
+                    <span class="made-of">{{ ngettext('%(count)s face classified', '%(count)s faces classified', row.classifications, count=row.classifications | thousands) }}, {{ ngettext('%(count)s added to Commons', '%(count)s added to Commons', row.sdc_tags, count=row.sdc_tags | thousands) }}</span>
+                </li>
+                {% endfor %}
+            </ol>
+            <p class="foot">
+                {% if blank_squares %}
+                {{ _('Each square is one contribution.') }} {{ ngettext('%(count)s is still blank.', '%(count)s are still blank.', blank_squares, count=blank_squares | thousands) }}
+                {% else %}
+                {{ ngettext('Each square stands for about %(count)s contribution.', 'Each square stands for about %(count)s contributions.', per_square, count=per_square | thousands) }}
+                {% endif %}
+                {{ _('Portrait:') }} <a href="https://commons.wikimedia.org/wiki/File:Roald_Amundsen_cph.3b17878.jpg" target="_blank" rel="noopener">Roald Amundsen, Lomen Bros.</a>
+            </p>
+        {% else %}
+            <p class="join">{% if period == 'daily' %}{{ _('No daily contributions yet') }}{% elif period == 'month' %}{{ _('No monthly contributions yet') }}{% else %}{{ _('No contributions yet') }}{% endif %}</p>
+            <p>{{ _('This face is waiting to be drawn. Classify a face and the first square is yours.') }}</p>
+            {% if g.user %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary">{{ _('Go to Dashboard') }}</a>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-primary">{{ _('Log In') }}</a>
+            {% endif %}
+        {% endif %}
+        </div>
+{% endif %}
 </div>
-{% else %}
-<div class="card empty-leaderboard">
-    <h2 style="border: none;">{% if period == 'daily' %}{{ _('No daily contributions yet') }}{% elif period == 'month' %}{{ _('No monthly contributions yet') }}{% else %}{{ _('No contributions yet') }}{% endif %}</h2>
-    <p style="color: var(--text-muted); margin-bottom: 2rem;">
-        {{ _('Start classifying faces in a project to appear on the leaderboard.') }}
-    </p>
-    {% if g.user %}
-        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">{{ _('Go to Dashboard') }}</a>
-    {% else %}
-        <a href="{{ url_for('login') }}" class="btn btn-primary">{{ _('Log In') }}</a>
-    {% endif %}
-</div>
+
+{% if not load_failed %}
+<script nonce="{{ csp_nonce }}">
+(function() {
+    var list = document.getElementById('names');
+    var rows = list ? Array.prototype.slice.call(list.children) : [];
+    var note = document.getElementById('portraitNote');
+    var face = note.parentElement;
+    var resting = Array.prototype.slice.call(note.childNodes);
+    var css = getComputedStyle(document.documentElement);
+    var totals = rows.map(function(row) { return Number(row.dataset.total); });
+    var sum = totals.reduce(function(a, b) { return a + b; }, 0);
+    var portrait = drawPortrait(document.getElementById('portrait'), totals,
+        rows.findIndex(function(row) { return row.classList.contains('is-me'); }),
+        { plain: css.getPropertyValue('--text-main'), own: css.getPropertyValue('--primary'), blank: css.getPropertyValue('--border') });
+    var shareText = {{ _('%(name)s: %(percent)s of all the work here.', name='{name}', percent='{percent}')|tojson }};
+    var percent = new Intl.NumberFormat(document.documentElement.lang, { style: 'percent', maximumSignificantDigits: 2 });
+    var lit = -1;
+
+    function light(index) {
+        if (index === lit) return;
+        /* Keep the caption's height: on a phone the list sits below it and would jump. */
+        if (lit === -1) note.style.minHeight = note.offsetHeight + 'px';
+        if (rows[lit]) rows[lit].classList.remove('is-lit');
+        lit = index;
+        portrait.light(index);
+        list.classList.toggle('has-lit', index !== -1);
+        if (index === -1) { note.style.minHeight = ''; note.replaceChildren.apply(note, resting); return; }
+        rows[index].classList.add('is-lit');
+        /* The name is a person's own text, so it is only ever set as text. */
+        var name = document.createElement('strong');
+        name.textContent = rows[index].dataset.name;
+        var parts = shareText.replace('{percent}', percent.format(totals[index] / sum)).split('{name}');
+        note.replaceChildren(parts[0], name, parts[1]);
+    }
+
+    rows.forEach(function(row, index) {
+        row.addEventListener('pointerenter', function(e) { if (e.pointerType === 'mouse') light(index); });
+        row.addEventListener('focusin', function() { light(index); });
+        row.addEventListener('focusout', function() { light(-1); });
+    });
+    if (!list) return;
+    list.addEventListener('pointerleave', function(e) { if (e.pointerType === 'mouse') light(-1); });
+
+    /* On a touch screen scrolling does the pointing. The reading line travels from the top of the
+       visible names to the bottom as the list goes by, so the first and the last get their turn. */
+    if (!window.matchMedia('(hover: none)').matches) return;
+    var queued = false;
+    window.addEventListener('scroll', function() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function() {
+            queued = false;
+            var beside = face.getBoundingClientRect().right <= list.getBoundingClientRect().left;
+            var top = beside ? 0 : face.getBoundingClientRect().bottom;
+            var box = list.getBoundingClientRect(), room = window.innerHeight - top;
+            var passed = (top - box.top) / Math.max(1, box.height - room);
+            if (box.height <= room || passed <= 0.01) { light(-1); return; }
+            var line = top + Math.min(1, passed) * (room - 1);
+            light(rows.findIndex(function(row) { return row.getBoundingClientRect().bottom >= Math.min(line, box.bottom); }));
+        });
+    }, { passive: true });
+})();
+</script>
 {% endif %}
 {% endblock %}
