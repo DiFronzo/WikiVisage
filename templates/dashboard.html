@@ -153,7 +153,7 @@
 
 {% set unknown = url_for('static', filename='unknown-person.svg') %}
 {% macro portrait(person, columns=20, eager=False) %}
-<span class="portrait"{% if person.done is not none %} data-done="{{ '%.4f' | format(person.done) }}"{% endif %} data-columns="{{ columns }}" data-unknown="{{ unknown }}">
+<span class="portrait"{% if person.done is not none %} data-done="{{ person.done }}"{% endif %} data-columns="{{ columns }}" data-unknown="{{ unknown }}">
     <img src="{{ person.portrait or unknown }}" alt=""{% if person.thumb %} data-fallback="{{ person.thumb }}"{% endif %}{% if not eager %} loading="lazy"{% endif %}>
     <canvas aria-hidden="true"></canvas>
 </span>

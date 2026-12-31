@@ -191,6 +191,14 @@ def test_unfinished_work_always_shows(open_dashboard):
     assert page.evaluate(covered, [1, 500]) == 0
 
 
+@pytest.mark.parametrize(("classified", "expected"), [(1, 499), (29_999, 1)])
+def test_portrait_does_not_round_one_face_away(open_dashboard, classified, expected):
+    page = open_dashboard(projects=[("Example", "active", 1, 1, (30_000, classified, 1, 0))])
+    shown = page.locator(".portrait").get_attribute("data-done")
+    assert float(shown) == classified / 30_000
+    assert page.evaluate("done => coveredSquares(done, 500)", float(shown)) == expected
+
+
 @pytest.mark.parametrize("broken", [("500",), ("500", "250")])
 def test_a_missing_thumbnail_falls_back(open_dashboard, broken):
     page = open_dashboard(broken=broken)

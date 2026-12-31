@@ -4077,11 +4077,12 @@ def test_dashboard_keeps_the_counts_that_could_be_read(monkeypatch, broken):
     assert app_module._dashboard_work([]) == {}
 
 
-def test_dashboard_with_unknown_counts_claims_nothing(monkeypatch):
+@pytest.mark.parametrize(("status", "processed"), [("completed", 9), ("active", 4)])
+def test_dashboard_with_unknown_counts_claims_nothing(monkeypatch, status, processed):
     """It used to say "No faces found" and "Nothing needs you right now" when the counts failed."""
     monkeypatch.setattr(app_module, "_dashboard_work", lambda ids: {1: dict(_NOTHING_KNOWN)})
-    body, _ = _dashboard_body(monkeypatch, [{**_dash_project(1, "completed", 9), "images_processed": 9}])
-    assert "Status unavailable right now" in body
+    body, _ = _dashboard_body(monkeypatch, [{**_dash_project(1, status, 9), "images_processed": processed}])
+    assert ("Status unavailable right now" if status == "completed" else "Looking for faces") in body
     for claim in ("Nothing needs you right now", "No faces found", "All done", 'data-done="'):
         assert claim not in body
     assert 'href="/project/1"' in body

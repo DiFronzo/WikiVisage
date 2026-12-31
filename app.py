@@ -2098,7 +2098,9 @@ def dashboard():
         people=people,
         up_next=up_next,
         # Only when every count is known and there is no other page to look at.
-        nothing_waiting=not up_next and total_pages == 1 and all(person["state"] != "unknown" for person in people),
+        nothing_waiting=not up_next
+        and total_pages == 1
+        and all(None not in counts.values() for counts in work.values()),
         load_failed=load_failed,
         page=page,
         total_pages=total_pages,

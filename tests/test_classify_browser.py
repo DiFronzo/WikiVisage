@@ -18,7 +18,17 @@ pytestmark = pytest.mark.browser
 _DET = (960, 640)
 # (left, top, right, bottom) in detection space, one of them in the photo's corner.
 _GROUP = [(5, 4, 45, 54), (200, 150, 240, 205), (500, 180, 545, 240), (800, 300, 850, 370)]
-_VIEWPORTS = [(1440, 900), (1280, 680), (1024, 768), (932, 430), (768, 1024), (390, 844), (360, 740)]
+_VIEWPORTS = [
+    (1440, 900),
+    (1280, 680),
+    (1280, 600),
+    (1280, 500),
+    (1024, 768),
+    (932, 430),
+    (768, 1024),
+    (390, 844),
+    (360, 740),
+]
 
 
 @pytest.fixture(autouse=True)
@@ -213,6 +223,22 @@ def test_frames_and_close_ups_show_the_detected_face(open_classify, viewport):
         assert min(found["crop"]) >= -0.01 and max(found["crop"]) <= 1.01
         # Not squeezed: the window's border makes this slightly inexact.
         assert found["aspect"] == pytest.approx(_DET[0] / _DET[1], rel=0.03)
+
+
+@pytest.mark.parametrize("det, box", [((960, 200), (250, 10, 450, 190)), ((200, 960), (10, 225, 190, 525))])
+def test_close_up_uses_padding_rather_than_cutting_off_a_face(open_classify, det, box):
+    page = open_classify([box], det=det)
+    window = page.locator(".compare .crop")
+    picture = window.locator("img").bounding_box()
+    crop = window.bounding_box()
+    sx, sy = picture["width"] / det[0], picture["height"] / det[1]
+    left, top, right, bottom = box
+    assert crop["x"] <= picture["x"] + left * sx
+    assert crop["y"] <= picture["y"] + top * sy
+    assert crop["x"] + crop["width"] >= picture["x"] + right * sx
+    assert crop["y"] + crop["height"] >= picture["y"] + bottom * sy
+    dimension = "height" if det[0] > det[1] else "width"
+    assert picture[dimension] < crop[dimension]  # the photo doesn't fill the window
 
 
 def test_pointing_at_a_close_up_lights_the_same_face_in_the_photo(open_classify):

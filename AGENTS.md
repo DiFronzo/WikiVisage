@@ -1034,10 +1034,10 @@ Rejections and undos must never leave a stale P180 claim behind, including when 
 
 ### The classify page is a comparison on a fixed stage
 `classify.html` puts the project's reference portrait (`p18_thumb_url`, dropped when missing or broken) next to close-ups of the detected faces. Rules worth keeping:
-- **The answers never move and are always on screen.** From 900 px wide (and 500 px high) the photo floats in a stage of fixed height beside a panel; below that the answer bar is `position: sticky`. The leftover stage area shows a blurred copy of the photo.
+- **The answers never move and are always on screen.** From 900 px wide (and 600 px high) the photo floats in a stage of fixed height beside a panel; below that the answer bar is `position: sticky`. The leftover stage area shows a blurred copy of the photo.
 - **Nothing is laid over the photo except the face frames.** The drawing instruction sits in the caption row (it once covered up to 23% of the photo on a phone).
 - **No answer without the photo.** `photoReady` disables the answers, the close-ups and drawing until the photo has loaded, and for good when it fails; `selectFace()` checks it too, for the shortcuts. Skip and Undo always work.
-- **Close-ups are the same 1280 px image**, scaled and shifted in percent by `placeCrops()`, so they cost no extra download. `CROP_RATIO` must match the `aspect-ratio` of `.crop`.
+- **Close-ups are the same 1280 px image**, scaled and shifted in percent by `placeCrops()`, so they cost no extra download. Wide or tall faces keep the entire box, with padding when the photo cannot fill the frame. `CROP_RATIO` must match the `aspect-ratio` of `.crop`.
 - **The close-up buttons are the accessible controls.** The `.face-box` frames are `aria-hidden` pointer shortcuts, drawn 15% outside the detected box; pointing at either one adds `is-lit` to both.
 - Model review only changes `--accent` (amber) and the note under the question.
 
